@@ -1,0 +1,1368 @@
+
+(base) C:\Windows\System32>python -m pip install tensorflow
+Collecting tensorflow
+  Obtaining dependency information for tensorflow from https://files.pythonhosted.org/packages/8f/a2/6d7e6a738e302530586d484895de2cf3fc158ad9c73b4504a670b2956dd9/tensorflow-2.21.0-cp311-cp311-win_amd64.whl.metadata
+  Downloading tensorflow-2.21.0-cp311-cp311-win_amd64.whl.metadata (4.5 kB)
+Collecting absl-py>=1.0.0 (from tensorflow)
+  Obtaining dependency information for absl-py>=1.0.0 from https://files.pythonhosted.org/packages/58/0a/a10b45aab35b175aded078a462dc8d0c698f5b13946e7cb0869097b78bb6/absl_py-2.5.0-py3-none-any.whl.metadata
+  Downloading absl_py-2.5.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting astunparse>=1.6.0 (from tensorflow)
+  Obtaining dependency information for astunparse>=1.6.0 from https://files.pythonhosted.org/packages/2b/03/13dde6512ad7b4557eb792fbcf0c653af6076b81e5941d36ec61f7ce6028/astunparse-1.6.3-py2.py3-none-any.whl.metadata
+  Downloading astunparse-1.6.3-py2.py3-none-any.whl.metadata (4.4 kB)
+Collecting flatbuffers>=25.9.23 (from tensorflow)
+  Obtaining dependency information for flatbuffers>=25.9.23 from https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl.metadata
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Collecting gast!=0.5.0,!=0.5.1,!=0.5.2,>=0.2.1 (from tensorflow)
+  Obtaining dependency information for gast!=0.5.0,!=0.5.1,!=0.5.2,>=0.2.1 from https://files.pythonhosted.org/packages/1d/33/f1c6a276de27b7d7339a34749cc33fa87f077f921969c47185d34a887ae2/gast-0.7.0-py3-none-any.whl.metadata
+  Downloading gast-0.7.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting google_pasta>=0.1.1 (from tensorflow)
+  Obtaining dependency information for google_pasta>=0.1.1 from https://files.pythonhosted.org/packages/a3/de/c648ef6835192e6e2cc03f40b19eeda4382c49b5bafb43d88b931c4c74ac/google_pasta-0.2.0-py3-none-any.whl.metadata
+  Downloading google_pasta-0.2.0-py3-none-any.whl.metadata (814 bytes)
+Collecting libclang>=13.0.0 (from tensorflow)
+  Obtaining dependency information for libclang>=13.0.0 from https://files.pythonhosted.org/packages/0b/2d/3f480b1e1d31eb3d6de5e3ef641954e5c67430d5ac93b7fa7e07589576c7/libclang-18.1.1-py2.py3-none-win_amd64.whl.metadata
+  Downloading libclang-18.1.1-py2.py3-none-win_amd64.whl.metadata (5.3 kB)
+Collecting opt_einsum>=2.3.2 (from tensorflow)
+  Obtaining dependency information for opt_einsum>=2.3.2 from https://files.pythonhosted.org/packages/23/cd/066e86230ae37ed0be70aae89aabf03ca8d9f39c8aea0dec8029455b5540/opt_einsum-3.4.0-py3-none-any.whl.metadata
+  Downloading opt_einsum-3.4.0-py3-none-any.whl.metadata (6.3 kB)
+Requirement already satisfied: packaging in c:\users\sebas\anaconda3\lib\site-packages (from tensorflow) (23.1)
+Collecting protobuf<8.0.0,>=6.31.1 (from tensorflow)
+  Obtaining dependency information for protobuf<8.0.0,>=6.31.1 from https://files.pythonhosted.org/packages/8a/55/b77bda4e5e5f5971fb51b07663694690e9afdb9402136c16a522bd621cad/protobuf-7.36.2-cp310-abi3-win_amd64.whl.metadata
+  Downloading protobuf-7.36.2-cp310-abi3-win_amd64.whl.metadata (595 bytes)
+Requirement already satisfied: requests<3,>=2.21.0 in c:\users\sebas\anaconda3\lib\site-packages (from tensorflow) (2.32.3)
+Requirement already satisfied: setuptools in c:\users\sebas\anaconda3\lib\site-packages (from tensorflow) (68.0.0)
+Requirement already satisfied: six>=1.12.0 in c:\users\sebas\anaconda3\lib\site-packages (from tensorflow) (1.16.0)
+Collecting termcolor>=1.1.0 (from tensorflow)
+  Obtaining dependency information for termcolor>=1.1.0 from https://files.pythonhosted.org/packages/33/d1/8bb87d21e9aeb323cc03034f5eaf2c8f69841e40e4853c2627edf8111ed3/termcolor-3.3.0-py3-none-any.whl.metadata
+  Downloading termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+Requirement already satisfied: typing_extensions>=3.6.6 in c:\users\sebas\anaconda3\lib\site-packages (from tensorflow) (4.7.1)
+Requirement already satisfied: wrapt>=1.11.0 in c:\users\sebas\anaconda3\lib\site-packages (from tensorflow) (1.14.1)
+Collecting grpcio<2.0,>=1.24.3 (from tensorflow)
+  Obtaining dependency information for grpcio<2.0,>=1.24.3 from https://files.pythonhosted.org/packages/da/1e/da99356b3b573af357d059753a47fba54f1ca1a9c0e4deccd0210cb7f4ba/grpcio-1.84.0-cp311-cp311-win_amd64.whl.metadata
+  Downloading grpcio-1.84.0-cp311-cp311-win_amd64.whl.metadata (3.9 kB)
+Collecting keras>=3.12.0 (from tensorflow)
+  Obtaining dependency information for keras>=3.12.0 from https://files.pythonhosted.org/packages/8d/b3/c9b848bbdba18e765a8051917c0cc82585b64278ce87895f2e521a27438f/keras-3.15.1-py3-none-any.whl.metadata
+  Downloading keras-3.15.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting numpy>=1.26.0 (from tensorflow)
+  Obtaining dependency information for numpy>=1.26.0 from https://files.pythonhosted.org/packages/c5/31/7fc6239c12bce7e931463251cca4426c465e1876ba3cc785402ef4dd8f4e/numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata
+  Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+Collecting h5py<3.15.0,>=3.11.0 (from tensorflow)
+  Obtaining dependency information for h5py<3.15.0,>=3.11.0 from https://files.pythonhosted.org/packages/db/0c/6c3f879a0f8e891625817637fad902da6e764e36919ed091dc77529004ac/h5py-3.14.0-cp311-cp311-win_amd64.whl.metadata
+  Downloading h5py-3.14.0-cp311-cp311-win_amd64.whl.metadata (2.7 kB)
+Collecting ml_dtypes<1.0.0,>=0.5.1 (from tensorflow)
+  Obtaining dependency information for ml_dtypes<1.0.0,>=0.5.1 from https://files.pythonhosted.org/packages/07/23/8870bb62d6e499d6bcbc1242b9f11689bae00a3d39d3684a9aefad8b6ee6/ml_dtypes-0.6.0-cp311-cp311-win_amd64.whl.metadata
+  Downloading ml_dtypes-0.6.0-cp311-cp311-win_amd64.whl.metadata (8.8 kB)
+Requirement already satisfied: wheel<1.0,>=0.23.0 in c:\users\sebas\anaconda3\lib\site-packages (from astunparse>=1.6.0->tensorflow) (0.38.4)
+Collecting typing_extensions>=3.6.6 (from tensorflow)
+  Obtaining dependency information for typing_extensions>=3.6.6 from https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl.metadata
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: rich in c:\users\sebas\anaconda3\lib\site-packages (from keras>=3.12.0->tensorflow) (13.9.4)
+Collecting namex (from keras>=3.12.0->tensorflow)
+  Obtaining dependency information for namex from https://files.pythonhosted.org/packages/b2/bc/465daf1de06409cdd4532082806770ee0d8d7df434da79c76564d0f69741/namex-0.1.0-py3-none-any.whl.metadata
+  Downloading namex-0.1.0-py3-none-any.whl.metadata (322 bytes)
+Collecting optree (from keras>=3.12.0->tensorflow)
+  Obtaining dependency information for optree from https://files.pythonhosted.org/packages/da/a8/d28c1fe0f0c8a4eb332f73cae896abab6d4ec40605b406c6a91f792034e0/optree-0.20.0-cp311-cp311-win_amd64.whl.metadata
+  Downloading optree-0.20.0-cp311-cp311-win_amd64.whl.metadata (33 kB)
+Requirement already satisfied: charset-normalizer<4,>=2 in c:\users\sebas\anaconda3\lib\site-packages (from requests<3,>=2.21.0->tensorflow) (2.0.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\users\sebas\anaconda3\lib\site-packages (from requests<3,>=2.21.0->tensorflow) (3.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\users\sebas\anaconda3\lib\site-packages (from requests<3,>=2.21.0->tensorflow) (1.26.16)
+Requirement already satisfied: certifi>=2017.4.17 in c:\users\sebas\anaconda3\lib\site-packages (from requests<3,>=2.21.0->tensorflow) (2025.6.15)
+Requirement already satisfied: markdown-it-py>=2.2.0 in c:\users\sebas\anaconda3\lib\site-packages (from rich->keras>=3.12.0->tensorflow) (2.2.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in c:\users\sebas\anaconda3\lib\site-packages (from rich->keras>=3.12.0->tensorflow) (2.15.1)
+Requirement already satisfied: mdurl~=0.1 in c:\users\sebas\anaconda3\lib\site-packages (from markdown-it-py>=2.2.0->rich->keras>=3.12.0->tensorflow) (0.1.0)
+Downloading tensorflow-2.21.0-cp311-cp311-win_amd64.whl (350.8 MB)
+   ---------------------------------------- 350.8/350.8 MB 3.6 MB/s eta 0:00:00
+Downloading absl_py-2.5.0-py3-none-any.whl (137 kB)
+   ---------------------------------------- 137.4/137.4 kB 7.9 MB/s eta 0:00:00
+Downloading astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Downloading gast-0.7.0-py3-none-any.whl (22 kB)
+Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+   ---------------------------------------- 57.5/57.5 kB 1.5 MB/s eta 0:00:00
+Downloading grpcio-1.84.0-cp311-cp311-win_amd64.whl (5.3 MB)
+   ---------------------------------------- 5.3/5.3 MB 1.7 MB/s eta 0:00:00
+Downloading h5py-3.14.0-cp311-cp311-win_amd64.whl (2.9 MB)
+   ---------------------------------------- 2.9/2.9 MB 1.9 MB/s eta 0:00:00
+Downloading keras-3.15.1-py3-none-any.whl (2.4 MB)
+   ---------------------------------------- 2.4/2.4 MB 2.6 MB/s eta 0:00:00
+Downloading libclang-18.1.1-py2.py3-none-win_amd64.whl (26.4 MB)
+   ---------------------------------------- 26.4/26.4 MB 3.2 MB/s eta 0:00:00
+Downloading ml_dtypes-0.6.0-cp311-cp311-win_amd64.whl (433 kB)
+   ---------------------------------------- 433.7/433.7 kB 4.5 MB/s eta 0:00:00
+Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+   ---------------------------------------- 12.6/12.6 MB 3.4 MB/s eta 0:00:00
+Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+   ---------------------------------------- 71.9/71.9 kB 3.9 MB/s eta 0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-win_amd64.whl (456 kB)
+   ---------------------------------------- 456.5/456.5 kB 2.4 MB/s eta 0:00:00
+Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ---------------------------------------- 45.6/45.6 kB ? eta 0:00:00
+Downloading namex-0.1.0-py3-none-any.whl (5.9 kB)
+Downloading optree-0.20.0-cp311-cp311-win_amd64.whl (560 kB)
+   ---------------------------------------- 560.5/560.5 kB 3.5 MB/s eta 0:00:00
+Installing collected packages: namex, libclang, flatbuffers, typing_extensions, termcolor, protobuf, opt_einsum, numpy, google_pasta, gast, astunparse, absl-py, optree, ml_dtypes, h5py, grpcio, keras, tensorflow
+  Attempting uninstall: typing_extensions
+    Found existing installation: typing_extensions 4.7.1
+    Uninstalling typing_extensions-4.7.1:
+      Successfully uninstalled typing_extensions-4.7.1
+  Attempting uninstall: numpy
+    Found existing installation: numpy 1.24.3
+    Uninstalling numpy-1.24.3:
+      Successfully uninstalled numpy-1.24.3
+  Attempting uninstall: h5py
+    Found existing installation: h5py 3.9.0
+    Uninstalling h5py-3.9.0:
+      Successfully uninstalled h5py-3.9.0
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gensim 4.3.0 requires FuzzyTM>=0.4.0, which is not installed.
+tables 3.8.0 requires blosc2~=2.0.0, which is not installed.
+tables 3.8.0 requires cython>=0.29.21, which is not installed.
+transformers 2.1.1 requires sentencepiece, which is not installed.
+numba 0.57.1 requires numpy<1.25,>=1.21, but you have numpy 2.4.6 which is incompatible.
+scipy 1.11.1 requires numpy<1.28.0,>=1.21.6, but you have numpy 2.4.6 which is incompatible.
+Successfully installed absl-py-2.5.0 astunparse-1.6.3 flatbuffers-25.12.19 gast-0.7.0 google_pasta-0.2.0 grpcio-1.84.0 h5py-3.14.0 keras-3.15.1 libclang-18.1.1 ml_dtypes-0.6.0 namex-0.1.0 numpy-2.4.6 opt_einsum-3.4.0 optree-0.20.0 protobuf-7.36.2 tensorflow-2.21.0 termcolor-3.3.0 typing_extensions-4.16.0
+
+(base) C:\Windows\System32>
+(base) C:\Windows\System32>conda list --revisions
+2023-09-24 17:53:51  (rev 0)
+    +_anaconda_depends-2023.09
+    +abseil-cpp-20211102.0
+    +aiobotocore-2.5.0
+    +aiofiles-22.1.0
+    +aiohttp-3.8.5
+    +aioitertools-0.7.1
+    +aiosignal-1.2.0
+    +aiosqlite-0.18.0
+    +alabaster-0.7.12
+    +anaconda-anon-usage-0.4.2
+    +anaconda-catalogs-0.2.0
+    +anaconda-client-1.12.1
+    +anaconda-cloud-auth-0.1.3
+    +anaconda-navigator-2.5.0
+    +anaconda-project-0.11.1
+    +anyio-3.5.0
+    +aom-3.6.0
+    +appdirs-1.4.4
+    +argon2-cffi-21.3.0
+    +argon2-cffi-bindings-21.2.0
+    +arrow-1.2.3
+    +arrow-cpp-11.0.0
+    +astroid-2.14.2
+    +astropy-5.1
+    +asttokens-2.0.5
+    +async-timeout-4.0.2
+    +atomicwrites-1.4.0
+    +attrs-22.1.0
+    +automat-20.2.0
+    +autopep8-1.6.0
+    +aws-c-common-0.6.8
+    +aws-c-event-stream-0.1.6
+    +aws-checksums-0.1.11
+    +aws-sdk-cpp-1.8.185
+    +babel-2.11.0
+    +backcall-0.2.0
+    +backports-1.1
+    +backports.functools_lru_cache-1.6.4
+    +backports.tempfile-1.0
+    +backports.weakref-1.0.post1
+    +bcrypt-3.2.0
+    +beautifulsoup4-4.12.2
+    +binaryornot-0.4.4
+    +black-23.3.0
+    +blas-1.0
+    +bleach-4.1.0
+    +blosc-1.21.3
+    +bokeh-3.2.1
+    +boltons-23.0.0
+    +boost-cpp-1.82.0
+    +botocore-1.29.76
+    +bottleneck-1.3.5
+    +brotli-1.0.9
+    +brotli-bin-1.0.9
+    +brotlipy-0.7.0
+    +bzip2-1.0.8
+    +c-ares-1.19.1
+    +c-blosc2-2.8.0
+    +ca-certificates-2023.08.22
+    +certifi-2023.7.22
+    +cffi-1.15.1
+    +cfitsio-3.470
+    +chardet-4.0.0
+    +charls-2.2.0
+    +charset-normalizer-2.0.4
+    +click-8.0.4
+    +cloudpickle-2.2.1
+    +clyent-1.2.2
+    +colorama-0.4.6
+    +colorcet-3.0.1
+    +comm-0.1.2
+    +conda-23.7.4
+    +conda-build-3.26.1
+    +conda-content-trust-0.2.0
+    +conda-index-0.3.0
+    +conda-libmamba-solver-23.7.0
+    +conda-pack-0.6.0
+    +conda-package-handling-2.2.0
+    +conda-package-streaming-0.9.0
+    +conda-repo-cli-1.0.75
+    +conda-token-0.4.0
+    +conda-verify-3.4.2
+    +console_shortcut-0.1.1
+    +constantly-15.1.0
+    +contourpy-1.0.5
+    +cookiecutter-1.7.3
+    +cryptography-41.0.3
+    +cssselect-1.1.0
+    +curl-8.1.1
+    +cycler-0.11.0
+    +cytoolz-0.12.0
+    +daal4py-2023.1.1
+    +dal-2023.1.1
+    +dask-2023.6.0
+    +dask-core-2023.6.0
+    +datasets-2.12.0
+    +datashader-0.15.2
+    +datashape-0.5.4
+    +dav1d-1.2.1
+    +debugpy-1.6.7
+    +decorator-5.1.1
+    +defusedxml-0.7.1
+    +diff-match-patch-20200713
+    +dill-0.3.6
+    +distributed-2023.6.0
+    +docstring-to-markdown-0.11
+    +docutils-0.18.1
+    +entrypoints-0.4
+    +et_xmlfile-1.1.0
+    +executing-0.8.3
+    +filelock-3.9.0
+    +flake8-6.0.0
+    +flask-2.2.2
+    +fmt-9.1.0
+    +fonttools-4.25.0
+    +freetype-2.12.1
+    +frozenlist-1.3.3
+    +fsspec-2023.4.0
+    +future-0.18.3
+    +gensim-4.3.0
+    +gflags-2.2.2
+    +giflib-5.2.1
+    +glib-2.69.1
+    +glob2-0.7
+    +glog-0.5.0
+    +greenlet-2.0.1
+    +grpc-cpp-1.48.2
+    +h5py-3.9.0
+    +hdf5-1.12.1
+    +heapdict-1.0.1
+    +holoviews-1.17.1
+    +huggingface_hub-0.15.1
+    +hvplot-0.8.4
+    +hyperlink-21.0.0
+    +icc_rt-2022.1.0
+    +icu-58.2
+    +idna-3.4
+    +imagecodecs-2023.1.23
+    +imageio-2.26.0
+    +imagesize-1.4.1
+    +imbalanced-learn-0.10.1
+    +importlib-metadata-6.0.0
+    +importlib_metadata-6.0.0
+    +incremental-21.3.0
+    +inflection-0.5.1
+    +iniconfig-1.1.1
+    +intake-0.6.8
+    +intel-openmp-2023.1.0
+    +intervaltree-3.1.0
+    +ipykernel-6.25.0
+    +ipython-8.15.0
+    +ipython_genutils-0.2.0
+    +ipywidgets-8.0.4
+    +isort-5.9.3
+    +itemadapter-0.3.0
+    +itemloaders-1.0.4
+    +itsdangerous-2.0.1
+    +jaraco.classes-3.2.1
+    +jedi-0.18.1
+    +jellyfish-1.0.1
+    +jinja2-3.1.2
+    +jinja2-time-0.2.0
+    +jmespath-0.10.0
+    +joblib-1.2.0
+    +jpeg-9e
+    +jq-1.6
+    +json5-0.9.6
+    +jsonpatch-1.32
+    +jsonpointer-2.1
+    +jsonschema-4.17.3
+    +jupyter-1.0.0
+    +jupyter_client-7.4.9
+    +jupyter_console-6.6.3
+    +jupyter_core-5.3.0
+    +jupyter_events-0.6.3
+    +jupyter_server-1.23.4
+    +jupyter_server_fileid-0.9.0
+    +jupyter_server_ydoc-0.8.0
+    +jupyter_ydoc-0.2.4
+    +jupyterlab-3.6.3
+    +jupyterlab_pygments-0.1.2
+    +jupyterlab_server-2.22.0
+    +jupyterlab_widgets-3.0.5
+    +kaleido-core-0.2.1
+    +keyring-23.13.1
+    +kiwisolver-1.4.4
+    +krb5-1.20.1
+    +lazy-object-proxy-1.6.0
+    +lazy_loader-0.2
+    +lcms2-2.12
+    +lerc-3.0
+    +libaec-1.0.4
+    +libarchive-3.6.2
+    +libavif-0.11.1
+    +libboost-1.82.0
+    +libbrotlicommon-1.0.9
+    +libbrotlidec-1.0.9
+    +libbrotlienc-1.0.9
+    +libclang-14.0.6
+    +libclang13-14.0.6
+    +libcurl-8.1.1
+    +libdeflate-1.17
+    +libevent-2.1.12
+    +libffi-3.4.4
+    +libiconv-1.16
+    +liblief-0.12.3
+    +libmamba-1.5.1
+    +libmambapy-1.5.1
+    +libpng-1.6.39
+    +libpq-12.15
+    +libprotobuf-3.20.3
+    +libsodium-1.0.18
+    +libsolv-0.7.24
+    +libspatialindex-1.9.3
+    +libssh2-1.10.0
+    +libthrift-0.15.0
+    +libtiff-4.5.1
+    +libwebp-1.3.2
+    +libwebp-base-1.3.2
+    +libxml2-2.10.4
+    +libxslt-1.1.37
+    +libzopfli-1.0.3
+    +linkify-it-py-2.0.0
+    +llvmlite-0.40.0
+    +locket-1.0.0
+    +lxml-4.9.3
+    +lz4-4.3.2
+    +lz4-c-1.9.4
+    +lzo-2.10
+    +m2-msys2-runtime-2.5.0.17080.65c939c
+    +m2-patch-2.7.5
+    +m2w64-libwinpthread-git-5.0.0.4634.697f757
+    +markdown-3.4.1
+    +markdown-it-py-2.2.0
+    +markupsafe-2.1.1
+    +mathjax-2.7.5
+    +matplotlib-3.7.2
+    +matplotlib-base-3.7.2
+    +matplotlib-inline-0.1.6
+    +mccabe-0.7.0
+    +mdit-py-plugins-0.3.0
+    +mdurl-0.1.0
+    +menuinst-1.4.19
+    +mistune-0.8.4
+    +mkl-2023.1.0
+    +mkl-service-2.4.0
+    +mkl_fft-1.3.8
+    +mkl_random-1.2.4
+    +more-itertools-8.12.0
+    +mpmath-1.3.0
+    +msgpack-python-1.0.3
+    +msys2-conda-epoch-20160418
+    +multidict-6.0.2
+    +multipledispatch-0.6.0
+    +multiprocess-0.70.14
+    +munkres-1.1.4
+    +mypy_extensions-1.0.0
+    +navigator-updater-0.4.0
+    +nbclassic-0.5.5
+    +nbclient-0.5.13
+    +nbconvert-6.5.4
+    +nbformat-5.9.2
+    +nest-asyncio-1.5.6
+    +networkx-3.1
+    +nltk-3.8.1
+    +notebook-6.5.4
+    +notebook-shim-0.2.2
+    +numba-0.57.1
+    +numexpr-2.8.4
+    +numpy-1.24.3
+    +numpy-base-1.24.3
+    +numpydoc-1.5.0
+    +openjpeg-2.4.0
+    +openpyxl-3.0.10
+    +openssl-3.0.10
+    +orc-1.7.4
+    +packaging-23.1
+    +pandas-2.0.3
+    +pandocfilters-1.5.0
+    +panel-1.2.3
+    +param-1.13.0
+    +paramiko-2.8.1
+    +parsel-1.6.0
+    +parso-0.8.3
+    +partd-1.4.0
+    +pathlib-1.0.1
+    +pathspec-0.10.3
+    +patsy-0.5.3
+    +pcre-8.45
+    +pcre2-10.42
+    +pep8-1.7.1
+    +pexpect-4.8.0
+    +pickleshare-0.7.5
+    +pillow-9.4.0
+    +pip-23.2.1
+    +pkce-1.0.3
+    +pkginfo-1.9.6
+    +platformdirs-3.10.0
+    +plotly-5.9.0
+    +pluggy-1.0.0
+    +ply-3.11
+    +powershell_shortcut-0.0.1
+    +poyo-0.5.0
+    +prometheus_client-0.14.1
+    +prompt-toolkit-3.0.36
+    +prompt_toolkit-3.0.36
+    +protego-0.1.16
+    +psutil-5.9.0
+    +ptyprocess-0.7.0
+    +pure_eval-0.2.2
+    +py-cpuinfo-8.0.0
+    +py-lief-0.12.3
+    +pyarrow-11.0.0
+    +pyasn1-0.4.8
+    +pyasn1-modules-0.2.8
+    +pybind11-abi-4
+    +pycodestyle-2.10.0
+    +pycosat-0.6.4
+    +pycparser-2.21
+    +pyct-0.5.0
+    +pycurl-7.45.2
+    +pydantic-1.10.8
+    +pydispatcher-2.0.5
+    +pydocstyle-6.3.0
+    +pyerfa-2.0.0
+    +pyflakes-3.0.1
+    +pygments-2.15.1
+    +pyjwt-2.4.0
+    +pylint-2.16.2
+    +pylint-venv-2.3.0
+    +pyls-spyder-0.4.0
+    +pynacl-1.5.0
+    +pyodbc-4.0.34
+    +pyopenssl-23.2.0
+    +pyparsing-3.0.9
+    +pyqt-5.15.7
+    +pyqt5-sip-12.11.0
+    +pyqtwebengine-5.15.7
+    +pyrsistent-0.18.0
+    +pysocks-1.7.1
+    +pytables-3.8.0
+    +pytest-7.4.0
+    +python-3.11.5
+    +python-dateutil-2.8.2
+    +python-dotenv-0.21.0
+    +python-fastjsonschema-2.16.2
+    +python-json-logger-2.0.7
+    +python-kaleido-0.2.1
+    +python-libarchive-c-2.9
+    +python-lmdb-1.4.1
+    +python-lsp-black-1.2.1
+    +python-lsp-jsonrpc-1.0.0
+    +python-lsp-server-1.7.2
+    +python-slugify-5.0.2
+    +python-snappy-0.6.1
+    +python-tzdata-2023.3
+    +python-xxhash-2.0.2
+    +pytoolconfig-1.2.5
+    +pytz-2023.3.post1
+    +pyviz_comms-2.3.0
+    +pywavelets-1.4.1
+    +pywin32-305
+    +pywin32-ctypes-0.2.0
+    +pywinpty-2.0.10
+    +pyyaml-6.0
+    +pyzmq-23.2.0
+    +qdarkstyle-3.0.2
+    +qstylizer-0.2.2
+    +qt-main-5.15.2
+    +qt-webengine-5.15.9
+    +qtawesome-1.2.2
+    +qtconsole-5.4.2
+    +qtpy-2.2.0
+    +qtwebkit-5.212
+    +queuelib-1.5.0
+    +re2-2022.04.01
+    +regex-2022.7.9
+    +reproc-14.2.4
+    +reproc-cpp-14.2.4
+    +requests-2.31.0
+    +requests-file-1.5.1
+    +requests-toolbelt-1.0.0
+    +responses-0.13.3
+    +rfc3339-validator-0.1.4
+    +rfc3986-validator-0.1.1
+    +rope-1.7.0
+    +rtree-1.0.1
+    +ruamel.yaml-0.17.21
+    +ruamel_yaml-0.17.21
+    +s3fs-2023.4.0
+    +safetensors-0.3.2
+    +scikit-image-0.20.0
+    +scikit-learn-1.3.0
+    +scikit-learn-intelex-2023.1.1
+    +scipy-1.11.1
+    +scrapy-2.8.0
+    +seaborn-0.12.2
+    +send2trash-1.8.0
+    +service_identity-18.1.0
+    +setuptools-68.0.0
+    +sip-6.6.2
+    +six-1.16.0
+    +smart_open-5.2.1
+    +snappy-1.1.9
+    +sniffio-1.2.0
+    +snowballstemmer-2.2.0
+    +sortedcontainers-2.4.0
+    +soupsieve-2.4
+    +sphinx-5.0.2
+    +sphinxcontrib-applehelp-1.0.2
+    +sphinxcontrib-devhelp-1.0.2
+    +sphinxcontrib-htmlhelp-2.0.0
+    +sphinxcontrib-jsmath-1.0.1
+    +sphinxcontrib-qthelp-1.0.3
+    +sphinxcontrib-serializinghtml-1.1.5
+    +spyder-5.4.3
+    +spyder-kernels-2.4.4
+    +sqlalchemy-1.4.39
+    +sqlite-3.41.2
+    +stack_data-0.2.0
+    +statsmodels-0.14.0
+    +sympy-1.11.1
+    +tabulate-0.8.10
+    +tbb-2021.8.0
+    +tbb4py-2021.8.0
+    +tblib-1.7.0
+    +tenacity-8.2.2
+    +terminado-0.17.1
+    +text-unidecode-1.3
+    +textdistance-4.2.1
+    +threadpoolctl-2.2.0
+    +three-merge-0.1.1
+    +tifffile-2023.4.12
+    +tinycss2-1.2.1
+    +tk-8.6.12
+    +tldextract-3.2.0
+    +tokenizers-0.13.2
+    +toml-0.10.2
+    +tomlkit-0.11.1
+    +toolz-0.12.0
+    +tornado-6.3.2
+    +tqdm-4.65.0
+    +traitlets-5.7.1
+    +transformers-4.32.1
+    +twisted-22.10.0
+    +twisted-iocpsupport-1.0.2
+    +typing-extensions-4.7.1
+    +typing_extensions-4.7.1
+    +tzdata-2023c
+    +uc-micro-py-1.0.1
+    +ujson-5.4.0
+    +unidecode-1.2.0
+    +urllib3-1.26.16
+    +utf8proc-2.6.1
+    +vc-14.2
+    +vs2015_runtime-14.27.29016
+    +w3lib-1.21.0
+    +watchdog-2.1.6
+    +wcwidth-0.2.5
+    +webencodings-0.5.1
+    +websocket-client-0.58.0
+    +werkzeug-2.2.3
+    +whatthepatch-1.0.2
+    +wheel-0.38.4
+    +widgetsnbextension-4.0.5
+    +win_inet_pton-1.1.0
+    +winpty-0.4.3
+    +wrapt-1.14.1
+    +xarray-2023.6.0
+    +xlwings-0.29.1
+    +xxhash-0.8.0
+    +xyzservices-2022.9.0
+    +xz-5.4.2
+    +y-py-0.5.9
+    +yaml-0.2.5
+    +yaml-cpp-0.7.0
+    +yapf-0.31.0
+    +yarl-1.8.1
+    +ypy-websocket-0.8.2
+    +zeromq-4.3.4
+    +zfp-1.0.0
+    +zict-2.2.0
+    +zipp-3.11.0
+    +zlib-1.2.13
+    +zlib-ng-2.0.7
+    +zope-1.0
+    +zope.interface-5.4.0
+    +zstandard-0.19.0
+    +zstd-1.5.5
+
+2025-02-15 17:43:46  (rev 1)
+     _anaconda_depends  {2023.09 -> 2023.09 (defaults/win-64)}
+     abseil-cpp  {20211102.0 -> 20211102.0 (defaults/win-64)}
+     aiobotocore  {2.5.0 -> 2.5.0 (defaults/win-64)}
+     aiofiles  {22.1.0 -> 22.1.0 (defaults/win-64)}
+     aiohttp  {3.8.5 -> 3.8.5 (defaults/win-64)}
+     aioitertools  {0.7.1 -> 0.7.1 (defaults/noarch)}
+     aiosignal  {1.2.0 -> 1.2.0 (defaults/noarch)}
+     aiosqlite  {0.18.0 -> 0.18.0 (defaults/win-64)}
+     alabaster  {0.7.12 -> 0.7.12 (defaults/noarch)}
+     anaconda-anon-usage  {0.4.2 -> 0.4.2 (defaults/win-64)}
+     anaconda-catalogs  {0.2.0 -> 0.2.0 (defaults/win-64)}
+     anaconda-client  {1.12.1 -> 1.13.0 (defaults/win-64)}
+     anaconda-cloud-auth  {0.1.3 -> 0.7.2 (defaults/win-64)}
+     anaconda-navigator  {2.5.0 -> 2.6.4 (defaults/win-64)}
+     anaconda-project  {0.11.1 -> 0.11.1 (defaults/win-64)}
+     anyio  {3.5.0 -> 3.5.0 (defaults/win-64)}
+     aom  {3.6.0 -> 3.6.0 (defaults/win-64)}
+     appdirs  {1.4.4 -> 1.4.4 (defaults/noarch)}
+     argon2-cffi  {21.3.0 -> 21.3.0 (defaults/noarch)}
+     argon2-cffi-bindings  {21.2.0 -> 21.2.0 (defaults/win-64)}
+     arrow  {1.2.3 -> 1.2.3 (defaults/win-64)}
+     arrow-cpp  {11.0.0 -> 11.0.0 (defaults/win-64)}
+     astroid  {2.14.2 -> 2.14.2 (defaults/win-64)}
+     astropy  {5.1 -> 5.1 (defaults/win-64)}
+     asttokens  {2.0.5 -> 2.0.5 (defaults/noarch)}
+     async-timeout  {4.0.2 -> 4.0.2 (defaults/win-64)}
+     atomicwrites  {1.4.0 -> 1.4.0 (defaults/noarch)}
+     attrs  {22.1.0 -> 22.1.0 (defaults/win-64)}
+     automat  {20.2.0 -> 20.2.0 (defaults/noarch)}
+     autopep8  {1.6.0 -> 1.6.0 (defaults/noarch)}
+     aws-c-common  {0.6.8 -> 0.6.8 (defaults/win-64)}
+     aws-c-event-stream  {0.1.6 -> 0.1.6 (defaults/win-64)}
+     aws-checksums  {0.1.11 -> 0.1.11 (defaults/win-64)}
+     aws-sdk-cpp  {1.8.185 -> 1.8.185 (defaults/win-64)}
+     babel  {2.11.0 -> 2.11.0 (defaults/win-64)}
+     backcall  {0.2.0 -> 0.2.0 (defaults/noarch)}
+     backports  {1.1 -> 1.1 (defaults/noarch)}
+     backports.functools_lru_cache  {1.6.4 -> 1.6.4 (defaults/noarch)}
+     backports.tempfile  {1.0 -> 1.0 (defaults/noarch)}
+     backports.weakref  {1.0.post1 -> 1.0.post1 (defaults/noarch)}
+     bcrypt  {3.2.0 -> 3.2.0 (defaults/win-64)}
+     beautifulsoup4  {4.12.2 -> 4.12.2 (defaults/win-64)}
+     binaryornot  {0.4.4 -> 0.4.4 (defaults/noarch)}
+     black  {23.3.0 -> 23.3.0 (defaults/win-64)}
+     blas  {1.0 -> 1.0 (defaults/win-64)}
+     bleach  {4.1.0 -> 4.1.0 (defaults/noarch)}
+     blosc  {1.21.3 -> 1.21.3 (defaults/win-64)}
+     bokeh  {3.2.1 -> 3.2.1 (defaults/win-64)}
+     boltons  {23.0.0 -> 23.0.0 (defaults/win-64)}
+     boost-cpp  {1.82.0 -> 1.82.0 (defaults/win-64)}
+     botocore  {1.29.76 -> 1.29.76 (defaults/win-64)}
+     bottleneck  {1.3.5 -> 1.3.5 (defaults/win-64)}
+     brotli  {1.0.9 -> 1.0.9 (defaults/win-64)}
+     brotli-bin  {1.0.9 -> 1.0.9 (defaults/win-64)}
+     brotlipy  {0.7.0 -> 0.7.0 (defaults/win-64)}
+     bzip2  {1.0.8 -> 1.0.8 (defaults/win-64)}
+     c-ares  {1.19.1 -> 1.19.1 (defaults/win-64)}
+     c-blosc2  {2.8.0 -> 2.8.0 (defaults/win-64)}
+     ca-certificates  {2023.08.22 -> 2024.12.31 (defaults/win-64)}
+     certifi  {2023.7.22 -> 2025.1.31 (defaults/win-64)}
+     cffi  {1.15.1 -> 1.15.1 (defaults/win-64)}
+     cfitsio  {3.470 -> 3.470 (defaults/win-64)}
+     chardet  {4.0.0 -> 4.0.0 (defaults/win-64)}
+     charls  {2.2.0 -> 2.2.0 (defaults/win-64)}
+     charset-normalizer  {2.0.4 -> 2.0.4 (defaults/noarch)}
+     click  {8.0.4 -> 8.0.4 (defaults/win-64)}
+     cloudpickle  {2.2.1 -> 2.2.1 (defaults/win-64)}
+     clyent  {1.2.2 -> 1.2.2 (defaults/win-64)}
+     colorama  {0.4.6 -> 0.4.6 (defaults/win-64)}
+     colorcet  {3.0.1 -> 3.0.1 (defaults/win-64)}
+     comm  {0.1.2 -> 0.1.2 (defaults/win-64)}
+     conda  {23.7.4 -> 23.9.0 (defaults/win-64)}
+     conda-build  {3.26.1 -> 3.27.0 (defaults/win-64)}
+     conda-content-trust  {0.2.0 -> 0.2.0 (defaults/win-64)}
+     conda-index  {0.3.0 -> 0.3.0 (defaults/win-64)}
+     conda-libmamba-solver  {23.7.0 -> 23.7.0 (defaults/win-64)}
+     conda-pack  {0.6.0 -> 0.6.0 (defaults/noarch)}
+     conda-package-handling  {2.2.0 -> 2.2.0 (defaults/win-64)}
+     conda-package-streaming  {0.9.0 -> 0.9.0 (defaults/win-64)}
+     conda-repo-cli  {1.0.75 -> 1.0.75 (defaults/win-64)}
+     conda-token  {0.4.0 -> 0.5.0 (defaults/noarch)}
+     conda-verify  {3.4.2 -> 3.4.2 (defaults/noarch)}
+     console_shortcut  {0.1.1 -> 0.1.1 (defaults/win-64)}
+     constantly  {15.1.0 -> 15.1.0 (defaults/win-64)}
+     contourpy  {1.0.5 -> 1.0.5 (defaults/win-64)}
+     cookiecutter  {1.7.3 -> 1.7.3 (defaults/noarch)}
+     cryptography  {41.0.3 -> 41.0.3 (defaults/win-64)}
+     cssselect  {1.1.0 -> 1.1.0 (defaults/noarch)}
+     curl  {8.1.1 -> 8.1.1 (defaults/win-64)}
+     cycler  {0.11.0 -> 0.11.0 (defaults/noarch)}
+     cytoolz  {0.12.0 -> 0.12.0 (defaults/win-64)}
+     daal4py  {2023.1.1 -> 2023.1.1 (defaults/win-64)}
+     dal  {2023.1.1 -> 2023.1.1 (defaults/win-64)}
+     dask  {2023.6.0 -> 2023.6.0 (defaults/win-64)}
+     dask-core  {2023.6.0 -> 2023.6.0 (defaults/win-64)}
+     datasets  {2.12.0 -> 2.12.0 (defaults/win-64)}
+     datashader  {0.15.2 -> 0.15.2 (defaults/win-64)}
+     datashape  {0.5.4 -> 0.5.4 (defaults/win-64)}
+     dav1d  {1.2.1 -> 1.2.1 (defaults/win-64)}
+     debugpy  {1.6.7 -> 1.6.7 (defaults/win-64)}
+     decorator  {5.1.1 -> 5.1.1 (defaults/noarch)}
+     defusedxml  {0.7.1 -> 0.7.1 (defaults/noarch)}
+     diff-match-patch  {20200713 -> 20200713 (defaults/noarch)}
+     dill  {0.3.6 -> 0.3.6 (defaults/win-64)}
+     distributed  {2023.6.0 -> 2023.6.0 (defaults/win-64)}
+     docstring-to-markdown  {0.11 -> 0.11 (defaults/win-64)}
+     docutils  {0.18.1 -> 0.18.1 (defaults/win-64)}
+     entrypoints  {0.4 -> 0.4 (defaults/win-64)}
+     et_xmlfile  {1.1.0 -> 1.1.0 (defaults/win-64)}
+     executing  {0.8.3 -> 0.8.3 (defaults/noarch)}
+     filelock  {3.9.0 -> 3.9.0 (defaults/win-64)}
+     flake8  {6.0.0 -> 6.0.0 (defaults/win-64)}
+     flask  {2.2.2 -> 2.2.2 (defaults/win-64)}
+     fmt  {9.1.0 -> 9.1.0 (defaults/win-64)}
+     fonttools  {4.25.0 -> 4.25.0 (defaults/noarch)}
+     freetype  {2.12.1 -> 2.12.1 (defaults/win-64)}
+     frozenlist  {1.3.3 -> 1.3.3 (defaults/win-64)}
+     fsspec  {2023.4.0 -> 2023.4.0 (defaults/win-64)}
+     future  {0.18.3 -> 0.18.3 (defaults/win-64)}
+     gensim  {4.3.0 -> 4.3.0 (defaults/win-64)}
+     gflags  {2.2.2 -> 2.2.2 (defaults/win-64)}
+     giflib  {5.2.1 -> 5.2.1 (defaults/win-64)}
+     glib  {2.69.1 -> 2.69.1 (defaults/win-64)}
+     glob2  {0.7 -> 0.7 (defaults/noarch)}
+     glog  {0.5.0 -> 0.5.0 (defaults/win-64)}
+     greenlet  {2.0.1 -> 2.0.1 (defaults/win-64)}
+     grpc-cpp  {1.48.2 -> 1.48.2 (defaults/win-64)}
+     h5py  {3.9.0 -> 3.9.0 (defaults/win-64)}
+     hdf5  {1.12.1 -> 1.12.1 (defaults/win-64)}
+     heapdict  {1.0.1 -> 1.0.1 (defaults/noarch)}
+     holoviews  {1.17.1 -> 1.17.1 (defaults/win-64)}
+     huggingface_hub  {0.15.1 -> 0.15.1 (defaults/win-64)}
+     hvplot  {0.8.4 -> 0.8.4 (defaults/win-64)}
+     hyperlink  {21.0.0 -> 21.0.0 (defaults/noarch)}
+     icc_rt  {2022.1.0 -> 2022.1.0 (defaults/win-64)}
+     icu  {58.2 -> 58.2 (defaults/win-64)}
+     idna  {3.4 -> 3.4 (defaults/win-64)}
+     imagecodecs  {2023.1.23 -> 2023.1.23 (defaults/win-64)}
+     imageio  {2.26.0 -> 2.26.0 (defaults/win-64)}
+     imagesize  {1.4.1 -> 1.4.1 (defaults/win-64)}
+     imbalanced-learn  {0.10.1 -> 0.10.1 (defaults/win-64)}
+     importlib-metadata  {6.0.0 -> 6.0.0 (defaults/win-64)}
+     importlib_metadata  {6.0.0 -> 6.0.0 (defaults/noarch)}
+     incremental  {21.3.0 -> 21.3.0 (defaults/noarch)}
+     inflection  {0.5.1 -> 0.5.1 (defaults/win-64)}
+     iniconfig  {1.1.1 -> 1.1.1 (defaults/noarch)}
+     intake  {0.6.8 -> 0.6.8 (defaults/win-64)}
+     intel-openmp  {2023.1.0 -> 2023.1.0 (defaults/win-64)}
+     intervaltree  {3.1.0 -> 3.1.0 (defaults/noarch)}
+     ipykernel  {6.25.0 -> 6.25.0 (defaults/win-64)}
+     ipython  {8.15.0 -> 8.15.0 (defaults/win-64)}
+     ipython_genutils  {0.2.0 -> 0.2.0 (defaults/noarch)}
+     ipywidgets  {8.0.4 -> 8.0.4 (defaults/win-64)}
+     isort  {5.9.3 -> 5.9.3 (defaults/noarch)}
+     itemadapter  {0.3.0 -> 0.3.0 (defaults/noarch)}
+     itemloaders  {1.0.4 -> 1.0.4 (defaults/noarch)}
+     itsdangerous  {2.0.1 -> 2.0.1 (defaults/noarch)}
+     jaraco.classes  {3.2.1 -> 3.2.1 (defaults/noarch)}
+     jedi  {0.18.1 -> 0.18.1 (defaults/win-64)}
+     jellyfish  {1.0.1 -> 1.0.1 (defaults/win-64)}
+     jinja2  {3.1.2 -> 3.1.2 (defaults/win-64)}
+     jinja2-time  {0.2.0 -> 0.2.0 (defaults/noarch)}
+     jmespath  {0.10.0 -> 0.10.0 (defaults/noarch)}
+     joblib  {1.2.0 -> 1.2.0 (defaults/win-64)}
+     jpeg  {9e -> 9e (defaults/win-64)}
+     jq  {1.6 -> 1.6 (defaults/win-64)}
+     json5  {0.9.6 -> 0.9.6 (defaults/noarch)}
+     jsonpatch  {1.32 -> 1.32 (defaults/noarch)}
+     jsonpointer  {2.1 -> 2.1 (defaults/noarch)}
+     jsonschema  {4.17.3 -> 4.17.3 (defaults/win-64)}
+     jupyter  {1.0.0 -> 1.0.0 (defaults/win-64)}
+     jupyter_client  {7.4.9 -> 7.4.9 (defaults/win-64)}
+     jupyter_console  {6.6.3 -> 6.6.3 (defaults/win-64)}
+     jupyter_core  {5.3.0 -> 5.3.0 (defaults/win-64)}
+     jupyter_events  {0.6.3 -> 0.6.3 (defaults/win-64)}
+     jupyter_server  {1.23.4 -> 1.23.4 (defaults/win-64)}
+     jupyter_server_fileid  {0.9.0 -> 0.9.0 (defaults/win-64)}
+     jupyter_server_ydoc  {0.8.0 -> 0.8.0 (defaults/win-64)}
+     jupyter_ydoc  {0.2.4 -> 0.2.4 (defaults/win-64)}
+     jupyterlab  {3.6.3 -> 3.6.3 (defaults/win-64)}
+     jupyterlab_pygments  {0.1.2 -> 0.1.2 (defaults/noarch)}
+     jupyterlab_server  {2.22.0 -> 2.22.0 (defaults/win-64)}
+     jupyterlab_widgets  {3.0.5 -> 3.0.5 (defaults/win-64)}
+     kaleido-core  {0.2.1 -> 0.2.1 (defaults/win-64)}
+     keyring  {23.13.1 -> 23.13.1 (defaults/win-64)}
+     kiwisolver  {1.4.4 -> 1.4.4 (defaults/win-64)}
+     krb5  {1.20.1 -> 1.20.1 (defaults/win-64)}
+     lazy-object-proxy  {1.6.0 -> 1.6.0 (defaults/win-64)}
+     lazy_loader  {0.2 -> 0.2 (defaults/win-64)}
+     lcms2  {2.12 -> 2.12 (defaults/win-64)}
+     lerc  {3.0 -> 3.0 (defaults/win-64)}
+     libaec  {1.0.4 -> 1.0.4 (defaults/win-64)}
+     libarchive  {3.6.2 -> 3.6.2 (defaults/win-64)}
+     libavif  {0.11.1 -> 0.11.1 (defaults/win-64)}
+     libboost  {1.82.0 -> 1.82.0 (defaults/win-64)}
+     libbrotlicommon  {1.0.9 -> 1.0.9 (defaults/win-64)}
+     libbrotlidec  {1.0.9 -> 1.0.9 (defaults/win-64)}
+     libbrotlienc  {1.0.9 -> 1.0.9 (defaults/win-64)}
+     libclang  {14.0.6 -> 14.0.6 (defaults/win-64)}
+     libclang13  {14.0.6 -> 14.0.6 (defaults/win-64)}
+     libcurl  {8.1.1 -> 8.1.1 (defaults/win-64)}
+     libdeflate  {1.17 -> 1.17 (defaults/win-64)}
+     libevent  {2.1.12 -> 2.1.12 (defaults/win-64)}
+     libffi  {3.4.4 -> 3.4.4 (defaults/win-64)}
+     libiconv  {1.16 -> 1.16 (defaults/win-64)}
+     liblief  {0.12.3 -> 0.12.3 (defaults/win-64)}
+     libmamba  {1.5.1 -> 1.5.1 (defaults/win-64)}
+     libmambapy  {1.5.1 -> 1.5.1 (defaults/win-64)}
+     libpng  {1.6.39 -> 1.6.39 (defaults/win-64)}
+     libpq  {12.15 -> 12.15 (defaults/win-64)}
+     libprotobuf  {3.20.3 -> 3.20.3 (defaults/win-64)}
+     libsodium  {1.0.18 -> 1.0.18 (defaults/win-64)}
+     libsolv  {0.7.24 -> 0.7.24 (defaults/win-64)}
+     libspatialindex  {1.9.3 -> 1.9.3 (defaults/win-64)}
+     libssh2  {1.10.0 -> 1.10.0 (defaults/win-64)}
+     libthrift  {0.15.0 -> 0.15.0 (defaults/win-64)}
+     libtiff  {4.5.1 -> 4.5.1 (defaults/win-64)}
+     libwebp  {1.3.2 -> 1.3.2 (defaults/win-64)}
+     libwebp-base  {1.3.2 -> 1.3.2 (defaults/win-64)}
+     libxml2  {2.10.4 -> 2.10.4 (defaults/win-64)}
+     libxslt  {1.1.37 -> 1.1.37 (defaults/win-64)}
+     libzopfli  {1.0.3 -> 1.0.3 (defaults/win-64)}
+     linkify-it-py  {2.0.0 -> 2.0.0 (defaults/win-64)}
+     llvmlite  {0.40.0 -> 0.40.0 (defaults/win-64)}
+     locket  {1.0.0 -> 1.0.0 (defaults/win-64)}
+     lxml  {4.9.3 -> 4.9.3 (defaults/win-64)}
+     lz4  {4.3.2 -> 4.3.2 (defaults/win-64)}
+     lz4-c  {1.9.4 -> 1.9.4 (defaults/win-64)}
+     lzo  {2.10 -> 2.10 (defaults/win-64)}
+     m2-msys2-runtime  {2.5.0.17080.65c939c -> 2.5.0.17080.65c939c (defaults/win-64)}
+     m2-patch  {2.7.5 -> 2.7.5 (defaults/win-64)}
+     m2w64-libwinpthread-git  {5.0.0.4634.697f757 -> 5.0.0.4634.697f757 (defaults/win-64)}
+     markdown  {3.4.1 -> 3.4.1 (defaults/win-64)}
+     markdown-it-py  {2.2.0 -> 2.2.0 (defaults/win-64)}
+     markupsafe  {2.1.1 -> 2.1.1 (defaults/win-64)}
+     mathjax  {2.7.5 -> 2.7.5 (defaults/win-64)}
+     matplotlib  {3.7.2 -> 3.7.2 (defaults/win-64)}
+     matplotlib-base  {3.7.2 -> 3.7.2 (defaults/win-64)}
+     matplotlib-inline  {0.1.6 -> 0.1.6 (defaults/win-64)}
+     mccabe  {0.7.0 -> 0.7.0 (defaults/noarch)}
+     mdit-py-plugins  {0.3.0 -> 0.3.0 (defaults/win-64)}
+     mdurl  {0.1.0 -> 0.1.0 (defaults/win-64)}
+     menuinst  {1.4.19 -> 1.4.19 (defaults/win-64)}
+     mistune  {0.8.4 -> 0.8.4 (defaults/win-64)}
+     mkl  {2023.1.0 -> 2023.1.0 (defaults/win-64)}
+     mkl-service  {2.4.0 -> 2.4.0 (defaults/win-64)}
+     mkl_fft  {1.3.8 -> 1.3.8 (defaults/win-64)}
+     mkl_random  {1.2.4 -> 1.2.4 (defaults/win-64)}
+     more-itertools  {8.12.0 -> 8.12.0 (defaults/noarch)}
+     mpmath  {1.3.0 -> 1.3.0 (defaults/win-64)}
+     msgpack-python  {1.0.3 -> 1.0.3 (defaults/win-64)}
+     msys2-conda-epoch  {20160418 -> 20160418 (defaults/win-64)}
+     multidict  {6.0.2 -> 6.0.2 (defaults/win-64)}
+     multipledispatch  {0.6.0 -> 0.6.0 (defaults/win-64)}
+     multiprocess  {0.70.14 -> 0.70.14 (defaults/win-64)}
+     munkres  {1.1.4 -> 1.1.4 (defaults/noarch)}
+     mypy_extensions  {1.0.0 -> 1.0.0 (defaults/win-64)}
+     navigator-updater  {0.4.0 -> 0.4.0 (defaults/win-64)}
+     nbclassic  {0.5.5 -> 0.5.5 (defaults/win-64)}
+     nbclient  {0.5.13 -> 0.5.13 (defaults/win-64)}
+     nbconvert  {6.5.4 -> 6.5.4 (defaults/win-64)}
+     nbformat  {5.9.2 -> 5.9.2 (defaults/win-64)}
+     nest-asyncio  {1.5.6 -> 1.5.6 (defaults/win-64)}
+     networkx  {3.1 -> 3.1 (defaults/win-64)}
+     nltk  {3.8.1 -> 3.8.1 (defaults/win-64)}
+     notebook  {6.5.4 -> 6.5.4 (defaults/win-64)}
+     notebook-shim  {0.2.2 -> 0.2.2 (defaults/win-64)}
+     numba  {0.57.1 -> 0.57.1 (defaults/win-64)}
+     numexpr  {2.8.4 -> 2.8.4 (defaults/win-64)}
+     numpy  {1.24.3 -> 1.24.3 (defaults/win-64)}
+     numpy-base  {1.24.3 -> 1.24.3 (defaults/win-64)}
+     numpydoc  {1.5.0 -> 1.5.0 (defaults/win-64)}
+     openjpeg  {2.4.0 -> 2.4.0 (defaults/win-64)}
+     openpyxl  {3.0.10 -> 3.0.10 (defaults/win-64)}
+     openssl  {3.0.10 -> 3.0.15 (defaults/win-64)}
+     orc  {1.7.4 -> 1.7.4 (defaults/win-64)}
+     packaging  {23.1 -> 23.1 (defaults/win-64)}
+     pandas  {2.0.3 -> 2.0.3 (defaults/win-64)}
+     pandocfilters  {1.5.0 -> 1.5.0 (defaults/noarch)}
+     panel  {1.2.3 -> 1.2.3 (defaults/win-64)}
+     param  {1.13.0 -> 1.13.0 (defaults/win-64)}
+     paramiko  {2.8.1 -> 2.8.1 (defaults/noarch)}
+     parsel  {1.6.0 -> 1.6.0 (defaults/win-64)}
+     parso  {0.8.3 -> 0.8.3 (defaults/noarch)}
+     partd  {1.4.0 -> 1.4.0 (defaults/win-64)}
+     pathlib  {1.0.1 -> 1.0.1 (defaults/noarch)}
+     pathspec  {0.10.3 -> 0.10.3 (defaults/win-64)}
+     patsy  {0.5.3 -> 0.5.3 (defaults/win-64)}
+     pcre  {8.45 -> 8.45 (defaults/win-64)}
+     pcre2  {10.42 -> 10.42 (defaults/win-64)}
+     pep8  {1.7.1 -> 1.7.1 (defaults/win-64)}
+     pexpect  {4.8.0 -> 4.8.0 (defaults/noarch)}
+     pickleshare  {0.7.5 -> 0.7.5 (defaults/noarch)}
+     pillow  {9.4.0 -> 11.0.0 (defaults/win-64)}
+     pip  {23.2.1 -> 23.2.1 (defaults/win-64)}
+     pkce  {1.0.3 -> 1.0.3 (defaults/win-64)}
+     pkginfo  {1.9.6 -> 1.9.6 (defaults/win-64)}
+     platformdirs  {3.10.0 -> 3.10.0 (defaults/win-64)}
+     plotly  {5.9.0 -> 5.9.0 (defaults/win-64)}
+     pluggy  {1.0.0 -> 1.0.0 (defaults/win-64)}
+     ply  {3.11 -> 3.11 (defaults/win-64)}
+     powershell_shortcut  {0.0.1 -> 0.0.1 (defaults/win-64)}
+     poyo  {0.5.0 -> 0.5.0 (defaults/noarch)}
+     prometheus_client  {0.14.1 -> 0.14.1 (defaults/win-64)}
+     prompt-toolkit  {3.0.36 -> 3.0.36 (defaults/win-64)}
+     prompt_toolkit  {3.0.36 -> 3.0.36 (defaults/noarch)}
+     protego  {0.1.16 -> 0.1.16 (defaults/noarch)}
+     psutil  {5.9.0 -> 5.9.0 (defaults/win-64)}
+     ptyprocess  {0.7.0 -> 0.7.0 (defaults/noarch)}
+     pure_eval  {0.2.2 -> 0.2.2 (defaults/noarch)}
+     py-cpuinfo  {8.0.0 -> 8.0.0 (defaults/noarch)}
+     py-lief  {0.12.3 -> 0.12.3 (defaults/win-64)}
+     pyarrow  {11.0.0 -> 11.0.0 (defaults/win-64)}
+     pyasn1  {0.4.8 -> 0.4.8 (defaults/noarch)}
+     pyasn1-modules  {0.2.8 -> 0.2.8 (defaults/noarch)}
+     pybind11-abi  {4 -> 4 (defaults/noarch)}
+     pycodestyle  {2.10.0 -> 2.10.0 (defaults/win-64)}
+     pycosat  {0.6.4 -> 0.6.4 (defaults/win-64)}
+     pycparser  {2.21 -> 2.21 (defaults/noarch)}
+     pyct  {0.5.0 -> 0.5.0 (defaults/win-64)}
+     pycurl  {7.45.2 -> 7.45.2 (defaults/win-64)}
+     pydantic  {1.10.8 -> 2.8.2 (defaults/win-64)}
+     pydispatcher  {2.0.5 -> 2.0.5 (defaults/win-64)}
+     pydocstyle  {6.3.0 -> 6.3.0 (defaults/win-64)}
+     pyerfa  {2.0.0 -> 2.0.0 (defaults/win-64)}
+     pyflakes  {3.0.1 -> 3.0.1 (defaults/win-64)}
+     pygments  {2.15.1 -> 2.15.1 (defaults/win-64)}
+     pyjwt  {2.4.0 -> 2.4.0 (defaults/win-64)}
+     pylint  {2.16.2 -> 2.16.2 (defaults/win-64)}
+     pylint-venv  {2.3.0 -> 2.3.0 (defaults/win-64)}
+     pyls-spyder  {0.4.0 -> 0.4.0 (defaults/noarch)}
+     pynacl  {1.5.0 -> 1.5.0 (defaults/win-64)}
+     pyodbc  {4.0.34 -> 4.0.34 (defaults/win-64)}
+     pyopenssl  {23.2.0 -> 23.2.0 (defaults/win-64)}
+     pyparsing  {3.0.9 -> 3.0.9 (defaults/win-64)}
+     pyqt  {5.15.7 -> 5.15.10 (defaults/win-64)}
+     pyqt5-sip  {12.11.0 -> 12.13.0 (defaults/win-64)}
+     pyqtwebengine  {5.15.7 -> 5.15.10 (defaults/win-64)}
+     pyrsistent  {0.18.0 -> 0.18.0 (defaults/win-64)}
+     pysocks  {1.7.1 -> 1.7.1 (defaults/win-64)}
+     pytables  {3.8.0 -> 3.8.0 (defaults/win-64)}
+     pytest  {7.4.0 -> 7.4.0 (defaults/win-64)}
+     python  {3.11.5 -> 3.11.5 (defaults/win-64)}
+     python-dateutil  {2.8.2 -> 2.8.2 (defaults/noarch)}
+     python-dotenv  {0.21.0 -> 0.21.0 (defaults/win-64)}
+     python-fastjsonschema  {2.16.2 -> 2.16.2 (defaults/win-64)}
+     python-json-logger  {2.0.7 -> 2.0.7 (defaults/win-64)}
+     python-kaleido  {0.2.1 -> 0.2.1 (defaults/win-64)}
+     python-libarchive-c  {2.9 -> 2.9 (defaults/noarch)}
+     python-lmdb  {1.4.1 -> 1.4.1 (defaults/win-64)}
+     python-lsp-black  {1.2.1 -> 1.2.1 (defaults/win-64)}
+     python-lsp-jsonrpc  {1.0.0 -> 1.0.0 (defaults/noarch)}
+     python-lsp-server  {1.7.2 -> 1.7.2 (defaults/win-64)}
+     python-slugify  {5.0.2 -> 5.0.2 (defaults/noarch)}
+     python-snappy  {0.6.1 -> 0.6.1 (defaults/win-64)}
+     python-tzdata  {2023.3 -> 2023.3 (defaults/noarch)}
+     python-xxhash  {2.0.2 -> 2.0.2 (defaults/win-64)}
+     pytoolconfig  {1.2.5 -> 1.2.5 (defaults/win-64)}
+     pytz  {2023.3.post1 -> 2023.3.post1 (defaults/win-64)}
+     pyviz_comms  {2.3.0 -> 2.3.0 (defaults/win-64)}
+     pywavelets  {1.4.1 -> 1.4.1 (defaults/win-64)}
+     pywin32  {305 -> 305 (defaults/win-64)}
+     pywin32-ctypes  {0.2.0 -> 0.2.0 (defaults/win-64)}
+     pywinpty  {2.0.10 -> 2.0.10 (defaults/win-64)}
+     pyyaml  {6.0 -> 6.0.2 (defaults/win-64)}
+     pyzmq  {23.2.0 -> 23.2.0 (defaults/win-64)}
+     qdarkstyle  {3.0.2 -> 3.0.2 (defaults/noarch)}
+     qstylizer  {0.2.2 -> 0.2.2 (defaults/win-64)}
+     qt-main  {5.15.2 -> 5.15.2 (defaults/win-64)}
+     qt-webengine  {5.15.9 -> 5.15.9 (defaults/win-64)}
+     qtawesome  {1.2.2 -> 1.2.2 (defaults/win-64)}
+     qtconsole  {5.4.2 -> 5.4.2 (defaults/win-64)}
+     qtpy  {2.2.0 -> 2.2.0 (defaults/win-64)}
+     qtwebkit  {5.212 -> 5.212 (defaults/win-64)}
+     queuelib  {1.5.0 -> 1.5.0 (defaults/win-64)}
+     re2  {2022.04.01 -> 2022.04.01 (defaults/win-64)}
+     regex  {2022.7.9 -> 2022.7.9 (defaults/win-64)}
+     reproc  {14.2.4 -> 14.2.4 (defaults/win-64)}
+     reproc-cpp  {14.2.4 -> 14.2.4 (defaults/win-64)}
+     requests  {2.31.0 -> 2.32.3 (defaults/win-64)}
+     requests-file  {1.5.1 -> 1.5.1 (defaults/noarch)}
+     requests-toolbelt  {1.0.0 -> 1.0.0 (defaults/win-64)}
+     responses  {0.13.3 -> 0.13.3 (defaults/noarch)}
+     rfc3339-validator  {0.1.4 -> 0.1.4 (defaults/win-64)}
+     rfc3986-validator  {0.1.1 -> 0.1.1 (defaults/win-64)}
+     rope  {1.7.0 -> 1.7.0 (defaults/win-64)}
+     rtree  {1.0.1 -> 1.0.1 (defaults/win-64)}
+     ruamel.yaml  {0.17.21 -> 0.17.21 (defaults/win-64)}
+     ruamel_yaml  {0.17.21 -> 0.17.21 (defaults/win-64)}
+     s3fs  {2023.4.0 -> 2023.4.0 (defaults/win-64)}
+     safetensors  {0.3.2 -> 0.3.2 (defaults/win-64)}
+     scikit-image  {0.20.0 -> 0.20.0 (defaults/win-64)}
+     scikit-learn  {1.3.0 -> 1.3.0 (defaults/win-64)}
+     scikit-learn-intelex  {2023.1.1 -> 2023.1.1 (defaults/win-64)}
+     scipy  {1.11.1 -> 1.11.1 (defaults/win-64)}
+     scrapy  {2.8.0 -> 2.8.0 (defaults/win-64)}
+     seaborn  {0.12.2 -> 0.12.2 (defaults/win-64)}
+     send2trash  {1.8.0 -> 1.8.0 (defaults/noarch)}
+     service_identity  {18.1.0 -> 18.1.0 (defaults/noarch)}
+     setuptools  {68.0.0 -> 68.0.0 (defaults/win-64)}
+     sip  {6.6.2 -> 6.7.12 (defaults/win-64)}
+     six  {1.16.0 -> 1.16.0 (defaults/noarch)}
+     smart_open  {5.2.1 -> 5.2.1 (defaults/win-64)}
+     snappy  {1.1.9 -> 1.1.9 (defaults/win-64)}
+     sniffio  {1.2.0 -> 1.2.0 (defaults/win-64)}
+     snowballstemmer  {2.2.0 -> 2.2.0 (defaults/noarch)}
+     sortedcontainers  {2.4.0 -> 2.4.0 (defaults/noarch)}
+     soupsieve  {2.4 -> 2.4 (defaults/win-64)}
+     sphinx  {5.0.2 -> 5.0.2 (defaults/win-64)}
+     sphinxcontrib-applehelp  {1.0.2 -> 1.0.2 (defaults/noarch)}
+     sphinxcontrib-devhelp  {1.0.2 -> 1.0.2 (defaults/noarch)}
+     sphinxcontrib-htmlhelp  {2.0.0 -> 2.0.0 (defaults/noarch)}
+     sphinxcontrib-jsmath  {1.0.1 -> 1.0.1 (defaults/noarch)}
+     sphinxcontrib-qthelp  {1.0.3 -> 1.0.3 (defaults/noarch)}
+     sphinxcontrib-serializinghtml  {1.1.5 -> 1.1.5 (defaults/noarch)}
+     spyder  {5.4.3 -> 5.4.3 (defaults/win-64)}
+     spyder-kernels  {2.4.4 -> 2.4.4 (defaults/win-64)}
+     sqlalchemy  {1.4.39 -> 1.4.39 (defaults/win-64)}
+     sqlite  {3.41.2 -> 3.41.2 (defaults/win-64)}
+     stack_data  {0.2.0 -> 0.2.0 (defaults/noarch)}
+     statsmodels  {0.14.0 -> 0.14.0 (defaults/win-64)}
+     sympy  {1.11.1 -> 1.11.1 (defaults/win-64)}
+     tabulate  {0.8.10 -> 0.8.10 (defaults/win-64)}
+     tbb  {2021.8.0 -> 2021.8.0 (defaults/win-64)}
+     tbb4py  {2021.8.0 -> 2021.8.0 (defaults/win-64)}
+     tblib  {1.7.0 -> 1.7.0 (defaults/noarch)}
+     tenacity  {8.2.2 -> 8.2.2 (defaults/win-64)}
+     terminado  {0.17.1 -> 0.17.1 (defaults/win-64)}
+     text-unidecode  {1.3 -> 1.3 (defaults/noarch)}
+     textdistance  {4.2.1 -> 4.2.1 (defaults/noarch)}
+     threadpoolctl  {2.2.0 -> 2.2.0 (defaults/noarch)}
+     three-merge  {0.1.1 -> 0.1.1 (defaults/noarch)}
+     tifffile  {2023.4.12 -> 2023.4.12 (defaults/win-64)}
+     tinycss2  {1.2.1 -> 1.2.1 (defaults/win-64)}
+     tk  {8.6.12 -> 8.6.12 (defaults/win-64)}
+     tldextract  {3.2.0 -> 3.2.0 (defaults/noarch)}
+     tokenizers  {0.13.2 -> 0.13.2 (defaults/win-64)}
+     toml  {0.10.2 -> 0.10.2 (defaults/noarch)}
+     tomlkit  {0.11.1 -> 0.11.1 (defaults/win-64)}
+     toolz  {0.12.0 -> 0.12.0 (defaults/win-64)}
+     tornado  {6.3.2 -> 6.3.2 (defaults/win-64)}
+     tqdm  {4.65.0 -> 4.65.0 (defaults/win-64)}
+     traitlets  {5.7.1 -> 5.7.1 (defaults/win-64)}
+     transformers  {4.32.1 -> 4.32.1 (defaults/win-64)}
+     twisted  {22.10.0 -> 22.10.0 (defaults/win-64)}
+     twisted-iocpsupport  {1.0.2 -> 1.0.2 (defaults/win-64)}
+     typing-extensions  {4.7.1 -> 4.7.1 (defaults/win-64)}
+     typing_extensions  {4.7.1 -> 4.7.1 (defaults/win-64)}
+     tzdata  {2023c -> 2023c (defaults/noarch)}
+     uc-micro-py  {1.0.1 -> 1.0.1 (defaults/win-64)}
+     ujson  {5.4.0 -> 5.4.0 (defaults/win-64)}
+     unidecode  {1.2.0 -> 1.2.0 (defaults/noarch)}
+     urllib3  {1.26.16 -> 1.26.16 (defaults/win-64)}
+     utf8proc  {2.6.1 -> 2.6.1 (defaults/win-64)}
+     vc  {14.2 -> 14.2 (defaults/win-64)}
+     vs2015_runtime  {14.27.29016 -> 14.42.34433 (defaults/win-64)}
+     w3lib  {1.21.0 -> 1.21.0 (defaults/noarch)}
+     watchdog  {2.1.6 -> 2.1.6 (defaults/win-64)}
+     wcwidth  {0.2.5 -> 0.2.5 (defaults/noarch)}
+     webencodings  {0.5.1 -> 0.5.1 (defaults/win-64)}
+     websocket-client  {0.58.0 -> 0.58.0 (defaults/win-64)}
+     werkzeug  {2.2.3 -> 2.2.3 (defaults/win-64)}
+     whatthepatch  {1.0.2 -> 1.0.2 (defaults/win-64)}
+     wheel  {0.38.4 -> 0.38.4 (defaults/win-64)}
+     widgetsnbextension  {4.0.5 -> 4.0.5 (defaults/win-64)}
+     win_inet_pton  {1.1.0 -> 1.1.0 (defaults/win-64)}
+     winpty  {0.4.3 -> 0.4.3 (defaults/win-64)}
+     wrapt  {1.14.1 -> 1.14.1 (defaults/win-64)}
+     xarray  {2023.6.0 -> 2023.6.0 (defaults/win-64)}
+     xlwings  {0.29.1 -> 0.29.1 (defaults/win-64)}
+     xxhash  {0.8.0 -> 0.8.0 (defaults/win-64)}
+     xyzservices  {2022.9.0 -> 2022.9.0 (defaults/win-64)}
+     xz  {5.4.2 -> 5.4.2 (defaults/win-64)}
+     y-py  {0.5.9 -> 0.5.9 (defaults/win-64)}
+     yaml  {0.2.5 -> 0.2.5 (defaults/win-64)}
+     yaml-cpp  {0.7.0 -> 0.7.0 (defaults/win-64)}
+     yapf  {0.31.0 -> 0.31.0 (defaults/noarch)}
+     yarl  {1.8.1 -> 1.8.1 (defaults/win-64)}
+     ypy-websocket  {0.8.2 -> 0.8.2 (defaults/win-64)}
+     zeromq  {4.3.4 -> 4.3.4 (defaults/win-64)}
+     zfp  {1.0.0 -> 1.0.0 (defaults/win-64)}
+     zict  {2.2.0 -> 2.2.0 (defaults/win-64)}
+     zipp  {3.11.0 -> 3.11.0 (defaults/win-64)}
+     zlib  {1.2.13 -> 1.2.13 (defaults/win-64)}
+     zlib-ng  {2.0.7 -> 2.0.7 (defaults/win-64)}
+     zope  {1.0 -> 1.0 (defaults/win-64)}
+     zope.interface  {5.4.0 -> 5.4.0 (defaults/win-64)}
+     zstandard  {0.19.0 -> 0.19.0 (defaults/win-64)}
+     zstd  {1.5.5 -> 1.5.5 (defaults/win-64)}
+    +anaconda-cli-base-0.4.2 (defaults/win-64)
+    +annotated-types-0.6.0 (defaults/win-64)
+    +pydantic-core-2.20.1 (defaults/win-64)
+    +pydantic-settings-2.6.1 (defaults/win-64)
+    +readchar-4.0.5 (defaults/win-64)
+    +rich-13.9.4 (defaults/win-64)
+    +semver-3.0.2 (defaults/win-64)
+    +shellingham-1.5.0 (defaults/win-64)
+    +tomli-2.0.1 (defaults/win-64)
+    +truststore-0.10.0 (defaults/win-64)
+    +typer-0.9.0 (defaults/win-64)
+
+2025-02-15 17:52:35  (rev 2)
+     attrs  {22.1.0 (defaults/win-64) -> 24.3.0 (defaults/win-64)}
+     jsonschema  {4.17.3 (defaults/win-64) -> 4.23.0 (defaults/win-64)}
+     jupyter_events  {0.6.3 (defaults/win-64) -> 0.10.0 (defaults/win-64)}
+     jupyter_server  {1.23.4 (defaults/win-64) -> 2.14.1 (defaults/win-64)}
+     jupyterlab  {3.6.3 (defaults/win-64) -> 4.3.4 (defaults/win-64)}
+     jupyterlab_server  {2.22.0 (defaults/win-64) -> 2.27.3 (defaults/win-64)}
+     jupyterlab_widgets  {3.0.5 (defaults/win-64) -> 3.0.13 (defaults/win-64)}
+     mistune  {0.8.4 (defaults/win-64) -> 2.0.4 (defaults/win-64)}
+     nbconvert  {6.5.4 (defaults/win-64) -> 7.16.4 (defaults/win-64)}
+     notebook  {6.5.4 (defaults/win-64) -> 7.3.2 (defaults/win-64)}
+     pyjwt  {2.4.0 (defaults/win-64) -> 2.10.1 (defaults/win-64)}
+     pyzmq  {23.2.0 (defaults/win-64) -> 25.1.0 (defaults/win-64)}
+     send2trash  {1.8.0 (defaults/noarch) -> 1.8.2 (defaults/win-64)}
+     sqlalchemy  {1.4.39 (defaults/win-64) -> 2.0.37 (defaults/win-64)}
+     transformers  {4.32.1 (defaults/win-64) -> 2.1.1 (defaults/noarch)}
+     watchdog  {2.1.6 (defaults/win-64) -> 4.0.1 (defaults/win-64)}
+     websocket-client  {0.58.0 (defaults/win-64) -> 1.8.0 (defaults/win-64)}
+    -datasets-2.12.0 (defaults/win-64)
+    -huggingface_hub-0.15.1 (defaults/win-64)
+    +aext-assistant-4.1.0 (defaults/win-64)
+    +aext-assistant-server-4.1.0 (defaults/win-64)
+    +aext-core-4.1.0 (defaults/win-64)
+    +aext-core-server-4.1.0 (defaults/win-64)
+    +aext-panels-4.1.0 (defaults/win-64)
+    +aext-panels-server-4.1.0 (defaults/win-64)
+    +aext-project-filebrowser-server-4.1.0 (defaults/win-64)
+    +aext-share-notebook-4.1.0 (defaults/win-64)
+    +aext-share-notebook-server-4.1.0 (defaults/win-64)
+    +aext-shared-4.1.0 (defaults/win-64)
+    +alembic-1.13.3 (defaults/win-64)
+    +anaconda-toolbox-4.1.0 (defaults/win-64)
+    +async-lru-2.0.4 (defaults/win-64)
+    +boto3-1.26.76 (defaults/win-64)
+    +h11-0.14.0 (defaults/win-64)
+    +httpcore-1.0.2 (defaults/win-64)
+    +httpx-0.27.0 (defaults/win-64)
+    +jsonschema-specifications-2023.7.1 (defaults/win-64)
+    +jupyter-lsp-2.2.0 (defaults/win-64)
+    +jupyter_server_terminals-0.4.4 (defaults/win-64)
+    +mako-1.2.3 (defaults/win-64)
+    +nb_conda_kernels-2.5.2 (defaults/win-64)
+    +overrides-7.4.0 (defaults/win-64)
+    +referencing-0.30.2 (defaults/win-64)
+    +rpds-py-0.22.3 (defaults/win-64)
+    +s3transfer-0.6.0 (defaults/win-64)
+    +sacremoses-0.0.43 (defaults/noarch)
+    +sentry-sdk-2.18.0 (defaults/win-64)
+
+2025-04-21 17:53:03  (rev 3)
+     anaconda-cli-base  {0.4.2 (defaults/win-64) -> 0.5.2 (defaults/win-64)}
+     anaconda-cloud-auth  {0.7.2 (defaults/win-64) -> 0.8.4 (defaults/win-64)}
+     anaconda-navigator  {2.6.4 (defaults/win-64) -> 2.6.5 (defaults/win-64)}
+     ca-certificates  {2024.12.31 (defaults/win-64) -> 2025.2.25 (defaults/win-64)}
+     conda-token  {0.5.0 (defaults/noarch) -> 0.6.0 (defaults/noarch)}
+     openssl  {3.0.15 (defaults/win-64) -> 3.0.16 (defaults/win-64)}
+    +anaconda-auth-0.8.4 (defaults/win-64)
+
+2025-06-02 09:52:19  (rev 4)
+     anaconda-navigator  {2.6.5 (defaults/win-64) -> 2.6.6 (defaults/win-64)}
+     certifi  {2025.1.31 (defaults/win-64) -> 2025.4.26 (defaults/win-64)}
+
+2025-07-01 17:46:19  (rev 5)
+     certifi  {2025.4.26 (defaults/win-64) -> 2025.6.15 (defaults/win-64)}
+     freetype  {2.12.1 (defaults/win-64) -> 2.10.4 (defaults/win-64)}
+    +reportlab-3.6.13 (defaults/win-64)
+
+
+(base) C:\Windows\System32>pip show tensorflow
+Name: tensorflow
+Version: 2.21.0
+Summary: TensorFlow is an open source machine learning framework for everyone.
+Home-page: https://www.tensorflow.org/
+Author: Google Inc.
+Author-email: packages@tensorflow.org
+License: Apache 2.0
+Location: C:\Users\sebas\anaconda3\Lib\site-packages
+Requires: absl-py, astunparse, flatbuffers, gast, google_pasta, grpcio, h5py, keras, libclang, ml_dtypes, numpy, opt_einsum, packaging, protobuf, requests, setuptools, six, termcolor, typing_extensions, wrapt
+Required-by:
+
+(base) C:\Windows\System32>pip uninstall tensorflow
+Found existing installation: tensorflow 2.21.0
+Uninstalling tensorflow-2.21.0:
+  Would remove:
+    c:\users\sebas\anaconda3\lib\site-packages\tensorflow-2.21.0.dist-info\*
+    c:\users\sebas\anaconda3\lib\site-packages\tensorflow\*
+    c:\users\sebas\anaconda3\scripts\saved_model_cli.exe
+    c:\users\sebas\anaconda3\scripts\tf_upgrade_v2.exe
+    c:\users\sebas\anaconda3\scripts\tflite_convert.exe
+    c:\users\sebas\anaconda3\scripts\toco.exe
+Proceed (Y/n)? Y
+  Successfully uninstalled tensorflow-2.21.0
+
+(base) C:\Windows\System32>pip install numpy==1.24.3
+Collecting numpy==1.24.3
+  Obtaining dependency information for numpy==1.24.3 from https://files.pythonhosted.org/packages/f0/e8/1ea9adebdccaadfc208c7517e09f5145ed5a73069779ff436393085d47a2/numpy-1.24.3-cp311-cp311-win_amd64.whl.metadata
+  Downloading numpy-1.24.3-cp311-cp311-win_amd64.whl.metadata (5.6 kB)
+Downloading numpy-1.24.3-cp311-cp311-win_amd64.whl (14.8 MB)
+   ---------------------------------------- 14.8/14.8 MB 3.5 MB/s eta 0:00:00
+Installing collected packages: numpy
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.4.6
+    Uninstalling numpy-2.4.6:
+      Successfully uninstalled numpy-2.4.6
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gensim 4.3.0 requires FuzzyTM>=0.4.0, which is not installed.
+tables 3.8.0 requires blosc2~=2.0.0, which is not installed.
+tables 3.8.0 requires cython>=0.29.21, which is not installed.
+transformers 2.1.1 requires sentencepiece, which is not installed.
+ml-dtypes 0.6.0 requires numpy>=2.0.0, but you have numpy 1.24.3 which is incompatible.
+Successfully installed numpy-1.24.3
+
+(base) C:\Windows\System32>pip install typing_extensions==4.7.1
+Collecting typing_extensions==4.7.1
+  Obtaining dependency information for typing_extensions==4.7.1 from https://files.pythonhosted.org/packages/ec/6b/63cc3df74987c36fe26157ee12e09e8f9db4de771e0f3404263117e75b95/typing_extensions-4.7.1-py3-none-any.whl.metadata
+  Downloading typing_extensions-4.7.1-py3-none-any.whl.metadata (3.1 kB)
+Downloading typing_extensions-4.7.1-py3-none-any.whl (33 kB)
+Installing collected packages: typing_extensions
+  Attempting uninstall: typing_extensions
+    Found existing installation: typing_extensions 4.16.0
+    Uninstalling typing_extensions-4.16.0:
+      Successfully uninstalled typing_extensions-4.16.0
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+grpcio 1.84.0 requires typing-extensions~=4.12, but you have typing-extensions 4.7.1 which is incompatible.
+optree 0.20.0 requires typing-extensions>=4.10.0, but you have typing-extensions 4.7.1 which is incompatible.
+Successfully installed typing_extensions-4.7.1
+
+(base) C:\Windows\System32>pip install h5py==3.9.0
+Collecting h5py==3.9.0
+  Obtaining dependency information for h5py==3.9.0 from https://files.pythonhosted.org/packages/d1/93/0f4cf5058095d749d464e4f770d2bf339930e5f3374331f0d2fa6ddfbf28/h5py-3.9.0-cp311-cp311-win_amd64.whl.metadata
+  Downloading h5py-3.9.0-cp311-cp311-win_amd64.whl.metadata (2.5 kB)
+Requirement already satisfied: numpy>=1.17.3 in c:\users\sebas\anaconda3\lib\site-packages (from h5py==3.9.0) (1.24.3)
+Downloading h5py-3.9.0-cp311-cp311-win_amd64.whl (2.7 MB)
+   ---------------------------------------- 2.7/2.7 MB 6.8 MB/s eta 0:00:00
+Installing collected packages: h5py
+  Attempting uninstall: h5py
+    Found existing installation: h5py 3.14.0
+    Uninstalling h5py-3.14.0:
+      Successfully uninstalled h5py-3.14.0
+Successfully installed h5py-3.9.0
+
+(base) C:\Windows\System32>pip check
+aext-assistant-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-core 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-panels 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-panels-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-project-filebrowser-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-shared 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-share-notebook-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-toolbox 4.1.0 requires anaconda-cloud-auth, which is not installed.
+conda-repo-cli 1.0.75 requires requests-mock, which is not installed.
+gensim 4.3.0 requires fuzzytm, which is not installed.
+tables 3.8.0 requires blosc2, which is not installed.
+tables 3.8.0 requires cython, which is not installed.
+transformers 2.1.1 requires sentencepiece, which is not installed.
+conda-repo-cli 1.0.75 has requirement clyent==1.2.1, but you have clyent 1.2.2.
+conda-repo-cli 1.0.75 has requirement PyYAML==6.0.1, but you have pyyaml 6.0.2.
+conda-repo-cli 1.0.75 has requirement requests==2.31.0, but you have requests 2.32.3.
+grpcio 1.84.0 has requirement typing-extensions~=4.12, but you have typing-extensions 4.7.1.
+ml-dtypes 0.6.0 has requirement numpy>=2.0.0, but you have numpy 1.24.3.
+optree 0.20.0 has requirement typing-extensions>=4.10.0, but you have typing-extensions 4.7.1.
+python-lsp-black 1.2.1 has requirement black>=22.3.0, but you have black 0.0.
+
+(base) C:\Windows\System32>pip uninstall grpcio
+Found existing installation: grpcio 1.84.0
+Uninstalling grpcio-1.84.0:
+  Would remove:
+    c:\users\sebas\anaconda3\lib\site-packages\grpc\*
+    c:\users\sebas\anaconda3\lib\site-packages\grpcio-1.84.0.dist-info\*
+Proceed (Y/n)? Y
+  Successfully uninstalled grpcio-1.84.0
+
+(base) C:\Windows\System32>pip uninstall gensim
+Found existing installation: gensim 4.3.0
+Uninstalling gensim-4.3.0:
+  Would remove:
+    c:\users\sebas\anaconda3\lib\site-packages\gensim-4.3.0.dist-info\*
+    c:\users\sebas\anaconda3\lib\site-packages\gensim\*
+Proceed (Y/n)? Y
+  Successfully uninstalled gensim-4.3.0
+
+(base) C:\Windows\System32>pip uninstall ml-dtypes
+Found existing installation: ml_dtypes 0.6.0
+Uninstalling ml_dtypes-0.6.0:
+  Would remove:
+    c:\users\sebas\anaconda3\lib\site-packages\ml_dtypes-0.6.0.dist-info\*
+    c:\users\sebas\anaconda3\lib\site-packages\ml_dtypes.libs\msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll
+    c:\users\sebas\anaconda3\lib\site-packages\ml_dtypes\*
+Proceed (Y/n)? Y
+  Successfully uninstalled ml_dtypes-0.6.0
+
+(base) C:\Windows\System32>pip uninstall optree
+Found existing installation: optree 0.20.0
+Uninstalling optree-0.20.0:
+  Would remove:
+    c:\users\sebas\anaconda3\lib\site-packages\optree-0.20.0.dist-info\*
+    c:\users\sebas\anaconda3\lib\site-packages\optree.libs\msvcp140-a4c2229bdc2a2a630acdc095b4d86008.dll
+    c:\users\sebas\anaconda3\lib\site-packages\optree\*
+Proceed (Y/n)? Y
+  Successfully uninstalled optree-0.20.0
+
+(base) C:\Windows\System32>pip check
+aext-assistant-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-core 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-panels 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-panels-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-project-filebrowser-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-shared 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-share-notebook-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-toolbox 4.1.0 requires anaconda-cloud-auth, which is not installed.
+conda-repo-cli 1.0.75 requires requests-mock, which is not installed.
+keras 3.15.1 requires ml-dtypes, which is not installed.
+keras 3.15.1 requires optree, which is not installed.
+tables 3.8.0 requires blosc2, which is not installed.
+tables 3.8.0 requires cython, which is not installed.
+transformers 2.1.1 requires sentencepiece, which is not installed.
+conda-repo-cli 1.0.75 has requirement clyent==1.2.1, but you have clyent 1.2.2.
+conda-repo-cli 1.0.75 has requirement PyYAML==6.0.1, but you have pyyaml 6.0.2.
+conda-repo-cli 1.0.75 has requirement requests==2.31.0, but you have requests 2.32.3.
+python-lsp-black 1.2.1 has requirement black>=22.3.0, but you have black 0.0.
+
+(base) C:\Windows\System32>pip uninstall keras
+Found existing installation: keras 3.15.1
+Uninstalling keras-3.15.1:
+  Would remove:
+    c:\users\sebas\anaconda3\lib\site-packages\keras-3.15.1.dist-info\*
+    c:\users\sebas\anaconda3\lib\site-packages\keras\*
+Proceed (Y/n)? Y
+  Successfully uninstalled keras-3.15.1
+
+(base) C:\Windows\System32>pip check
+aext-assistant-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-core 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-panels 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-panels-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-project-filebrowser-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-shared 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-share-notebook-server 4.1.0 requires anaconda-cloud-auth, which is not installed.
+aext-toolbox 4.1.0 requires anaconda-cloud-auth, which is not installed.
+conda-repo-cli 1.0.75 requires requests-mock, which is not installed.
+tables 3.8.0 requires blosc2, which is not installed.
+tables 3.8.0 requires cython, which is not installed.
+transformers 2.1.1 requires sentencepiece, which is not installed.
+conda-repo-cli 1.0.75 has requirement clyent==1.2.1, but you have clyent 1.2.2.
+conda-repo-cli 1.0.75 has requirement PyYAML==6.0.1, but you have pyyaml 6.0.2.
+conda-repo-cli 1.0.75 has requirement requests==2.31.0, but you have requests 2.32.3.
+python-lsp-black 1.2.1 has requirement black>=22.3.0, but you have black 0.0.
+
+(base) C:\Windows\System32>

@@ -1,0 +1,41 @@
+sobre entornos na terminal, imaxina que teño os seguintes entornos cos seguintes paquetes. Podes traballar sobre cada un aforrando conflictos de versións, e.g. scipy non funciona en numpy 2.4 que require TensorFlow
+
+base
+├── numpy 1.24
+├── scipy 1.11
+└── pandas 2.0
+
+tensorflow_env
+├── tensorflow 2.x
+├── keras
+└── numpy 2.4
+
+proyecto_vision
+├── opencv
+├── ultralytics
+└── torch
+
+para velos: %conda env list% ou %conda info --envs%
+para crear entornos: %conda create -n nome_env python=#version%
+para abrilo: %conda activate nome_env%
+└── aparecerá (nome_env) C:\Users\... á esquerda de todo na miña liña da terminal
+instalar: pip ou conda install #package
+ver packs: pip ou conda list
+borrar entornos: %conda env remove -n nome_env%
+se todo está funcionando ben (teño todo ben instalado) podo sacar unha copia de cómo está todo montado con: %pip freeze > requirements.txt%
+
+
+-- Pasos para crear o entorno e utilizalo en jupyter
+
+conda create -n tensorflow_env python=3.11
+conda activate tensorflow_env
+
+### se tes a versión de anaconda actualizada usa %conda install% para instalar os paquetes máis xenéricos, senón instala todo con %pip install%
+
+conda install numpy pandas matplotlib scikit-learn jupyter ipykernel
+pip install tensorflow
+
+### Esta liña é a necesaria para poder utilizar o entorno en jupyter 
+python -m ipykernel install --user --name tensorflow_env --display-name "Python (TensorFlow)"
+
+cando abramos un programa en nootbook xa nos dará a opción de seleccionar kernel co nome que lle damos (neste caso é Python (TensorFlow)), senón arriba á dereita é seleccionable

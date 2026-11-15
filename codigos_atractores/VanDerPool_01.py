@@ -9,7 +9,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 import matplotlib.pyplot as plt
 
-def vdp(t, z):
+def vdp(t, z):  
     x, y = z
     return [y, mu*(1 - x**2)*y - x]
 
@@ -23,6 +23,8 @@ plt.figure(figsize=(14, 6))
 
 for mu, style in zip(mus, styles):
     sol = solve_ivp(vdp, [a, b], [1, 0], method='LSODA', t_eval=t)
+# o método solve_ivp é un método integrado de resolución numérica de ED e permite escoller o método co kernel. https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html
+
     plt.subplot(1, 2, 1)
     plt.plot(sol.t, sol.y[0], style, label=f"$\mu={mu}$")
     plt.xlabel('$t$')

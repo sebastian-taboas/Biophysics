@@ -1,0 +1,48 @@
+Ler arquivo
+df = pd.read_csv('data/house-prices-advanced-regression-techniques/train.csv',index_col=0)
+
+Dimensións arquivo
+df.shape
+
+Filas cun valor nunha columna concreta
+df[df.#column == o que buscas]
+
+Borrar duplicados, nan...
+df.drop_duplicates(), df.dropna(), df.drop(sP_clean.index)...
+
+porcentaxe de nan por columna
+columns_na = df.isna().sum().sort_values(ascending = False)
+(columns_na[columns_na>0]/len(df))*100
+
+Se hai columnas con variables de datos un pouco raras como abreviaturas pode ser que o dataset vaia acompañado dun txt explicativo. Para non ter que entrar a buscar a man podemos facer un código como:
+
+def descripcion_variable(nombre_variable, ruta="data/house-prices-advanced-regression-techniques/data_description.txt"):
+    with open(ruta, "r", encoding="utf-8", errors="ignore") as f:
+        lineas = f.readlines()
+    resultado = []
+    capturando = False
+    for linea in lineas:
+        if linea.strip().startswith(nombre_variable + ":"):
+            capturando = True
+        if capturando:          
+            if linea.strip() != "" and ":" in linea and not linea.strip().startswith(nombre_variable + ":"):
+                break
+            resultado.append(linea.rstrip())
+    return "\n".join(resultado)
+print(descripcion_variable("MSSubClass")) 
+
+Tamén podemos ver os valores que se nos aparece nesa columna como
+df['#column'].unique()
+
+Así podemos ver o que sae e definir un diccionario que logo nos permita cambiar entre valores non numéricos a floats como por exemplo
+ColumnValues={'value0' : 0,'value1':1, 'value2':2}
+df['#column'] = df['#column'].map(ColumnValues)
+
+Podemos dar a moda nunha columna como df.mode()
+Unha solución para os Nan (se non son moi representativos) en vez de eliminalos é substituilos polo valor da moda con df['Electrical'] = df['Electrical'].fillna(df.mode())
+en vez da moda podemos poñer calquera cousa: %.fillna(0)
+
+Hai columnas cuxos datos non teñen orde numérica nas súas categorías (non é un rango de valores), senón que simplemente sinala unha calidade (por exemplo, colores). Para estas pode ser máis natural transformala en variables **dummy (one-hot encoding)**, que representan cada categoría de maneira independente (basicamente crea novas columnas segundo os valores que podía tomar a orixinal). Tal que
+
+df['Electrical_codes'] = df['Electrical'].astype('category').cat.codes
+electrical_dummies = pd.get_dummies(df['Electrical'], prefix='Electrical', dtype=int)

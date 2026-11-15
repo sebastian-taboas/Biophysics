@@ -1,0 +1,248 @@
+sobre keras.model https://keras.io/api/
+
+hai 3 modelos de redes
+
+sequential que fai que vayan en orde
+otro que permite facer cousas en arbore e asi
+un completamente personalizado
+
+dependendo do tipo de dato que queramos procesar usamos layers.algo
+onde a primeira liña de layers.Input é literalmente os datos de entrada (na definición do modelo só necesita saber o tamaño (shape)
+model = Sequential([
+    layers.Input(shape=(x2_train_scaled.shape[1],)),
+    layers.Dense(40, activation='softplus'),
+    layers.Dense(10, activation='relu')])
+
+O típico é
+Dense(
+    units,
+    activation=None,
+    use_bias=True,
+    kernel_initializer="glorot_uniform",
+    bias_initializer="zeros",
+    kernel_regularizer=None,
+    bias_regularizer=None,
+    activity_regularizer=None,
+    kernel_constraint=None,
+    bias_constraint=None
+)
+
+units é o número de neuronas e é o que mide o número de parámetros que se axustan, en cada capa (cada capa significa cada liña layers.Dense()) axústanse un numero de parámetros descritos pola seguinte ecuación
+
+param = (n_entrada + 1) * units
+
+ou sexa na primeira capa temos de n_entrada a extensión dos nosos datos, pero na seguinte capa temos de entrada o número de neuronas da capa anterior
+
+param_j = (units_{j-1} + 1) * units_j
+
+Moitas neuronas --> + tempo + risco de overfitting
+Poucas neuronas --> - tempo + risco de underfitting
+
+O parámetro activation é fundamental, é a función que aplica cada neurona sobre as entradas, e pode tomar os seguintes valores
+ · 'None' ou 'linear', é a identidade. Útil para sacar un valor único.
+ · 'relu', 'leaky_relu', 'elu', 'selu', 'softplus', 
+ · 'sigmoid', 'tanh', para saídas binarias. sigmoid non permite negativos e ten que usar un loss concreto
+ · 'softmax' importantisimo para saídas categoriais, a saída é probabilística
+ · 'swish', 'gelu', útil en deep-learning, moi costoso
+
+relu é o valor típico pero comete un sesgo grave que é que anula os valores negativos, leaky_relu minimiza esos negativos para non rechazalos (evita o problema de dead neurons). elu permite suavizar os valores a redor de cero permitindo negativos, pode acelerar o aprendizaxe. selu debe empregarse cun kernel específico, serve para conservar unha normalización estatística.
+
+conclusión: nas capas profundas teñen que ir tipo relus e na saída se é única linear, se é binaria sigmoid ou tanh e se é múltiple softmax
+
+As variables kernel regulan o peso de cada parámetro en cada neurona, o apelido uniform é de distribución uniforme (cadrada) para os pesos e normal de distribución normal (gaussiana en cero)
+relu  	 	→ he_normal
+relu,leaky_relu	→ he_uniform
+softplus  	→ glorot_uniform (funcionan ben en xeral)
+softplus  	→ glorot_normal (funcionan ben en xeral)
+sigmoid   	→ glorot_uniform
+tanh      	→ glorot_uniform
+selu      	→ lecun_normal
+
+kernel_regularizer é impoñer unha penalización aos pesos no adestramento, son precisamente eses l1 e l2 que tiñamos cando usabamos SGDClassifier en sklearn. Implementalo é moi útil para reducir o overfitting.
+L1 --> fai que os pesos tendan a cero --> elimina variables irrelevantes
+L2 --> evita que os pesos medren moito
+L1L2 --> mistura
+
+kernel_constraint como indica pon unha ligadura sobre os pesos, por exemplo un límite superior. Aparecen naturalmente en problemas físicos.
+
+Logo están os bias que teñen parámetros semellantes, os bias son como coordenadas no orixe. Non aportan moita información pero evitan a morte neuronal e asegura que a rede alcance puntos que normalmente non podería. Teñen moito menos peso no loss.
+
+Unha vez teñamos o modelo definido debemos entrenalo 
+
+model.compile(
+    optimizer=...,
+    loss=...,
+    metrics=[...],
+    loss_weights=...,
+    weighted_metrics=...,
+    run_eagerly=...,
+    steps_per_execution=...,
+    jit_compile=...,
+    auto_scale_loss=...
+)
+
+principalmente empregaremos 
+ · optimizer = 'SGD', 'Adam', 'AdamW', 'RMSprop', 'Adagrad', 'Adadelta', 'Adamax', 'Nadam', 'Ftrl' 
+ · loss 
+ · metrics = ['accuracy'], ['precision'], ['recall']
+
+
+As funcións loss clasifícanse como
+REGRESIÓN
+├─ mean_squared_error (ou mse) [sensible a erros grandes]
+├─ mean_absolute_error (ou mae) [sensible a erros pequenos]
+├─ Huber [é unha mezcla das anteriores --> mellor opción]
+└─ LogCosh [mse suavizada]
+ 
+CLASIFICACIÓN
+├─ binary_crossentropy [vai con sigmoid ou tanh, redondea causando erro]
+├─ categorical_crossentropy [suele ir con softmax]
+│   └─ etiquetas one-hot
+│
+├─ sparse_categorical_crossentropy [algo máis xeral]
+├─ hinge [son análogas ao que viamos en sklearn nas SVM]
+└─ squared_hinge [idem]
+ 
+DISTRIBUCIÓNS
+├─ kl_divergence [predición de distribucións]
+└─ poisson [+ útil en conteos]
+ 
+SIMILITUDE
+└─ cosine_similarity [considera a dirección dos vectores]
+
+Se loss responde a: ¿Qué significa equivocarse?
+el optimizer responde a:¿Cómo modifico los pesos para equivocarme menos en la siguiente iteración? Es el algoritmo que actualiza los pesos y biases de la red.
+OPTIMIZERS
+ 
+SGD
+│
+├─ Clásico
+├─ Muy interpretable
+└─ Suele generalizar bien
+ 
+SGD + Momentum
+│
+├─ Más rápido
+└─ Muy recomendable
+ 
+Adam
+│
+├─ Opción por defecto actual
+├─ Muy robusto
+└─ Poco tuning
+ 
+AdamW
+│
+├─ Adam moderno
+├─ Weight decay integrado
+└─ Muy popular actualmente
+ 
+RMSprop
+│
+├─ Series temporales
+└─ RNN/LSTM
+ 
+Adagrad
+│
+└─ Datos dispersos
+ 
+Adadelta
+│
+└─ Poco usado
+ 
+Adamax
+│
+└─ Variante de Adam
+ 
+Nadam
+│
+├─ Adam + Nesterov
+└─ Ocasionalmente mejor
+ 
+Ftrl
+│
+└─ Modelos enormes y dispersos
+
+
+Por último, no entramento da rede fit() temos 
+
+epochs
+│
+├─ Número de pasadas polos datos
+└─ Controla underfitting/overfitting (poucas/moitas iteracións)
+
+batch_size
+│
+├─ Mostras por actualización
+├─ Pequeno → máis lento, mellor xeneralización
+└─ Grande → máis rápido
+
+validation_split
+│
+├─ Reserva datos para validación
+└─ Xera val_loss e val_accuracy
+
+validation_data
+│
+└─ Conxunto de validación definido por ti
+
+shuffle
+│
+├─ True → normalmente si
+└─ False → series temporais
+
+verbose
+│
+├─ 0 silencio
+├─ 1 barra progreso
+└─ 2 unha liña por época
+
+callbacks
+│
+├─ EarlyStopping
+├─ ModelCheckpoint
+└─ ReduceLROnPlateau
+
+class_weight
+│
+└─ Compensa clases desbalanceadas
+
+sample_weight
+│
+└─ Peso por observación
+
+initial_epoch
+│
+└─ Continuar adestramentos anteriores
+
+
+Hai overfitting se loss / val_loss se o primeiro segue baixando pero a validación empeza a subir; i.e. val_loss - loss >> 0 e ten gradiente positivo. Tamén se accuracity>> val_accuracity --> a rede memoriza os datos de entrada
+
+Hai underfitting se loss / val_loss son valores altos e mantéñense ~cte
+
+Using learning rate schedules
+A common pattern when training deep learning models is to gradually reduce the learning as training progresses. This is generally known as "learning rate decay".
+
+The learning decay schedule could be static (fixed in advance, as a function of the current epoch or the current batch index), or dynamic (responding to the current behavior of the model, in particular the validation loss).
+
+Passing a schedule to an optimizer
+You can easily use a static learning rate decay schedule by passing a schedule object as the learning_rate argument in your optimizer:
+
+
+initial_learning_rate = 0.1
+lr_schedule = keras.optimizers.schedules.ExponentialDecay(
+    initial_learning_rate, decay_steps=100000, decay_rate=0.96, staircase=True
+)
+
+optimizer = keras.optimizers.RMSprop(learning_rate=lr_schedule)
+
+
+implementar isto + Nadam (b1 = 0.99), sgd, Adam, RMSprop
+
+os doous mellores modelos --> probalos con isto --> 8 probas extra --> finish
+
+podo probar a sustituír o softplush --> silu / mish. Finalmente comparo unha rede simple coa miña de Deep learning e a ver se cunde
+
+Hai unha cousa semellante ao fit (algo que vai no 3 paso def_model --> train_model --> apply_model) pero que serve para testear porque pilla un batch moi grande, estuda paquetes de datos moi grande --> poucos procesos e só devolve parámetros de eficiencia
+
+https://keras.io/api/layers/activations/
