@@ -129,7 +129,7 @@ TINTA2 = "#5c5c5c"
 REJILLA = "#e1e0d9"
 EJE = "#c3c2b7"
 
-FIGDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figuras")
+FIGDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../codigos_atractores", "figuras")
 os.makedirs(FIGDIR, exist_ok=True)
 
 
@@ -308,4 +308,4 @@ if __name__ == "__main__":
     fig_umbral()
     fig_refractario()
     fig_fI()
-    plt.show()  
+    plt.show()
