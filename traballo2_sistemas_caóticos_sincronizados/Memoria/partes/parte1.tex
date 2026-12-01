@@ -1,0 +1,32 @@
+% \section{Introducción á topoloxía}
+Caos y fractalidad. Ecuación de Lorenz. Mapas logísticos. Rutas al caos. Sincronización. Dimensiones fractales. Modelos DLA.\\
+
+A miña primeira referenza será \cite{masa-2020}\\
+<<The discovery of complicated dynamical systems (...) convinced scientist, that simple stable motions such as equilibria or
+periodic solutions ere not always the most important behavior of solutions of differential equations>> \cite{hirsch-2013}\\
+
+Outra bibliografía consultada de momento é \cite{devaney-2020,strogatz-2024,takayasu-1990}
+
+
+% \section{espazos haussdorf e metrizables}
+
+% En teoría de ec. diff dicimos que aparece unha \bfseries{bifurcación} \normalfont cando para un certo valor dun parámetro da ED o 
+% comportamento da solución cambia sustancialmente
+
+% lemvremos que é un sist autonomo
+
+% Poincaré's mapping: Facemos plot de $p(x_0) = \phi(1,x_0)$ for a first order diff equation $x' = f(t,x)$ where $x(0) =x_0$
+% is our initial condition
+% \begin{align}
+%     \diffp {\phi(t,x_0)}{t} &= f(t,\phi(t,x_0))\Rightarrow \phi(t,x_0) = x_0 + \int_0^t f(s,\phi(s,x_0)) \dd s\\
+%     \diffp {\phi(t,x_0)}{x_0} &= 1 + \int_0^t\diffp{f(s,\phi(s,x_0))}{x_0}\cdot \diffp {\phi(s,x_0)}{x_0} \dd s\\
+%     &\Rightarrow z(t) = 1 + \int_0^t\diffp{f(s,\phi(s,x_0))}{x_0}\cdot z(s) \dd s\Rightarrow z'(t) = 
+%     \diffp{f(t,\phi(t,x_0))}{x_0}\cdot z(s)\\
+%     &\Rightarrow z(t) = \exp\left\{ \int_0^t \diffp{f(s,\phi(s,x_0))}{x_0}\dd s \right\} ;\hspace{1em} z(0) = 1 = 1 
+%     + \int_0^0\diffp{f(s,\phi(s,x_0))}{x_0}\cdot z(s) \dd s\\
+%     &\Rightarrow p'(x_0) = \diffp{\phi(1,x_0)}{x_0} = \exp\left\{ \int_0^1 \diffp{f(s,\phi(s,x_0))}{x_0}\dd s \right\}\\
+%     &\Rightarrow p(x_0) = C + \int \exp\left\{ \int_0^1 \diffp{f(s,\phi(s,x_0))}{x_0}\dd s \right\}\ \dd x_0
+% \end{align}
+
+% e se realmente o poincares map faise ploteando os $p_n(x_0) \sim \phi(n,x_0)$, isto dá un espectro discreto, 
+% $p_n(x_0) = \int \exp\left\{ \int_0^n \diffp{f(s,\phi(s,x_0))}{x_0}\dd s \right\}\ \dd x_0$

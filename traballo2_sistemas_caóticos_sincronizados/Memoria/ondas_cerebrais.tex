@@ -1,0 +1,209 @@
+\documentclass[12pt,a4paper,twoside]{article}
+\usepackage{tabularx}
+\usepackage[utf8]{inputenc}
+\usepackage[galician]{babel}
+\usepackage{amsmath}
+% \usepackage[usenames,dvipsnames,svgnames,table]{xcolor}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{upgreek}
+\usepackage{booktabs}
+\usepackage{esint}
+\usepackage{fancybox}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[letterpaper,top=3.5cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm,footskip=1.25cm %, showframe
+]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pgfplots}
+\usepackage{multicol}
+\usepackage{listings}
+\usepackage{tcolorbox}
+
+\usepackage{diffcoeff}[=v4]
+\diffdef{ pvrule } { op-symbol = \partial}
+
+\usepackage{changepage}
+
+
+\usepackage{titlesec}
+% Teño que ver mellor como facer con este paquete para crear unha clase menor a \subsubsection{}
+%\titleformat{\part}[hang]{\normalfont\Huge\bfseries}{\texttt{\thepart} -}{0.5em}{}
+\titleclass{\subsubsub}{straight}[\subsubsection] 
+\newcounter{subsubsub} 
+\renewcommand{\thesubsubsub}{\Alph{subsubsub}}
+
+%\titlecontents{\subsubsub}[⟨left⟩]{⟨above-code⟩} {⟨numbered-entry-format⟩}{⟨numberless-entry-format⟩} {⟨filler-page-format⟩}[⟨below-code⟩]
+
+% Pódeselle meter unha tipografía guapa
+\author{Sebastián Táboas Pazo}
+\title{\huge{\textbf{Bioloxía de sistemas caóticos sincronizados}}\\\vspace{0.6em}\normalsize\textcolor{gray}{
+    Investigación sobre os sistemas dinámicos caóticos e o modelo de Kuramoto como representación de
+    fenómenos biolóxicos complexos como as ondas cerebrais.}\vspace{2em}}
+\date{}
+
+% Fáltame implementar a data na marxe superior (por defecto xenérase inmediatamente despois da autoría)
+
+\usepackage{fancyhdr,tikz}
+\renewcommand{\headrulewidth}{1.5pt}
+
+
+\makeatletter
+\renewcommand{\footrule}{
+    \if@fancyplain\let\footrulewidth\plainfootrulewidth\fi
+      \ifdim\footrulewidth>0pt
+        \vspace{20pt}
+        \makebox[\textwidth]{
+          \rule[1ex]{0.46\textwidth}{1.6pt}
+          \hspace{1em}
+          \raisebox{0.5ex}{\thepage}
+          \hspace{1em}
+          \rule[1ex]{0.46\textwidth}{1.6pt}
+        }
+        \vspace{6pt}
+      \fi
+    }
+\makeatother
+
+\renewcommand{\sectionmark}[1]{
+  \markboth{\thesection. - \MakeUppercase{#1}}{}
+}
+
+\NewDocumentCommand\Cita{ m m }{%
+    \begin{minipage}[t]{\hsize}
+        \vspace*{0.5em}
+        \begin{quotation}
+            \begin{flushright}
+            {\noindent \itshape #1}\\
+            \end{flushright}
+            \vspace{-4ex}
+            % \hfill — #2 % Como estaba antes <-
+            \hfill
+            \begin{flushright}
+            — #2
+            \end{flushright}
+        \end{quotation}
+        \vspace*{0.5em}
+    \end{minipage}
+}
+
+\fancypagestyle{main}{
+    \fancyhf{}
+    \fancyhead[RO]{\bfseries\leftmark}
+    \fancyhead[LE]{\texttt{\rightmark}}
+    \fancyhead[RE]{Sebastián Táboas Pazo}
+    \renewcommand{\footrulewidth}{1.5pt}
+    %\fancyfoot[C]{\hskip-0.01cm\vtop{\vskip.05cm\hsize=7.5cm \drulefill}
+    % ~~\thepage ~~\hskip0.01cm \vtop{\vskip.05cm\hsize=7.44cm \drulefill}}
+}
+
+\fancypagestyle{anexo}{
+    \fancyhf{}
+    \fancyhead[RO]{\textbf{Anexos -}}
+    \fancyhead[LE]{\texttt{\rightmark}}
+    \renewcommand{\footrulewidth}{1.5pt}
+    %\fancyfoot[C]{\hskip-0.01cm\vtop{\vskip.05cm\hsize=7.5cm \drulefill}
+    % ~~\thepage ~~\hskip0.01cm \vtop{\vskip.05cm\hsize=7.44cm \drulefill}}
+}
+
+
+\fancypagestyle{index}{
+    \fancyhf{}
+    \rhead[Biofísica - 2026/2027]{}
+    \lhead[]{\rightmark}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{bib}{
+    \fancyhf{}
+    \fancyhead[LE]{\bfseries\leftmark}
+    \fancyhead[RO]{Biofísica - 2026/2027}
+    \fancyhead[RE]{}
+    \renewcommand{\footrulewidth}{1.5pt}
+}
+
+
+\usepackage{titling}
+\setlength{\droptitle}{2.5cm}
+
+% estos son os comandos que poñen taboaa, figura, ec como (s.n)
+% 
+% \makeatletter
+% \@addtoreset{equation}{section}
+% \renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
+% \def\equation@reset{%
+%   \setcounter{equation}{-1}} % Comezar dende -1 para que a primeira sexa 0
+% \makeatother
+
+% \makeatletter
+% \@addtoreset{table}{section}
+% \renewcommand{\thetable}{\arabic{section}.\arabic{table}}
+% \def\table@reset{%
+%   \setcounter{table}{-1}} % Comezar dende -1 para que a primeira sexa 0
+% \makeatother
+
+% \makeatletter
+% \@addtoreset{figure}{section}
+% \renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
+% \def\figure@reset{%
+%   \setcounter{figure}{-1}} % Comezar dende -1 para que a primeira sexa 0
+% \makeatother
+
+\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+
+\addbibresource{./partes/bibliografia.bib}
+
+\newcommand{\e}{\text{e}}
+\newcommand{\dd}{\text{d}}
+\newcommand{\abs}[1]{|#1|}
+\newcommand{\intii}[2]{\int_{-\infty}^{\infty}#1\dd #2}
+\newcommand{\intio}[2]{\int_{0}^{\infty}#1\dd #2}
+\newcommand{\intx}[3]{\int_{#1}^{#2} #3\dd x}
+ 
+
+\begin{document}
+
+\pagenumbering{gobble}
+\begin{titlepage}
+    \centering
+    \maketitle
+    \vspace{14pt}
+    \begin{tikzpicture}[baseline, every node/.style={anchor=center}]
+        \begin{axis}[hide axis,scale=0.4,anchor=center,axis equal,
+                width=33cm,height=12cm]
+            \addplot[black, thick, smooth] table
+            %[x expr=\thisrowno{0}*1.5, y expr=\thisrowno{1}*1.5]
+                {./partes/portada/clotoide.dat}; % Sin puntos y con curva suave
+            \addplot[thick, black, domain=-3:-1, samples=100] plot (\x, {0});
+            \addplot[thick, black, domain=1:3, samples=100] plot (\x, {0});
+        \end{axis}
+    \end{tikzpicture}
+    \vfill
+    \begin{minipage}[t]{1\textwidth}
+    \centering
+    \includegraphics[width=0.56\textwidth]{./partes/portada/normal.png}
+    \end{minipage}
+    \vspace{1.6cm}\newline
+    \texttt{Data: \today}
+\end{titlepage}\newpage%\null\newpage
+
+
+\pagestyle{index}
+\tableofcontents
+\newpage
+
+\pagestyle{main}
+\pagenumbering{arabic}
+
+\input{partes/parte1}
+\input{partes/parte2.tex}
+
+
+\clearpage
+\pagestyle{bib}
+\renewcommand{\thesection}{}
+\printbibliography[heading=bibintoc,title={Bibliografía}]
+
+\end{document}
