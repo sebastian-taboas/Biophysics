@@ -1,0 +1,33 @@
+\section{Concepto biolóxico}
+\subsection{Neurofisioloxía}
+\subsection{A posibilidade da modelización matemática}
+\subsection{Modelos de neuronas}
+\subsubsection{Modelo de Hodgkin-Huxley}
+\subsubsection{Modelo de FitzHugh-Nagumo}
+
+\section{Introducción aos sistemas dinámicos}
+\input{partes/parte2.tex}
+
+\section{Análise do modelo}
+Nós temos un número limitado de neuronas (osciladores), non todas falan entre elas (topoloxía de redes), aparece 
+unha $\omega$ máxima cunha distribución de frecuencias concreta.
+
+\section{Conclusións}
+
+
+
+% Poincaré's mapping: Facemos plot de $p(x_0) = \phi(1,x_0)$ for a first order diff equation $x' = f(t,x)$ where $x(0) =x_0$
+% is our initial condition
+% \begin{align}
+%     \diffp {\phi(t,x_0)}{t} &= f(t,\phi(t,x_0))\Rightarrow \phi(t,x_0) = x_0 + \int_0^t f(s,\phi(s,x_0)) \dd s\\
+%     \diffp {\phi(t,x_0)}{x_0} &= 1 + \int_0^t\diffp{f(s,\phi(s,x_0))}{x_0}\cdot \diffp {\phi(s,x_0)}{x_0} \dd s\\
+%     &\Rightarrow z(t) = 1 + \int_0^t\diffp{f(s,\phi(s,x_0))}{x_0}\cdot z(s) \dd s\Rightarrow z'(t) = 
+%     \diffp{f(t,\phi(t,x_0))}{x_0}\cdot z(s)\\
+%     &\Rightarrow z(t) = \exp\left\{ \int_0^t \diffp{f(s,\phi(s,x_0))}{x_0}\dd s \right\} ;\hspace{1em} z(0) = 1 = 1 
+%     + \int_0^0\diffp{f(s,\phi(s,x_0))}{x_0}\cdot z(s) \dd s\\
+%     &\Rightarrow p'(x_0) = \diffp{\phi(1,x_0)}{x_0} = \exp\left\{ \int_0^1 \diffp{f(s,\phi(s,x_0))}{x_0}\dd s \right\}\\
+%     &\Rightarrow p(x_0) = C + \int \exp\left\{ \int_0^1 \diffp{f(s,\phi(s,x_0))}{x_0}\dd s \right\}\ \dd x_0
+% \end{align}
+
+% e se realmente o poincares map faise ploteando os $p_n(x_0) \sim \phi(n,x_0)$, isto dá un espectro discreto, 
+% $p_n(x_0) = \int \exp\left\{ \int_0^n \diffp{f(s,\phi(s,x_0))}{x_0}\dd s \right\}\ \dd x_0$
