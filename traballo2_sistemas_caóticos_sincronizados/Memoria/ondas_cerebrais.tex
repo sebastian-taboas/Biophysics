@@ -11,7 +11,7 @@
 \usepackage{esint}
 \usepackage{fancybox}
 \usepackage{graphicx}
-\graphicspath{{../Programas/Figuras/}}
+\graphicspath{{../Programas/Figuras/}{./Imaxes/}}
 \usepackage{multirow}
 \usepackage{subcaption}
 \usepackage{float}
@@ -168,7 +168,7 @@
 %   \setcounter{figure}{-1}} % Comezar dende -1 para que a primeira sexa 0
 % \makeatother
 
-\usepackage[backend=biber,style=numeric,sorting=nyt]{biblatex}
+\usepackage[backend=biber,style=numeric,sorting=nty]{biblatex}
 
 \addbibresource{./partes/bibliografia.bib}
 
@@ -179,6 +179,7 @@
 \newcommand{\intio}[2]{\int_{0}^{\infty}#1\dd #2}
 \newcommand{\intx}[3]{\int_{#1}^{#2} #3\dd x}
  
+\usepackage{todonotes}
 
 \begin{document}
 

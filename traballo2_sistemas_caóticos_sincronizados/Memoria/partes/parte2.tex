@@ -81,6 +81,7 @@ e debénse estudar termos de maior orde. Un exemplo típico para estudar isto é
 normalizada a un esta é 
 \begin{align}
     \dot x = rx(1-x).
+    \label{eq:map_logis}
 \end{align} 
 Claramente os seus puntos de equilibrio ($\dot x(x^*)=0$) son $x^*_1 =0, x^*_2=1$, calculando o signo da derivada $F'=r(1-2x)$
 no primeiro caso é positiva (de momento asumimos que $r>0$) e no segundo é negativa, logo $x^*_1$ é unha fonte e $x^*_2$
@@ -190,8 +191,33 @@ Hausdorff\cite{masa-2020}: podemos
 separar a nosa variedade nun conxunto de subespazos, por exemplo, nos vais de atracción e estudar os comportamentos do 
 sistema por separado sen preocuparnos no que pase nos subespazos contiguos.
 
-\subsubsection{Diagramas de bifurcación}
-cascada de duplicación de período, diagramas de bifurcacións, renormalización e universalidade de Feigenbaum
+\subsubsection{Diagramas de bifurcación}\todo{sección de bifurcacións}
+Normalmente o comportamento dos sistemas dinámicos depende moi fortemente dos parámetros de control, e.g., 
+o modelo loxístico \ref{eq:map_logis} depende do parámetro $r$ que ao cambiar o signo o comportamento dos 
+seus puntos fixos invírtese, chamamos a esta transición \textbf{bifurcación}. Podemos denotar un sistema que dependa
+dalgún parámetro $a$ como $\dot X=F_a(X)$, aínda que o omitiremos sempre. Os diagramas de bifurcación constitúen unha 
+ferramenta visual para analizar como cambia o comportamento asintótico dun sistema dinámico
+ao variar o seu parámetro.
+Para cada valor do parámetro represéntanse os estados aos que converxe o sistema tras un número suficientemente grande 
+de iteracións. No caso do mapa loxístico \ref{eq:map_logis} podemos escribilo como 
+$x_{n+1}=r x_n(1-x_n)$
+o parámetro $r$ controla a estabilidade da dinámica. Para valores pequenos de $r$, as órbitas converxen cara a un único punto 
+fixo estable. Ao aumentar o parámetro ata un valor crítico, este punto fixo perde a súa estabilidade e aparece unha órbita 
+periódica de período dous (dous "puntos fixos" alternantes). Este fenómeno denomínase bifurcación de duplicación de período e
+se seguimos aumentando $r$ o proceso de duplicación itérase até un $r_\infty$ xerando unha fervenza de duplicación de
+período. Observemos que ocorre para para o modelo loxístico
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{orbitas_fin.png}
+    \caption{Fervenza de duplicación de período no modelo loxístico.}
+    \label{fig:fervenza}
+\end{figure}
+Este é un mecanismo polo que o caos se xera, como se comentará na sección \ref{sec:rutas},
+onde na rexión caótica pequenas diferenzas nas CI producen evolucións radicalmente distintas das traxectorias,
+o que se traduce que o comportamento a longo prazo resulta imprevisible (caos) a pesar de que o sistema está gobernado por 
+unha lei determinista. Non entanto, 
+dentro desta rexión continúan aparecendo illas de comportamento periódico, visibles como pequenas estruturas regulares 
+como se ven na imaxe \ref{fig:fervenza}.
 
 
 \subsection{Dinámica 3D: aparición do caos}
@@ -220,43 +246,170 @@ entre elas nun tempo finito, o que quere dicir que un sistema caótico é altame
 precisamente esta propiedade a que defina o caos. Cando falamos de caos non estamos falando de que un sistema non sexa 
 determinista, dado un problema de condicións iniciais existe unha única solución como reza o 
 teorema \ref{theorem:exist}.
-Para falar da diverxencia entre taxectorias debemos lembrar o teorema \ref{theorem:cond ini}
+
+Tomaremos a definición de que fai Strogatz \cite{strogatz-2024}
+\begin{definicion}
+    O Caos é un comportamento aperiódico a longo prazo nun sistema determinista que
+    exhibe unha dependencia significativa fronte as condicións iniciais
+\end{definicion}
+onde "comportamento aperiódico a longo prazo" vén a dicir que as traxectorias non se asentan nun punto fixo,
+órbitas periódicas ou cuaseperiódicas para $t\rightarrow\infty$, senón que se moven erráticamente nun
+espazo que denominaremos atractor estraño. Ademais, "determinista"
+vén a dicir que non hai variables aleatorias no sistema, senón que este movemento confuso
+xérase unicamente polas non linearidades do sistema. Outros sistemas caóticos con atractores
+estraños ampliamente estudados son por exemplo os sistemas de Rössler ou de Hénon.
+
+
+Para falar da diverxencia entre taxectorias (ou dependencia significativa fronte a CI)
+debemos lembrar o teorema \ref{theorem:cond ini}
 onde viamos que a separación de dúas traxectorias de condicións iniciais próximas non podía medrara máis rápido que 
 a exponencial, de feito ao falar de traxectorias, elas $||\delta||$ denota a
 separación entre elas, nun sistema caótico atopamos precisamente que 
 \begin{align}
-    ||\delta(t)|| \approx ||\delta_0|| \e^{\lambda t}
+    ||\delta(t)|| \approx ||\delta_0||\ \e^{\lambda t}
 \end{align} 
 onde $\lambda$ recebe o nome de \textit{exponente de Lyapunov}. Ao vir modulada pola exponencial atopamos que para
 $t$ baixos as traxectorias están moi próximas entre elas pero ao superar un horizonte $t_h$ finito a separación 
 é moi significativa
-
 \begin{align}
-    t_h \approx \mathcal{O}\left( \frac1\lambda \ln\frac a{||\delta_0||} \right)
+    t_h \approx \mathcal{O}\left( \frac1\lambda \ln\frac a{||\delta_0||} \right).
 \end{align}
+En todo caso, esta separación non pode ser infinita, como veremos, polo que debe saturar a un valor comparable ao diámetro do
+atractor do sistema e, ademais, a curva $||\delta||$ terá bastante ruído xa que non é unha relación exacta. Unha visualización
+gráfica moi intuitiva deste comportamento é \cite{veritasium}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{delta_lyapunov.png}
+    \caption{Evolución temporal da separación de traxectorias no sistema de Lorenz.\cite{strogatz-2024}}
+\end{figure}
 
-En todo caso dicir que esta separación tamén satura (polo tema do atractor) e que ten ruido por movidas
-
-antes de falar de lyapunov falar do teorema de Liouville e a contracción do volume de fases: sistemas disipativos
-strogatz p 348
-
-Agora meto a definición de Caos que ten Strogatz 
-
-\subsubsection{Atractores estraños}
-introduccion aos diagramas de Poincaré e de Lorenz
-
+Por outra banda, unha forma de ver que as traxectorias non se asentan sobre unha órbita pechada ou converxen a un punto fixo
+é estudando o volume no espazo de fases. Hai un resultado en dinámica de sistemas que reza que dado un campo $F(X)$ entón 
+o volume do espazo de solucións satisfai que
+\begin{align}
+    \dot V = \int_{V_0} \nabla\cdot F(X) \dd V.
+\end{align} 
+No caso do sistema de Lorenz atopamos que o sistema é disipativo (o volume non se conserva) e máis concretamente que o
+volume tende a cero cando $t\rightarrow\infty$,
+\begin{align}
+    V(t) = V(0)\e^{-(\sigma +b +1)t}.
+\end{align}
+Por iso, aínda que comezemos cun volume absurdamente grande de CI, eventualmente o conxunto límite 
+(chamémolo atracator) no que se asentan as 
+solucións carecerá de volume polo que estas traxectorias necesariamente deberanse asentar sobre unha variedade non 3D. 
+Poderemos descartar os ciclos límite e os puntos fixos como unha posibilidade para aqueles moventos erráticos
+que aparecen para certos parámetros (a dinámica que xa estudamos non é suficiente para describir ese comportamento), 
+así pois estamos fronte a algún tipo máis exótico de conxunto: un atractor estraño.
 
 \subsubsection{Devaney e os fractais}
+Antes de falar dos atractores estraños e así por fin poder saltar a falar do noso modelo de Kuramoto faremos un brevísimo
+visual sobre a xeometría fractal. Este tema pode parecer moi alleo ao noso problema, xa o sinala en xeral Devaney
 <<Technically, there is no (formal) connection between the fields of dynamical systems and
 fractal geometry. Dynamics is the study of objects in motion such as iterative
-processes; fractals are geometric objects that are static images.>>\cite{devaney-2020}
+processes; fractals are geometric objects that are static images.>>\cite{devaney-2020}. No entanto, 
+a sección cruzada dos atractores
+estraños son usualmente equivalentes topoloxicamenteao conxunto de Cantor $K$ que é un fractal, 
+así será relevante polo menos saber que é o que temos entre mans.
+\begin{definicion}
+    Se un conxunto $\Omega$ ten dimensión propia non enteira maior á topoloxica e menor á do espazo
+    onde habita e é autosimilar, i.e, collendo só un anaco de $\Omega$ pódese reconstruír a totalidade do conxunto
+    vía magnificación, entón dise que $\Omega$ é un fractal.
+\end{definicion}
+A propiedade fundamental dun fractal é que a súa dimensión propia é non enteira,
+a propiedade de autosimilitude pode verificarse só parcialmente. A definición de dimensión de fractal é bastante complexa
+e non existe ningún consenso sobre ela, unha discusión pormenorizada aparece en \cite{falconer-1990}, a dimensión
+que en xeral se toma como a dimensión propia dun fractal é a dimensión de Hausdorff-Besicovitch ($D_{HB}$), mais esta
+é moi complicada de calcular e recórrese a calcular computacionalmente a dimensión de boxcounting ($D_{box}$), 
+a que empregaremos, ou
+a de correlación ($D_{corr}$). Existe unha relación entre as dimensións que é 
+$D_T\leq D_{HB}\leq D_{corr}\leq D_{box}\leq D_{espazo}$.
 
-\subsubsection{Ferradura de Smale: Stretching and Folding}
+\todo{só se o empregamos ao final}
+Nós á hora de realizar algún cálculo empregamos a dimensión de boxcounting que se pode construír intutivamente 
+dada unha lei de potencias que depende da dimensión do espazo $d$ como $N(\varepsilon)\sim V_d/\varepsilon^d$ 
+(o que quere dicir que estamos dividindo o espazo en caixitas):
+\begin{align}
+    D_{box} = \lim_{\varepsilon\rightarrow0} \frac{\ln N(\varepsilon)}{ln{(1/\varepsilon)}}.
+\end{align}
+
+Para pechar a sección vexamos o exemplo do conxunto de Cantor. Collemos o segmento $[0,1]$, se o dividimos en 3 partes
+e desbotamos a do medio temos dous conxuntos exactamente iguais que ao multiplicar por 3 obtemos de novo o conxunto
+inicial (autosimilitude), repetimos a operación de división: temos agora 4 anacos iguais e recuperamos o orixinal 
+multiplicando por 9... Se iteramos esta operación de división infinitas veces acabamos quedando cun conxunto que só 
+alberga puntos illados completamente disconexos uns dos outros, este é o conxunto de Cantor. Este conxunto é autosimilar,
+pola construcción explicitada antes, e ademais a súa dimensión é
+\begin{align}
+    D = \frac{\ln2}{\ln3}\approx 0.63\dots
+\end{align}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Cantor_set.png}
+    \caption{Representación do conxunto de Cantor.\cite{cantor-wikipedia}}
+\end{figure}
+
+
+\subsubsection{Atractores estraños}
+Os atractores non son nada novidosos para nós, por exemplo os puntos fixos e ciclos límite son tipos de atractores
+que xa estudamos na sección anterio, agora concretemos un pouco mellor que é isto de <<atractor>>.
+\begin{definicion}
+    Defínese \textbf{atractor} como aquel conxunto $\Lambda$ compacto que satisfai: (a) É un conxunto invariante, o que quere
+    dicir que para unha traxector $X(t)$ esta comeza e permanece en $\Lambda\ \forall t$; (b) Hai un aberto $U\supset \Lambda$
+    tal que se $X_0\in U$ entón a solución asociada converxe a $\Lambda$ para $t\rightarrow\infty$. O conxunto $U$ máis grande
+    posible é o val de atracción de $\Lambda$; (c) $\Lambda$ é minimal: $\nexists \Lambda'\subset \Lambda$ tal que 
+    $\Lambda'$ é atractor; (d) Se $Y_1,Y_2\in\Lambda$ existe unha solución $X(t)\subset U$ que pasa por ambos puntos.
+\end{definicion}
+Aquel atractor que satisfaga (d) dise que é un atractor transitivo. O apelido estraño dun atractor, que pode ser substituído
+por caótico ou fractal, responde a un $\Lambda$ que sexa moi sensible ás CI. Normalmente estes conxuntos son fractais, aínda
+que esta non é unha propiedade universalmente aceptada, pois non hai unha xustificación matemática formal que
+sosteña a afirmación.
+
+\todo{a sección pechoa falando coa sección ed poincare e lorenz e mosntrando que a intersección é Cantor
+que necesitarei para estudar o modelo. meter as imaxes vaya}
 
 
 
 
-\subsection{Comportamento colectivo}
+\subsubsection{Ruta ao caos}\label{sec:rutas}
+Unha última pregunta que nos faremos antes de falar do modelo de Kuramoto per sé é como pode ser que traxectorias
+que diverxan continuamente (como nos dicía o exponente de Lyapunov) permanezan delimitadas nun conxunto.
+A razón é basicamente a mesma que pola que os atractores estraños semellan ser fractais. O mecanismo de aparición 
+dos atractores estraños que xustifica ese comportamento sobre o que nos interrogababamos é a iteración do proceso de
+estiramento e pregado, Strogatz \cite{strogatz-2024} fai un símil moi ocorrente para exemplificalo: imaxina que a 
+traxectoria é unha masa e queres facer pastel de follado, para facer as follas debes estirar e pregar a masa moitas
+veces. Coas traxectorias é o mesmo, estíranse e préganse un sin fin de veces resultado así un atractor estraño.
+Os casos máis representativos son as do sistema de Henón e da ferradura de Smale 
+Este mecanismo exíselle ao sistema que este debe ser disipativo para a construcción, o que quere dicir que nunca atoparemos
+caos en sistemas hamiltonianos; isto é sólido con que atoparamos que o volume no sistema de Lorenz tenda a anularse.
+A razón última da aparición do caos é polo fénomeno da fervenza de duplicación de período, de aí que o caos só apareza
+para certos valores dos parámetros, como xa se podía prever na sección de bifurcación, 
+amosamos o caso do sistema de Rössler.
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.64\textwidth}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1.1\linewidth]{vanderpol2.png}
+    \caption{Sistema dinámico de Rössler experimentando fervenza de duplicación de período ao variar
+    só o parámetro C. \cite{Olsen_Degn_1985}}
+    \end{figure}
+  \end{minipage}
+  \begin{minipage}{0.35\textwidth}\vspace*{-2em}
+    \begin{align}
+        \left\{\begin{array}{rl}
+        \dot x & = -y-z\\
+        \dot y & = x +Ay \\
+        \dot z & = B + z(x-C)
+        \end{array}\right.
+    \end{align}
+  \end{minipage}\hfill
+\end{figure}
+
+\missingfigure{teño que meter a gráfica esta de Strogatz onde saen as traxectorias Lorenz duplicandose}
+
+
+
+\subsection{Comportamento colectivo}\todo{repetir do Strogatz literalmente todo}
+
 Sistemas a altas dimensións e a posibilidade de sincronización. Cuomo's theorem, Kuramoto model
 \subsubsection{Visualización e parámetros de orde}
 \subsubsection{Acople de campo medio}
