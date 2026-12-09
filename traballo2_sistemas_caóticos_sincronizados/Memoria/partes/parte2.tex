@@ -45,6 +45,7 @@ en sistemas de EDOs, logo
     Sexa o problema do valor inicial $\dot X = F(X),\ X(0)=X_0$, se $F\in C^1(I)$ con $I$ un aberto,
      polo menos, entón existe $X(t)$ que é
     solución única do problema nun intervalo temporal $(-\tau,\tau)$
+    \label{theorem:exist}
 \end{teorema}
 Este teorema asegúranos que o fluxo $\phi_t(X_0)$ sexa unha aplicación inxectiva, ademais hai outro resultado que 
 como corolario nos
@@ -60,6 +61,7 @@ iniciais, o teorema que o xustifica reza
     \begin{align}
         \abs{Y(t) - X(t)} \leq \abs{Y_0 - X_0}\exp{K(t-t_0)}.
     \end{align} 
+    \label{theorem:cond ini}
 \end{teorema}
 Podemos, por tanto, afirmar que dúas solucións distintas non poden diverxer entre elas máis rápido que a exponencial. Nótese
 ademais que se $K<0$ entón ambas solucións converxen ao mesmo punto cando $t\rightarrow\infty$ e se $K>0$ quere dicir que ambas
@@ -93,11 +95,11 @@ debemos coidar que aparece unha diverxencia nun tempo positivo finito e a priori
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{0.43\linewidth}
-        \includegraphics[width=0.8\textwidth]{loxistica_ecuacion.png}
+        \includegraphics[width=\textwidth]{loxistica_ecuacion.png}
         \caption{Representación do campo.}
     \end{subfigure}\hspace{1.4em}
     \begin{subfigure}[b]{0.42\linewidth}
-        \includegraphics[width=0.8\textwidth]{loxistica_analitica.png}
+        \includegraphics[width=\textwidth]{loxistica_analitica.png}
         \caption{Solución analítica.}
     \end{subfigure}
     \caption{Ecuación loxística.}
@@ -148,22 +150,111 @@ dimensión dous aparece a nova posibilidade das oscilacións periódicas, isto c
 sistemas dinámicos en até dúas dimensións, salvando moitos subcomportamentos, como por exemplo poden ser as órbitas 
 homoclínicas debidas á presencia de varios puntos de silla e algún autovalor complexo.
 
-Un caso típico é o do oscilador de van der pol
+Un caso típico é o do oscilador de van der pol (igual as neuronas individuais sirven xa como exmeplo)
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.43\linewidth}
+        \includegraphics[width=\textwidth]{vanderpol1.png}
+        \caption{Traxectorias temporais.}
+    \end{subfigure}\hspace{1.4em}
+    \begin{subfigure}[b]{0.42\linewidth}
+        \includegraphics[width=\textwidth]{vanderpol2.png}
+        \caption{Traxectorias no diagrama de fases.}
+    \end{subfigure}
+    \caption{Solucións do oscilador de van der Pol.}
+\end{figure}
 
 \subsubsection{Funcións de Lyapunov}
+Un método analítico de clasificar o tipo de estabilidade dun sistema na contorna dun punto fixo é mediante as funcións
+de Lyapunov segundo reza o seguinte teorema
 \begin{teorema}[de estabilidade de Lyapunov]
+    Sexa $X^*$ un punto fixo de $\dot X = F(X)$. Sexa $L:S\subset\mathbb R^N\longrightarrow \mathbb R$ función $C^1(S)$ con $S$
+    aberto tal que $X^*\in S$. Logo, se se satisfai (a) $L(X^*)=0$ e $L(X)>0\ \forall X\neq X^*$ 
+    (b) $\dot L \leq 0 \ \forall X\neq X^*$, 
+    dise que $X^*$ é punto estable e se ademais satisfaise (c) $\dot L < 0 \ \forall X\in S$
+    entón $X^*$ é asintoticamente estable.
 \end{teorema}
+Á función $L$ chámase función de Lyapunov, se ademais esta $L$ satisfai (c) dise función de Lyapunov estricta. O problema 
+da técnica que se deriva do teorema é atopar a función $L$, non existe un método estricto para construír este tipo de funcións
+e normalmente constrúense por inspección. No caso, por exemplo, de sistemas mecánicos normalmente temos unha boa función
+de Lyapunov asociada ao problema: a enerxía mecánica. Este teorema é especialmente práctico para caracterizar os \textit{vais
+de atracción}\footnote{Trad. <<\textit{Basin of atraction}>>.} que definimos
+\begin{definicion}
+    Chamamos val de atracción a un conxunto $S\subset \mathbb R^N$ de condicións iniciais $X_0$ que converxan ao mesmo
+    punto fixo, i.e., $\phi_{\pm\infty}(X_0)\rightarrow X^*\ \forall X_0\in S$.
+\end{definicion}
+Aquela persoa versada en topoloxía xeral darase conta que en xeral estamos traballando sobre variedades diferenciais, por tanto,
+elementalmente son espazos metrizables o que se traduce en que se satisfan os axiomas de separabilidade de 
+Hausdorff\cite{masa-2020}: podemos
+separar a nosa variedade nun conxunto de subespazos, por exemplo, nos vais de atracción e estudar os comportamentos do 
+sistema por separado sen preocuparnos no que pase nos subespazos contiguos.
 
 \subsubsection{Diagramas de bifurcación}
 cascada de duplicación de período, diagramas de bifurcacións, renormalización e universalidade de Feigenbaum
 
+
 \subsection{Dinámica 3D: aparición do caos}
+Se a dinámica en sistemas 1D e planos está completa sería natural preguntarse se se poden extender os resultados anteriores a
+dimensións arbitrarias, un primeiro paso sería estudar que ocorre para o caso tridimensional. Afortunadamente a dinámica
+en máis dimensións adquire un montón de comportamentos exóticos que aínda se seguen sen comprender moi ben, entre os novos
+fenómenos o que máis se destaca é o do caos.
 Aínda que nós non imos estudar o comportamento caótico do sistema é interesante coñecer algún dos poucos resultados que se
-atoparon neste 
+atoparon neste ámbito. 
+
+A dinámica que estudamos na sección anterior foi descrita con resultados que xa se coñecían na década dos 20 do século pasado,
+non foi até o ano 1963 grazas á aparición dos primeiros superordenadores que Lorenz propúxose resolver un sistema de ecuacións
+en tres dimensións que describe unha simplificación extrema da dinámica de correntes de vento na atmosfera
+\begin{align}
+    \left\{\begin{array}{rl}
+        \dot x & = \sigma(y-x)\\
+        \dot y & = rx -y -xz\\
+        \dot z & = xy - bz
+    \end{array}\right. .
+\end{align}
+Ao resolver computacionalmente o sistema de Lorenz este atopou que para os valores dos parámetros $\sigma = 10, b = \frac83, 
+r = 28$ ocorría algo moi peculiar coas traxectorias: para tempos moi altos as traxectorias non converxían nin a un punto fixo
+nin a un ciclo límite, seguían movéndose dunha forma confusa polo espazo de fases. E non só iso, senón que ademais para dúas
+condicións iniciais moi próximas entre elas as traxectorias sepáranse a un ritmo alarmante e son completamente distintas 
+entre elas nun tempo finito, o que quere dicir que un sistema caótico é altamente sensible ás condicións inicias; será 
+precisamente esta propiedade a que defina o caos. Cando falamos de caos non estamos falando de que un sistema non sexa 
+determinista, dado un problema de condicións iniciais existe unha única solución como reza o 
+teorema \ref{theorem:exist}.
+Para falar da diverxencia entre taxectorias debemos lembrar o teorema \ref{theorem:cond ini}
+onde viamos que a separación de dúas traxectorias de condicións iniciais próximas non podía medrara máis rápido que 
+a exponencial, de feito ao falar de traxectorias, elas $||\delta||$ denota a
+separación entre elas, nun sistema caótico atopamos precisamente que 
+\begin{align}
+    ||\delta(t)|| \approx ||\delta_0|| \e^{\lambda t}
+\end{align} 
+onde $\lambda$ recebe o nome de \textit{exponente de Lyapunov}. Ao vir modulada pola exponencial atopamos que para
+$t$ baixos as traxectorias están moi próximas entre elas pero ao superar un horizonte $t_h$ finito a separación 
+é moi significativa
+
+\begin{align}
+    t_h \approx \mathcal{O}\left( \frac1\lambda \ln\frac a{||\delta_0||} \right)
+\end{align}
+
+En todo caso dicir que esta separación tamén satura (polo tema do atractor) e que ten ruido por movidas
+
+antes de falar de lyapunov falar do teorema de Liouville e a contracción do volume de fases: sistemas disipativos
+strogatz p 348
+
+Agora meto a definición de Caos que ten Strogatz 
+
 \subsubsection{Atractores estraños}
 introduccion aos diagramas de Poincaré e de Lorenz
+
+
 \subsubsection{Devaney e os fractais}
+<<Technically, there is no (formal) connection between the fields of dynamical systems and
+fractal geometry. Dynamics is the study of objects in motion such as iterative
+processes; fractals are geometric objects that are static images.>>\cite{devaney-2020}
+
 \subsubsection{Ferradura de Smale: Stretching and Folding}
+
+
+
 
 \subsection{Comportamento colectivo}
 Sistemas a altas dimensións e a posibilidade de sincronización. Cuomo's theorem, Kuramoto model
