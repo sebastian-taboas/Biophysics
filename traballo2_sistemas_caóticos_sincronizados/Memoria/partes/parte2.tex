@@ -1,13 +1,165 @@
+
+
+Como se adiantaba na sección anterior, hai sistemas biolóxicos que podemos modelar como sistemas dinámicos, ou sexa, como un
+sistema de ecuacións diferenciais ordinarias, en xeral non lineares, cuxa única variable independente é o tempo $t$. Para 
+falar con propiedade e estudar o noso 
+modelo para as ondas cerebrais sustentarémonosnunha previa base matemática dos sistemas dinámicos. Aínda que no noso caso 
+estamos falando dun sistema con N ecuacións (onde este N será un número bastante alto) comezaremos dando un par de nocións 
+xerais de sistemas de baixas dimensións que nos axudará a comprender o comportamento dun sistema en altas dimensións.
+Empezaremos facendo un breve visual sobre a dinámica plana para logo afondar un pouco no enigmático caso 3D,
+trataremos cuestións como os tipos de comportamento posibles e como estudar calquera deste tipo de sistemas.
+
 \subsection{Dinámica de sistemas 1D e 2D}
-Quero avanzar notoriamente rápido, así que resolvo este apartado simplemente enunciando que os 
-sistemas D<=2 son "completos" polos teoremas de Poincaré-Bendixon e Hartman-Grobman, e que o caos xorde a partir de 3D.\\
-Enunciar teorema/funcións de Lyupanov e diagramas de órbitas. Se introducimos os puntos fixos e só dicimos que hai
-fontes, pozos e puntos de silla\\
+Poderiamos extendernos moitísimo nesta sección, no entanto a física que pechan estos sistemas é bastante limitada,
+de feito pódese dicir que a física de sistemas en unha e dúas dimensións está \textit{completa}. Grazas aos teoremas de
+Hartman-Grobman e de Poincaré-Bendixon todos os posibles comportamentos destes sistemas limítanse a un certo
+número de fenómenos elementais. Fagamos un breve visual
+
+\begin{definicion}[Sistemas dinámicos]
+    Defínese un sistema dinámico como aquela regra 
+    \begin{align}
+        \dot{X} = F(X,t),
+    \end{align}
+    i.e, un sistema de ecuacións diferencias ordinarias, onde $X(t)$ é un campo vectorial que depende unicamente 
+    do tempo ($X(t):\mathbb{R}\longrightarrow\mathbb{R}^N$)
+    e $\dot{X}$ sinala a derivada temporal de $X$. Nótese que se $N=1$ redúcese a un campo escalar. Dicimos que se $F(X)$
+    non ten dependencia temporal explícita é un sistema autónomo, en caso contrario é non autónomo.
+\end{definicion}
+
+Nós só traballaremos con sistemas autónomos, aínda que en xeral é posible convertir un sistema non autónomo nun autónomo
+con tan só engadir unha ecuación máis ao sistema cun cambio de variable. Os sistemas dinámicos, xunto cunha condición
+inicial (CI) ($X(0)=X_0$), o que se di \textit{problema de valores iniciais de Cauchy},
+ en xeral son moi difíciles
+(ou incluso imposibles)
+de resolver analiticamente ao ser ED non lineais e teremos que recorrer a métodos numéricos, un primer resultado necesario 
+de enunciar para poder traballar con estos sistemas sistemas é claramente o requisito de existencia e unicidade de solucións
+para ter claro que estamos facendo física. Primeiro unha definición
+\begin{definicion}
+    Sexa un sistema dinámico $\dot{X} = F(X,t)$, entón defínese o \textbf{fluxo} asociado ao sistema como a familia de funcións 
+    $\phi(t,X_0):\mathbb{R}\times \mathbb R^N \longrightarrow \mathbb R^N$ que son solucións do sistema. 
+\end{definicion}
+Como é o caso do teorema de Picard-Lindelöf para EDOs, enunciamos un teorema equivalente para o problema de Cauchy 
+en sistemas de EDOs, logo
+
+\begin{teorema}[Existencia e Unicidade de solucións]
+    Sexa o problema do valor inicial $\dot X = F(X),\ X(0)=X_0$, se $F\in C^1(I)$ con $I$ un aberto,
+     polo menos, entón existe $X(t)$ que é
+    solución única do problema nun intervalo temporal $(-\tau,\tau)$
+\end{teorema}
+Este teorema asegúranos que o fluxo $\phi_t(X_0)$ sexa unha aplicación inxectiva, ademais hai outro resultado que 
+como corolario nos
+asegura que o fluxo sexa continuo en $X_0$ o que significa que hai unha dependencia continua nas solucións das condicións
+iniciais, o teorema que o xustifica reza
+\begin{teorema}
+    Sexa o sistema $\dot X = F(X)$ onde $C^1(I)\ni F:\mathbb R^N \longrightarrow \mathbb R^N$. Se $X(t)$ é solución do sistema
+    para unha condición inicial $X_0$ nun intervalo pechado $T$, entón hai un veciño $U \subset \mathbb R^N$ de $X_0$ e
+    constante $K$\footnote{En \cite{hirsch-2013} sinálase que $K$ é constante Lipschitz, aínda que, con certa modificación, 
+    en \cite{strogatz-2024} esta constante é o que se chama constante de Lyapunov, falaremos máis desta constante en sentido
+    Lyapunov en sistemas caóticos.} tal que para un $Y_0\in U$ hai unha solución única $Y(t)$ do sistema no mesmo pechado $T$.
+    Ademais satisfaise $\forall t\in T$ que
+    \begin{align}
+        \abs{Y(t) - X(t)} \leq \abs{Y_0 - X_0}\exp{K(t-t_0)}.
+    \end{align} 
+\end{teorema}
+Podemos, por tanto, afirmar que dúas solucións distintas non poden diverxer entre elas máis rápido que a exponencial. Nótese
+ademais que se $K<0$ entón ambas solucións converxen ao mesmo punto cando $t\rightarrow\infty$ e se $K>0$ quere dicir que ambas
+traxectorias proveñen do mesmo punto a un $t\rightarrow -\infty$.
+
+Como xa comentamos, resolver estos sistemas moitas veces é unha tarefa titánica ou imposible, polo que recorremos a unha serie de
+técnicas que nos permita estudar o seu comportamento. O primeiro, como é típico na física, 
+é estudar a estabilidade do sistea que ocorre nos puntos fixos ou de equilibrio, aqueles para os que
+$X(t) = cte = X^* \forall t\Rightarrow \dot X = 0 = F(X*)$. Se nos limitamos ao caso 1D podemos estudar o entorno dos 
+puntos que satisfan esta condición: dada unha condición inicial $X_0$ próxima a $X^*$ dicimos que se a solución converxe ao 
+punto de equilibrio para $t\rightarrow\infty$ entón $X^*$ é un pozo e, pola contra, se a solución diverxe afastándose do equilibrio para
+$t\rightarrow\infty$, entón $X^*$ é unha fonte. Analiticamente podemos ver isto simplemente vendo o signo da derivada do campo,
+ou sexa $\operatorname{signo}(F'(X^*))$, se o signo é positivo entón $X^*$ é unha fonte e as traxectorias afástanse do equilibrio,
+se é negativo entón $X^*$ é un pozo e as traxectorias converxen ao equilibrio e do caso límite $\operatorname{signo}(F'(X^*))=0$
+dise que o $X^*$ é un punto non hiperbólico o que quere dicir que a estabilidade é moi sensible ás non linearidades do campo
+e debénse estudar termos de maior orde. Un exemplo típico para estudar isto é coa ecuación loxística que nunha versión
+normalizada a un esta é 
+\begin{align}
+    \dot x = rx(1-x).
+\end{align} 
+Claramente os seus puntos de equilibrio ($\dot x(x^*)=0$) son $x^*_1 =0, x^*_2=1$, calculando o signo da derivada $F'=r(1-2x)$
+no primeiro caso é positiva (de momento asumimos que $r>0$) e no segundo é negativa, logo $x^*_1$ é unha fonte e $x^*_2$
+un pozo. Este primer sistema non lineal ten solución analítica que é 
+\begin{align}
+    x(t) = \frac{x_0}{x_0 + (1-x_0)\e^{-rt}}.
+\end{align}
+Vemos que esta función converxe ao pozo $x^*=1$ sempre que $x_0\in (0,\infty)$, considerar CI fóra deste intervalo non ten sentido 
+normalmente porque é un modelo de poboación (non pode haber poboacións negativas); se de todos xeitos as considerásemos
+debemos coidar que aparece unha diverxencia nun tempo positivo finito e a priori non hai ningún mecanismo que permita
+á poboación sortear a diverxencia e chegar até o punto estable.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.43\linewidth}
+        \includegraphics[width=0.8\textwidth]{loxistica_ecuacion.png}
+        \caption{Representación do campo.}
+    \end{subfigure}\hspace{1.4em}
+    \begin{subfigure}[b]{0.42\linewidth}
+        \includegraphics[width=0.8\textwidth]{loxistica_analitica.png}
+        \caption{Solución analítica.}
+    \end{subfigure}
+    \caption{Ecuación loxística.}
+\end{figure}
+
+Co exposto até agora un xa se fai unha boa idea de como manexar sistemas undimensionais, no entanto temos que seguir avanzando
+e escalando dimensións. Un primeiro resultado fundamental para extender estas nocións a sistemas con máis parámetros é o
+seguinte teorema.
+\begin{teorema}[de Hartman-Grobman]
+    Sexa $\dot X = F(X)$ un sistema autónomo con $F\in C^1(I)$ e $X^*$ punto de equilibrio e sexa $DF|_{X^*}$ a matriz xacobiana
+    de $F(X)$ no punto de equilibrio. Se $\nexists \lambda/\operatorname{Re}=0$ autovalor de $DF|_{X^*}\Rightarrow \exists h$ 
+    homeomorfismo tal que nunha veciñanza de $X^*$ sistema non lineal é homeoformo ao sistema linealizado $\dot Y = DF|_{X^*} Y$
+\end{teorema}
+
+Este é un resultado potentísimo da matemática de sistemas dinámicos: permítenos estudar en moi boa aproximación os comportamentos
+non lineares cun cálculo moi sinxelo. A idea sería igual que antes, atopar os ceros de $F(X)$ e logo derivar o campo, aínda
+que neste caso ao ser un campo vectorial temo que empregar a xacobiana, que en principio non é moi intuitivo cal é o signo
+dunha matriz. Para traballar con ela o que faremos será estudar o signo dos autovalores, como non
+impoñemos ningunha restricción sobre o campo, en xeral $\lambda\in\mathbb C$. No caso 2D podemos distinguir os seguintes casos:
+(a) Ambos $\lambda$ son reais positivos, logo estamos fronte unha fonte; (b) ambos $\lambda$ son reais negativos, é un pozo;
+(c) os $\lambda$ son de signos contrarios pero non nulos, logo é o que se denomina punto de silla;
+(d) son complexos conxugados, (d1) se $\operatorname{Re}(\lambda)>0$ son espirais diverxentes e (d2) se 
+$\operatorname{Re}(\lambda)<0$ son espirais converxentes; (e) se $\operatorname{Re}(\lambda)=0$ estamos fronte a un punto non
+hiperbólico polo que o comportamento será moi sensible ás non linearidades, o caso específico no que os $\lambda$ sexan 
+imaxinarios puros conxugados suele aparecer unha órbita pechada e periódica que é moi sensible a perturbacións.
+
+Porén, aínda non temos unha descrición completa da dinámica bidimensional, limitámonos a estudar o comportamento local
+arredor de puntos de equilibrio, mais no plano poden existir traxectorias que non converxan a ningún deses puntos e aínda
+así sexan estables: falamos de solucións periódicas confinadas nunha rexión do espazo de fases que converxan a un ciclo límite.
+Un dos maiores hitos matemáticos nos sistemas dinámicos é a enunciación do seguinte teorema de Poincaré-Bendixon o cal
+impón unha forte restricción sobre a dinámica plana grazas á que se pode dar unha descrición completa dos posibles 
+comportamentos que poidan ocorrer neste tipo de sistemas, de aí que se poida dicir que a dinámica até 2 dimensión está 
+\textit{completa}. 
+
+\begin{teorema}[de Poincaré-Bendixon]
+    Supoñamos que: (a) $R\subset\mathbb R^2$ é pechado e acotado (compacto); (b) $\dot X = F(X)$ autónomo é un campo vectorial, 
+    polo menos, $C^1(U)$ onde $U\subset R$; (c) $R$ non contén puntos fixos, logo, $\nexists X^*/ F(X^*)=0$; 
+    (d) $\exists \gamma\subset R$ sendo $\gamma(t)$ unha traxectoria, i.e., $\gamma(t)\in R \forall t$. Entón pode dicirse 
+    que $\gamma$ é unha órbita pechada ou unha espiral que xira cara unha órbita pechada $\tilde{\gamma}(t)$ para 
+    $t\longrightarrow\infty$. En todo caso, $R$ contén unha órbita pechada.
+\end{teorema}
+
+A enunciación aquí empregada do teorema é a que aparece en \cite{strogatz-2024}, unha exposición matemática moito máis rigurosa
+e onde se poden ver moitos máis detalles aparece en \cite{hirsch-2013}. Polas condicións do teorema implícase que
+unha traxectoria que permaneza confinada e non converxa a un punto de equilibrio debe acabar describindo unha órbita periódica.
+Así, mentres que en unha dimensión as traxectorias só poden evoluír cara puntos de equilibrio ou afastarse deles, en 
+dimensión dous aparece a nova posibilidade das oscilacións periódicas, isto computa a totalidade dos comportamentos dos
+sistemas dinámicos en até dúas dimensións, salvando moitos subcomportamentos, como por exemplo poden ser as órbitas 
+homoclínicas debidas á presencia de varios puntos de silla e algún autovalor complexo.
+
+Un caso típico é o do oscilador de van der pol
+
 \subsubsection{Funcións de Lyapunov}
+\begin{teorema}[de estabilidade de Lyapunov]
+\end{teorema}
+
 \subsubsection{Diagramas de bifurcación}
 cascada de duplicación de período, diagramas de bifurcacións, renormalización e universalidade de Feigenbaum
 
 \subsection{Dinámica 3D: aparición do caos}
+Aínda que nós non imos estudar o comportamento caótico do sistema é interesante coñecer algún dos poucos resultados que se
+atoparon neste 
 \subsubsection{Atractores estraños}
 introduccion aos diagramas de Poincaré e de Lorenz
 \subsubsection{Devaney e os fractais}

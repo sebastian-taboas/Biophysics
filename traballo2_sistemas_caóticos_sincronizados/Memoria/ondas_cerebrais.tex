@@ -11,6 +11,7 @@
 \usepackage{esint}
 \usepackage{fancybox}
 \usepackage{graphicx}
+\graphicspath{{../Programas/Figuras/}}
 \usepackage{multirow}
 \usepackage{subcaption}
 \usepackage{float}
@@ -26,6 +27,22 @@
 \diffdef{ pvrule } { op-symbol = \partial}
 
 \usepackage{changepage}
+
+\usepackage{amsthm}
+\newtheoremstyle{teoremaestilo}
+  {10pt}       % Espazo por riba
+  {10pt}       % Espazo por abaixo
+  {\itshape}   % Tipo de letra do corpo
+  {1.5em}      % Sangría do corpo
+  {\bfseries}  % Tipo de letra do encabezamento
+  {.\\\hspace*{0.6em}}          % Puntuación despois do encabezamento
+  {0.35em}      % Espazo despois do encabezamento
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+
+\theoremstyle{teoremaestilo}
+\newtheorem{teorema}{Teorema}
+\newtheorem{definicion}{Definición}
+
 
 
 \usepackage{titlesec}
