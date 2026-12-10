@@ -14,7 +14,7 @@ Poderiamos extendernos moitísimo nesta sección, no entanto a física que pecha
 de feito pódese dicir que a física de sistemas en unha e dúas dimensións está \textit{completa}. Grazas aos teoremas de
 Hartman-Grobman e de Poincaré-Bendixon todos os posibles comportamentos destes sistemas limítanse a un certo
 número de fenómenos elementais. Fagamos un breve visual
-
+\subsubsection{Primeiras definicións}
 \begin{definicion}[Sistemas dinámicos]
     Defínese un sistema dinámico como aquela regra 
     \begin{align}
@@ -38,6 +38,8 @@ para ter claro que estamos facendo física. Primeiro unha definición
     Sexa un sistema dinámico $\dot{X} = F(X,t)$, entón defínese o \textbf{fluxo} asociado ao sistema como a familia de funcións 
     $\phi(t,X_0):\mathbb{R}\times \mathbb R^N \longrightarrow \mathbb R^N$ que son solucións do sistema. 
 \end{definicion}
+
+\subsubsection{Traxectorias: existencia, estabilidade e comportamentos}
 Como é o caso do teorema de Picard-Lindelöf para EDOs, enunciamos un teorema equivalente para o problema de Cauchy 
 en sistemas de EDOs, logo
 
@@ -166,7 +168,6 @@ Un caso típico é o do oscilador de van der pol (igual as neuronas individuais 
     \caption{Solucións do oscilador de van der Pol.}
 \end{figure}
 
-\subsubsection{Funcións de Lyapunov}
 Un método analítico de clasificar o tipo de estabilidade dun sistema na contorna dun punto fixo é mediante as funcións
 de Lyapunov segundo reza o seguinte teorema
 \begin{teorema}[de estabilidade de Lyapunov]
@@ -191,33 +192,35 @@ Hausdorff\cite{masa-2020}: podemos
 separar a nosa variedade nun conxunto de subespazos, por exemplo, nos vais de atracción e estudar os comportamentos do 
 sistema por separado sen preocuparnos no que pase nos subespazos contiguos.
 
-\subsubsection{Diagramas de bifurcación}\todo{sección de bifurcacións}
+\subsubsection{Diagramas de bifurcación}
 Normalmente o comportamento dos sistemas dinámicos depende moi fortemente dos parámetros de control, e.g., 
-o modelo loxístico \ref{eq:map_logis} depende do parámetro $r$ que ao cambiar o signo o comportamento dos 
-seus puntos fixos invírtese, chamamos a esta transición \textbf{bifurcación}. Podemos denotar un sistema que dependa
-dalgún parámetro $a$ como $\dot X=F_a(X)$, aínda que o omitiremos sempre. Os diagramas de bifurcación constitúen unha 
+o modelo loxístico \ref{eq:map_logis} depende do parámetro $r$ 
+cuxa variación de signo invirte a estabilidade dos seus puntos fixos, 
+chamamos a este tipo transicións \textbf{bifurcacións}. Os diagramas de bifurcación constitúen unha 
 ferramenta visual para analizar como cambia o comportamento asintótico dun sistema dinámico
-ao variar o seu parámetro.
+ao variar un parámetro.
 Para cada valor do parámetro represéntanse os estados aos que converxe o sistema tras un número suficientemente grande 
-de iteracións. No caso do mapa loxístico \ref{eq:map_logis} podemos escribilo como 
-$x_{n+1}=r x_n(1-x_n)$
-o parámetro $r$ controla a estabilidade da dinámica. Para valores pequenos de $r$, as órbitas converxen cara a un único punto 
-fixo estable. Ao aumentar o parámetro ata un valor crítico, este punto fixo perde a súa estabilidade e aparece unha órbita 
-periódica de período dous (dous "puntos fixos" alternantes). Este fenómeno denomínase bifurcación de duplicación de período e
-se seguimos aumentando $r$ o proceso de duplicación itérase até un $r_\infty$ xerando unha fervenza de duplicación de
-período. Observemos que ocorre para para o modelo loxístico
+de iteracións. No caso do mapa loxístico \ref{eq:map_logis}, que podemos escribir como 
+$x_{n+1}=r x_n(1-x_n)$,
+o parámetro $r$ controla a estabilidade da dinámica. Para certos valores de $r$, as órbitas converxen cara a un único punto 
+fixo estable. Logo, ao levar o parámetro ata un valor crítico, este punto fixo perde a súa estabilidade e aparece unha órbita 
+periódica de período dous (dous ``puntos fixos'' alternantes). Este fenómeno denomínase \textit{bifurcación de duplicación de 
+período} e,
+se continuamos aumentando $r$, o proceso de duplicación itérase até un $r_n$ xerando unha fervenza de duplicación de
+período (temos una $2^n$-órbita). Observemos que ocorre para para o modelo loxístico
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{orbitas_fin.png}
     \caption{Fervenza de duplicación de período no modelo loxístico.}
     \label{fig:fervenza}
 \end{figure}
-Este é un mecanismo polo que o caos se xera, como se comentará na sección \ref{sec:rutas},
-onde na rexión caótica pequenas diferenzas nas CI producen evolucións radicalmente distintas das traxectorias,
-o que se traduce que o comportamento a longo prazo resulta imprevisible (caos) a pesar de que o sistema está gobernado por 
-unha lei determinista. Non entanto, 
-dentro desta rexión continúan aparecendo illas de comportamento periódico, visibles como pequenas estruturas regulares 
-como se ven na imaxe \ref{fig:fervenza}.
+Este é un mecanismo mediante o que se pode acadar o caos, como 
+se comentará na sección \ref{sec:rutas}.
+Na rexión caótica, pequenas diferenzas nas CI producen evolucións radicalmente distintas das traxectorias,
+o que se traduce en que o comportamento a longo prazo resulta imprevisible (caos) malia que o sistema estea gobernado por 
+unha lei determinista. No entanto, 
+dentro desta rexión continúan aparecendo fiestras de comportamento periódico, visibles como pequenas estruturas regulares 
+como se observan na imaxe \ref{fig:fervenza}.
 
 
 \subsection{Dinámica 3D: aparición do caos}
@@ -252,9 +255,9 @@ Tomaremos a definición de que fai Strogatz \cite{strogatz-2024}
     O Caos é un comportamento aperiódico a longo prazo nun sistema determinista que
     exhibe unha dependencia significativa fronte as condicións iniciais
 \end{definicion}
-onde "comportamento aperiódico a longo prazo" vén a dicir que as traxectorias non se asentan nun punto fixo,
+onde ``comportamento aperiódico a longo prazo'' vén a dicir que as traxectorias non se asentan nun punto fixo,
 órbitas periódicas ou cuaseperiódicas para $t\rightarrow\infty$, senón que se moven erráticamente nun
-espazo que denominaremos atractor estraño. Ademais, "determinista"
+espazo que denominaremos atractor estraño. Ademais, ``determinista''
 vén a dicir que non hai variables aleatorias no sistema, senón que este movemento confuso
 xérase unicamente polas non linearidades do sistema. Outros sistemas caóticos con atractores
 estraños ampliamente estudados son por exemplo os sistemas de Rössler ou de Hénon.
@@ -301,7 +304,7 @@ Poderemos descartar os ciclos límite e os puntos fixos como unha posibilidade p
 que aparecen para certos parámetros (a dinámica que xa estudamos non é suficiente para describir ese comportamento), 
 así pois estamos fronte a algún tipo máis exótico de conxunto: un atractor estraño.
 
-\subsubsection{Devaney e os fractais}
+\subsubsection{Xeometría fractal}
 Antes de falar dos atractores estraños e así por fin poder saltar a falar do noso modelo de Kuramoto faremos un brevísimo
 visual sobre a xeometría fractal. Este tema pode parecer moi alleo ao noso problema, xa o sinala en xeral Devaney
 <<Technically, there is no (formal) connection between the fields of dynamical systems and
@@ -363,8 +366,9 @@ por caótico ou fractal, responde a un $\Lambda$ que sexa moi sensible ás CI. N
 que esta non é unha propiedade universalmente aceptada, pois non hai unha xustificación matemática formal que
 sosteña a afirmación.
 
-\todo{a sección pechoa falando coa sección ed poincare e lorenz e mosntrando que a intersección é Cantor
-que necesitarei para estudar o modelo. meter as imaxes vaya}
+a sección pechoa falando coa sección ed poincare e lorenz e mosntrando que a intersección é Cantor
+que necesitarei para estudar o modelo. meter as imaxes vaya\todo{completar} esta parte igual non fai tanta falta se ao 
+final tampouco emprego o boxcounting
 
 
 
@@ -372,9 +376,13 @@ que necesitarei para estudar o modelo. meter as imaxes vaya}
 \subsubsection{Ruta ao caos}\label{sec:rutas}
 Unha última pregunta que nos faremos antes de falar do modelo de Kuramoto per sé é como pode ser que traxectorias
 que diverxan continuamente (como nos dicía o exponente de Lyapunov) permanezan delimitadas nun conxunto.
-A razón é basicamente a mesma que pola que os atractores estraños semellan ser fractais. O mecanismo de aparición 
+ 
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.545\textwidth}
+    A razón é basicamente a mesma que pola que os atractores estraños semellan ser fractais. O mecanismo de aparición 
 dos atractores estraños que xustifica ese comportamento sobre o que nos interrogababamos é a iteración do proceso de
-estiramento e pregado, Strogatz \cite{strogatz-2024} fai un símil moi ocorrente para exemplificalo: imaxina que a 
+estiramento e pregado, Strogatz \cite{strogatz-2024}fai un símil moi ocorrente para exemplificalo: imaxina que a 
 traxectoria é unha masa e queres facer pastel de follado, para facer as follas debes estirar e pregar a masa moitas
 veces. Coas traxectorias é o mesmo, estíranse e préganse un sin fin de veces resultado así un atractor estraño.
 Os casos máis representativos son as do sistema de Henón e da ferradura de Smale 
@@ -383,17 +391,8 @@ caos en sistemas hamiltonianos; isto é sólido con que atoparamos que o volume 
 A razón última da aparición do caos é polo fénomeno da fervenza de duplicación de período, de aí que o caos só apareza
 para certos valores dos parámetros, como xa se podía prever na sección de bifurcación, 
 amosamos o caso do sistema de Rössler.
-\begin{figure}[H]
-  \centering
-  \begin{minipage}{0.64\textwidth}
-    \begin{figure}[H]
-    \centering
-    \includegraphics[width=1.1\linewidth]{vanderpol2.png}
-    \caption{Sistema dinámico de Rössler experimentando fervenza de duplicación de período ao variar
-    só o parámetro C. \cite{Olsen_Degn_1985}}
-    \end{figure}
-  \end{minipage}
-  \begin{minipage}{0.35\textwidth}\vspace*{-2em}
+  \end{minipage}\hfill
+  \begin{minipage}{0.41\textwidth}\vspace*{-2em}
     \begin{align}
         \left\{\begin{array}{rl}
         \dot x & = -y-z\\
@@ -401,16 +400,18 @@ amosamos o caso do sistema de Rössler.
         \dot z & = B + z(x-C)
         \end{array}\right.
     \end{align}
-  \end{minipage}\hfill
+    \begin{figure}[H]
+        \includegraphics[width=\linewidth]{Rossler.png}
+        \caption{Sistema dinámico de Rössler experimentando fervenza de duplicación de período ao variar
+    só o parámetro C. \cite{Olsen_Degn_1985}}
+    \end{figure}
+  \end{minipage}
 \end{figure}
 
-\missingfigure{teño que meter a gráfica esta de Strogatz onde saen as traxectorias Lorenz duplicandose}
 
+% \subsection{Comportamento colectivo}\todo{repetir do Strogatz literalmente todo}
 
-
-\subsection{Comportamento colectivo}\todo{repetir do Strogatz literalmente todo}
-
-Sistemas a altas dimensións e a posibilidade de sincronización. Cuomo's theorem, Kuramoto model
-\subsubsection{Visualización e parámetros de orde}
-\subsubsection{Acople de campo medio}
-$K_c$ e contribucións lock e drift
+% Sistemas a altas dimensións e a posibilidade de sincronización. Cuomo's theorem, Kuramoto model
+% \subsubsection{Visualización e parámetros de orde}
+% \subsubsection{Acople de campo medio}
+% $K_c$ e contribucións lock e drift
