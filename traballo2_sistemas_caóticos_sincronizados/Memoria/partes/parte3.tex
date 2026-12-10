@@ -2,17 +2,139 @@
 
 
 \subsection{Comportamento colectivo e sincronización}
-falar do de cuomo
+Agora que contamos cunha base dinámica extensísima introducimos o modelo de Kuramoto e como este se comporta, como
+xa viamos ao comezo desta exposición este modelo conta con $N$ dimensións onde $N$ é un número notablemente grande.
+Por extensión, este modelo dinámico debe contar con todos os comportamentos que estudamos na sección anterior, entre
+eles o caos, e agora poden xorder varias preguntas: pode haber fenómenos máis estraños que o caos ou a caso
+este comportamento pode verse atenuado? Un primeiro exemplo da fenomenoloxía que a nós nos importará
+pode dalo a demostración de Cuomo como se expón en \cite{strogatz-2024}, onde ao acoplar dous sistemas caóticos
+un consegue anular a erraticidade do outro: esta é o que chamamos sincronización. En concreto, Cuomo inxeñou un circuíto
+electrónico que era equivalente ao sistema de Lorenz e o utilizaba para transformar unha sinal de entrada, neste caso
+unha canción. Ao conectar a saída a un altavoz podía ouvir o caos e a canción presentaba un ruído indescriptible,
+como o son estático dunha radio,
+entón inxeñou tamén un receptor semellante que baixo uns certos parámetros conseguía dilucidar de novo 
+a canción do ruído, os sistemas sincronizáronse anulando o caos. Estudemos agora o noso modelo xunto este novo fenómeno,
+empezaremos por estudar analiticamente o modelo para saber con que traballamos para posteriormente aplicalo ao análise
+das ondas cerebrais.
 
-\subsubsection{Kuramoto all-to-all}
-\subsubsection{Parámetro de orde}
-\subsubsection{Osciladores locked e drifting}
+
+\subsubsection{Descripción do modelo}
+Teñamos presente de novo o sistema clásico do modelo de Kuramoto proposto en 1975
+\begin{align}
+    \dot\Theta_i = \omega_i + \frac KN\sum_{j=1}^{N} \sin(\Theta_j-\Theta_i).\label{eq:kuramoto}
+\end{align}
+O modelo é unh colección de oscilaores acoplados, as variables $\Theta_i$ representan a fase de cada oscilador,
+mentras que $\omega_i$ é a frecuencia natural dos osciladores. A constante $K$ é a forza de conectividade ou acoplo 
+entre eles e será o parámetro que module o comportamento do sistema entre o caos e a sincronización, o factor $N$ 
+só regula a normalización da suma para evitar que esta diverxa. En xeral,
+as frecuencias naturais pertencen a unha distribución de probabilidade $g(\omega)$ simétrica dada. 
+
+\subsubsection{Parámetro de orde complexo}
+Visualizar nun espazo de fases o sistema dinámico 
+\ref{eq:kuramoto}, \ref{eq:kuramoto_rede}, \ref{eq:kuramoto_hebb}
+é imposible para $N>3$, o que facemos no seu lugar, como xa se decatara o propio Kuramoto \cite{kuramoto-1984}
+é representalo cun número complexo que se denomina \textbf{parámetro de orde complexo}. Imaxinemos que representamos cada
+fase $\Theta_j$ nun plano $(x,y)$ coa parametrización ($\cos\Theta_j,\sin\Theta_j$), logo, pola fórmula de Euler,
+quere dicir que esta representación correspóndese a un número complexo de módulo un $\e^{i\Theta_j}$, ou sexa,
+o círculo unidade: cada fase vive xirando sobre o círculo unitario no plano complexo.
+Se consideramos toda a población de osciladores esta correspóndese a un número complexo
+\begin{align}
+    r\e^{i\Psi} = \frac1N \sum_{j=1}^{N}\e^{i\Theta_j}\label{eq:complex_param} 
+\end{align}
+que é precisamente o \textbf{parámetro de orde complexo}, este número pódese interpretar xeometricamente como o centroide
+de todos os osciladores no círculo unitario, $r$ e $\Psi$ represéntanse como cantidades promediadas. 
+Por construcción $r\in[0,1]$ onde os límites $r=0$ e $r=1$ correspóndense
+a un estado completamente incoherente e a un estado completamente coherente (digamos que todos os osciladores están
+en fase, ou sexa, sincronízanse), respectivamente. 
+
+Aínda que este $r$ sexa un parámetro non quere dicir que sexa constante, de feito depende fortemente do tempo como se
+pode intuír da expresión \ref{eq:complex_param} e ademais o seu comportamento vén modulado pola
+forza de acoplo dos osciladores. En xeral podemos atopar tres comportamentos de $r$ respecto do tempo:
+por unha banda $r$ pode tender cara $1$ o que quere dicir que o sistema acada a sincronización, pola contra $r$ pode
+anularse nun tempo finito (ou oscilar en valores moi baixos) o que quere dicir que o sistema permanece nun estado
+caótico do que non pode escapar sen interaccións externas, pero tamén pode ser que $r$ oscile bastante entre o cero
+e valores relativamente altos o que se traduce en que haxa unha sincronización parcial para certos $t$.
+Que $r$ compórtese dunha ou outra forma débese á intensidade de acoplo da rede, i.e., para $K$ pequeno os osciladores
+non se inflúencian moito entre eles polo que cada un oscila aproximadamente na súa frecuencia natural; pero se $K$ 
+supera un umbral $K_c$ a forza faise suficientemente manifesta para forzar a cada oscilar a seguir un ritmo común:
+os osciladores acadan a sincronización. En valores de $K\gtrsim K_c$ maniféstase o movemento períodico antes sinalado.
+Este comportamento do sistema respecto de $K$ lembra ás bifurcacións da sección \ref{sec:bifurcacions}, de feito
+para os valores $K>K_c$ sofre fervenza de duplicación de período.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{r_frente_K.png}
+    \caption{Representación cualitativa de $r$ fronte a $K$ \cite{strogatz-2024}.}
+\end{figure}
+Unha visualización interactiva moi práctica
+para ver como se comporta $r$ no tempo ao xogar cos parámetros é \cite{kuromatocycle}.
+
 \subsubsection{Acoplamento de campo medio}
+O noso punto de vista orixinal do sistema foi que cada oscilador interactuaba con cada un dos outros outros osciladores,
+agora pretendemos amosar outra perspectiva: que cada oscilador acóplese ao campo medio que xeran todos os demais. 
+A interacción do campo medio pode expresarse precisamente rescribindo o termo de acoplo coas cantidades $r$ e $\Psi$.
+\begin{align}
+    \nonumber \frac KN \sum_{j=1}^{N} \sin(\Theta_j-\Theta_i) =& 
+    \frac KN \sum_{j=1}^{N} \operatorname{Im}\left(\e^{i(\Theta_j-\Theta_i)}\right) =
+    \frac KN \operatorname{Im}\left(\e^{-i\Theta_i} \sum_{j=1}^{N} \e^{i\Theta_j}\right) =\\ 
+    &\nonumber K\operatorname{Im}\left(\e^{-i\Theta_i}\ r\e^{i\Psi}\right) = 
+    Kr(t)\sin (\Psi(t) - \Theta_i(t))\\ 
+    \Rightarrow &\dot\Theta_j = \omega_j + Kr\sin(\Psi -\Theta_j),\label{eq:kuramoto_r}
+\end{align}
+onde se empregou que o operador $\operatorname{Im(\cdot)}$ é linear. A dependencia temporal descoñecida 
+de $r$ e $\Psi$ converte á ecuación \ref{eq:kuramoto_r} nunha expresión aínda máis complicada de estudar, 
+no entanto, amosa unha propiedade moi importante: o modelo de Kuramoto pode ser expresado en termos do campo medio, o que 
+quere dicir que o modelo de Kuramoto sofre acoplamento do campo medio. Intuitivamente, un pode pensar neste tipo
+de acoplo como na mesma situación que se dá nun concerto cando un pretende aplaudir ao únisono dos demais. Como suxeito,
+un non intenta seguir o ritmo dun aplauso individual, senón que segue o efecto conxunto de todos os demais, i.e. o campo
+medio, e iso é tamén interactuar con todos os outros individuos. 
+
+
+\subsubsection{Osciladores locked e drifting}
+
 \subsubsection{Transición á sincronización}
+creo que non fai falla?
 
 \subsection{Dependencia da topoloxía da rede}
+En \ref{eq:kuramoto} estamos a considerar que todos os osciladores interactúan con todos coa mesma
+intensidade, o que se coñece como \textit{acople all-to-all} que se presenta para para explicar ben o comentado na sección anterior.
+Unha xeralización do modelo é considerando distintos tipos de interacción entre osciladores (ao que chamamos 
+topoloxía de rede). As redes son ben visualizadas con grafos, por exemplo se $N=5$ o \textit{acoplo all-to-all}
+corresponde á \ref{fig:alltoall} 
+pero temos outras posibilidades que considera outras interaccións como en 
+\ref{fig:anel}, \ref{fig:cadea}, \ref{fig:cuadricula}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.23\linewidth}
+        \includegraphics[width=0.8\textwidth]{alltoall.png}
+        \caption{Grafo rede all-to-all.}\label{fig:alltoall}
+    \end{subfigure}\hspace*{1em}
+    \begin{subfigure}[b]{0.23\linewidth}
+        \includegraphics[width=0.8\textwidth]{ring.png}
+        \caption{Grafo rede en anel.}\label{fig:anel}
+    \end{subfigure}\hspace*{1em}
+    \begin{subfigure}[b]{0.23\linewidth}
+        \includegraphics[width=0.8\textwidth]{chain.png}
+        \caption{Grafo rede en cadea.}\label{fig:cadea}
+    \end{subfigure}\hspace*{1em}
+    \begin{subfigure}[b]{0.23\linewidth}
+        \includegraphics[width=0.8\textwidth]{grid.png}
+        \caption{Grafo rede en cuadrícula.}\label{fig:cuadricula}
+    \end{subfigure}
+    \caption{Posibles topoloxías de redes para $N=5$.}
+\end{figure}
 
 \subsubsection{Xeneralización mediante matriz de adxacencia}
+
+\begin{align}
+    \dot\Theta_i = \omega_i + \frac {A_{ij}}N\sum_{j=1}^{N} \sin(\Theta_j-\Theta_i)\label{eq:kuramoto_rede}
+\end{align}
+que baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos convertila en 
+\begin{align}
+    \dot\Theta_i = \omega_i + \frac {K}L^2\sum_{j=1}^{N} \sin(\Theta_j-\Theta_i+\beta_{ij}),\label{eq:kuramoto_hebb}
+\end{align}
+onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores.
+
 \subsubsection{Redes regulares a primeiros veciños}
 \subsubsection{Small-world e redes complexas (breve)}
 \subsubsection{Cambios no limiar de sincronización}

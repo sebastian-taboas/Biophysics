@@ -147,26 +147,26 @@
 
 % estos son os comandos que poñen taboaa, figura, ec como (s.n)
 % 
-% \makeatletter
-% \@addtoreset{equation}{section}
-% \renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
-% \def\equation@reset{%
-%   \setcounter{equation}{-1}} % Comezar dende -1 para que a primeira sexa 0
-% \makeatother
+\makeatletter
+\@addtoreset{equation}{section}
+\renewcommand{\theequation}{\arabic{section}.\arabic{equation}}
+\def\equation@reset{%
+  \setcounter{equation}{-1}} % Comezar dende -1 para que a primeira sexa 0
+\makeatother
 
-% \makeatletter
-% \@addtoreset{table}{section}
-% \renewcommand{\thetable}{\arabic{section}.\arabic{table}}
-% \def\table@reset{%
-%   \setcounter{table}{-1}} % Comezar dende -1 para que a primeira sexa 0
-% \makeatother
+\makeatletter
+\@addtoreset{table}{section}
+\renewcommand{\thetable}{\arabic{section}.\arabic{table}}
+\def\table@reset{%
+  \setcounter{table}{-1}} % Comezar dende -1 para que a primeira sexa 0
+\makeatother
 
-% \makeatletter
-% \@addtoreset{figure}{section}
-% \renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
-% \def\figure@reset{%
-%   \setcounter{figure}{-1}} % Comezar dende -1 para que a primeira sexa 0
-% \makeatother
+\makeatletter
+\@addtoreset{figure}{section}
+\renewcommand{\thefigure}{\arabic{section}.\arabic{figure}}
+\def\figure@reset{%
+  \setcounter{figure}{-1}} % Comezar dende -1 para que a primeira sexa 0
+\makeatother
 
 \usepackage[backend=biber,style=numeric,sorting=nty]{biblatex}
 
