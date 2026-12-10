@@ -63,7 +63,8 @@ para os valores $K>K_c$ sofre fervenza de duplicación de período.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{r_frente_K.png}
-    \caption{Representación cualitativa de $r$ fronte a $K$ \cite{strogatz-2024}.}
+    \caption{Representación do comportamento de $r$ fronte a $K$ \cite{strogatz-2024}.}
+    \label{fig:lei_r}
 \end{figure}
 Unha visualización interactiva moi práctica
 para ver como se comporta $r$ no tempo ao xogar cos parámetros é \cite{kuromatocycle}.
@@ -88,20 +89,48 @@ de acoplo como na mesma situación que se dá nun concerto cando un pretende apl
 un non intenta seguir o ritmo dun aplauso individual, senón que segue o efecto conxunto de todos os demais, i.e. o campo
 medio, e iso é tamén interactuar con todos os outros individuos. 
 
-
-\subsubsection{Osciladores locked e drifting}
-
-\subsubsection{Transición á sincronización}
-creo que non fai falla?
+\subsubsection{Transición cara a sincronización}
+Como xa se sinalou, hai un valor $K_c$ para o que aparece unha transición do caos á sincronización. Para atopar este valor
+temos que facer unha serie de manipulacións sobre \ref{eq:kuramoto_r}: o primeiro, debemos asumir que no
+límite $t\rightarrow\infty$ o parámetro $r_t(K)\rightarrow r_\infty(K)$ faise constante ao igual que $\Psi$ que sen perda
+de xeralidade podemos escollelo como $\Psi=0$. Obtemos a unha ecuación de movemento simplificada a
+\begin{align}
+    \dot \Theta_i = \omega_i - Kr_\infty\sin(\Theta_i)
+\end{align}
+que revela dous tipos de comportamento distintos para os osciladores: aqueles con $\abs{\omega_i}\leq Kr$ teñen unha pendente
+negativa, i.e., frénanse para acadar o ritmo xeral do grupo; e aqueles con $\abs{\omega_i}\geq Kr$ teñen unha pendente
+positiva, i.e., aceléranse para acadar o ritmo xeral do grupo. Segundo isto distinguimos dous tipos de osciladores os
+\textit{phase-locked} e os \textit{phase-drifting}, respectivamente. Se consideramos entón que o parámetro de orde
+correspóndese co campo medio de toda a población ($N\rightarrow\infty$) 
+(tomamos $\Psi=0$ sen perda de xeralidade) e en función das contribucións
+phase-locked e drifting por linealidade a expresión \ref{eq:complex_param} rescríbese 
+\begin{align}
+    r = \braket{\e^{i\Theta}} = \braket{\e^{i\Theta}}_{\text{lock}} + \braket{\e^{i\Theta}}_{\text{drift}}.
+\end{align}
+Se integramos esta expresión paso por paso \cite{kuramoto-1984,strogatz-2024} chegamos finalmente á expresión 
+\begin{align}
+    r = Kr\int_{-\pi/2}^{\pi/2} \cos^2(\Theta) g(\omega)\dd\Theta\label{eq:selfcons}
+\end{align}
+coñecida como \textit{ecuación autoconsistente} modulada pola función de distribución das frecuencias $g(\omega)$
+onde $\omega = Kr\sin\Theta$ porque queremos a frecuencia de corte. \ref{eq:selfcons} admite unha 
+solución non trivial que é 
+\begin{align}
+    K_c = \frac{2}{\pi g(0)}.
+\end{align}
+O modelo de Kuramoto permite calcular analiticamente o valor da forza de interacción crítico da transición
+do caos cara a sincronización. O parámetro $r$ obedece a usual lei de escalado coa raíz cuadrada para modelos 
+de campo medio \cite{arenas-2008}, representada na figura \ref{fig:lei_r}.
 
 \subsection{Dependencia da topoloxía da rede}
 En \ref{eq:kuramoto} estamos a considerar que todos os osciladores interactúan con todos coa mesma
-intensidade, o que se coñece como \textit{acople all-to-all} que se presenta para para explicar ben o comentado na sección anterior.
+intensidade, o que se coñece como \textit{acople all-to-all} que se presenta para para explicar ben o comentado na 
+sección anterior, moitos resultados non son fáciles de extender noutras situacións ou incluso non se sabe nin se 
+se pode.
 Unha xeralización do modelo é considerando distintos tipos de interacción entre osciladores (ao que chamamos 
 topoloxía de rede). As redes son ben visualizadas con grafos, por exemplo se $N=5$ o \textit{acoplo all-to-all}
-corresponde á \ref{fig:alltoall} 
-pero temos outras posibilidades que considera outras interaccións como en 
-\ref{fig:anel}, \ref{fig:cadea}, \ref{fig:cuadricula}
+corresponde á figura \ref{fig:alltoall} 
+pero temos outras posibilidades que considera outras interaccións como nas figuras 
+\ref{fig:anel}, \ref{fig:cadea} ou \ref{fig:cuadricula}.
 
 \begin{figure}[H]
     \centering
@@ -135,9 +164,33 @@ que baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dy
 \end{align}
 onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores.
 
+'A' é a matriz de adxacencia (creo) que é equivalente a ($D=\sigma\cdot A$) (igual é así e me confundo) onde
+sigma é a matriz de acople de forzas entre pares e A a matriz de conectividade. O producto considera que aqueles nodos hub
+teñan máis contribucións de forzas individuais así sigma pode recoller adecuadamente a información sobre como de forte
+se conecta un nodo con outro e A que nodos están conectados (lixo de explicación)
+
+arenas di tamen que non teñan sigma cte é complicado porque segue unha lei de distribución $k^{-\gamma}, \gamma>2$
+e todo ten que ser consistente co límite termodinamico $N\rightarrow\infty$
+
+Despois de ler un pouco resulta que $\sigma\sim K/N$ o que só acaba por regular a orde temporal de evolución, se 
+facemos moitas redes distintas veremos que o sigma crítico (sendo este un escalar e non unha matriz, se este
+é unha matriz non se satisfai o lim termo) cae sempre sobre o mesmo valor (o que fai r=1) polo que podemos escoller
+arbitrariamente un sigma independente do tipo de rede: é un parámetro libre do sistema.
+
+
 \subsubsection{Redes regulares a primeiros veciños}
 \subsubsection{Small-world e redes complexas (breve)}
 \subsubsection{Cambios no limiar de sincronización}
+
+vese que engadindo só unhas conexións largas aleatorias a un modelo de primeiros veciños recortase moito a
+distancia entre nodos (small-world efect). En modelos como no cerebro temos un scale-free network onde aparecen
+hubs (as neuronas máis conectadas) que son moito máis complicadas, por exemplo en [cita] estudase máis comcretamente
+este tipo de rede para o cerebro dun gato onde se lle dá máis peso aos hubs (na imaxe que vin por exemplo
+tiña 3 pesos máis as ausencias de conexións nunha matriz como 60x60)
+
+Podo talvez facer algunha clase como de randomwalk para crear as redes?
+uns primeiros veciños non funciona ben nun cerebro porque existen hubs que fan conexións a distancias largas,
+tampouco un alltoall porque hai conexións mortas.
 
 \subsection{Aplicación ás ondas cerebrais}
 
