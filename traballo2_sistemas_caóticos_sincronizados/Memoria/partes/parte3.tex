@@ -1,10 +1,9 @@
 
 
 
-\subsection{Comportamento colectivo e sincronización}
 Agora que contamos cunha base dinámica extensísima introducimos o modelo de Kuramoto e como este se comporta, como
 xa viamos ao comezo desta exposición este modelo conta con $N$ dimensións onde $N$ é un número notablemente grande.
-Por extensión, este modelo dinámico debe contar con todos os comportamentos que estudamos na sección anterior, entre
+Por extensión, este modelo dinámico pode contar con todos os comportamentos que estudamos na sección anterior, entre
 eles o caos, e agora poden xorder varias preguntas: pode haber fenómenos máis estraños que o caos ou a caso
 este comportamento pode verse atenuado? Un primeiro exemplo da fenomenoloxía que a nós nos importará
 pode dalo a demostración de Cuomo como se expón en \cite{strogatz-2024}, onde ao acoplar dous sistemas caóticos
@@ -12,24 +11,27 @@ un consegue anular a erraticidade do outro: esta é o que chamamos sincronizaci�
 electrónico que era equivalente ao sistema de Lorenz e o utilizaba para transformar unha sinal de entrada, neste caso
 unha canción. Ao conectar a saída a un altavoz podía ouvir o caos e a canción presentaba un ruído indescriptible,
 como o son estático dunha radio,
-entón inxeñou tamén un receptor semellante que baixo uns certos parámetros conseguía dilucidar de novo 
-a canción do ruído, os sistemas sincronizáronse anulando o caos. Estudemos agora o noso modelo xunto este novo fenómeno,
+entón desenvolveu tamén un receptor semellante que baixo uns certos parámetros conseguía dilucidar de novo 
+a canción do ruído: os sistemas sincronizáronse anulando o caos. Estudemos agora o noso modelo xunto este novo fenómeno,
 empezaremos por estudar analiticamente o modelo para saber con que traballamos para posteriormente aplicalo ao análise
 das ondas cerebrais.
 
-
+\subsection{Modelo clásico de Kuramoto}
+\subsection{Redución de fase e aproximación ao modelo de Kuramoto}
+dedución do modelo de kuramoto mediante a redución de fase. O modelo de kuramoto é en realidade un modelo fenomenolóxico
+do que se observa nos EEG.
 \subsubsection{Descripción do modelo}
 Teñamos presente de novo o sistema clásico do modelo de Kuramoto proposto en 1975
 \begin{align}
     \dot\Theta_i = \omega_i + \frac KN\sum_{j=1}^{N} \sin(\Theta_j-\Theta_i).\label{eq:kuramoto}
 \end{align}
-O modelo é unh colección de oscilaores acoplados, as variables $\Theta_i$ representan a fase de cada oscilador,
+O modelo é unha colección de oscilaores acoplados, as variables $\Theta_i$ representan a fase de cada oscilador,
 mentras que $\omega_i$ é a frecuencia natural dos osciladores. A constante $K$ é a forza de conectividade ou acoplo 
 entre eles e será o parámetro que module o comportamento do sistema entre o caos e a sincronización, o factor $N$ 
 só regula a normalización da suma para evitar que esta diverxa. En xeral,
 as frecuencias naturais pertencen a unha distribución de probabilidade $g(\omega)$ simétrica dada. 
 
-\subsubsection{Parámetro de orde complexo}
+\subsubsection{Parámetro de orde complexo}\label{sec:param_r}
 Visualizar nun espazo de fases o sistema dinámico 
 \ref{eq:kuramoto}, \ref{eq:kuramoto_rede}, \ref{eq:kuramoto_hebb}
 é imposible para $N>3$, o que facemos no seu lugar, como xa se decatara o propio Kuramoto \cite{kuramoto-1984}
@@ -52,23 +54,25 @@ pode intuír da expresión \ref{eq:complex_param} e ademais o seu comportamento 
 forza de acoplo dos osciladores. En xeral podemos atopar tres comportamentos de $r$ respecto do tempo:
 por unha banda $r$ pode tender cara $1$ o que quere dicir que o sistema acada a sincronización, pola contra $r$ pode
 anularse nun tempo finito (ou oscilar en valores moi baixos) o que quere dicir que o sistema permanece nun estado
-caótico do que non pode escapar sen interaccións externas, pero tamén pode ser que $r$ oscile bastante entre o cero
+de osciladores icorrelacionados ($\sim$libres) do que non pode escapar sen interaccións externas, 
+pero tamén pode ser que $r$ oscile bastante entre o cero
 e valores relativamente altos o que se traduce en que haxa unha sincronización parcial para certos $t$.
 Que $r$ compórtese dunha ou outra forma débese á intensidade de acoplo da rede, i.e., para $K$ pequeno os osciladores
 non se inflúencian moito entre eles polo que cada un oscila aproximadamente na súa frecuencia natural; pero se $K$ 
 supera un umbral $K_c$ a forza faise suficientemente manifesta para forzar a cada oscilar a seguir un ritmo común:
 os osciladores acadan a sincronización. En valores de $K\gtrsim K_c$ maniféstase o movemento períodico antes sinalado.
 Este comportamento do sistema respecto de $K$ lembra ás bifurcacións da sección 
-\ref{sec:bifurcacions}, de feito
-para os valores $K>K_c$ sofre unha especie fervenza de duplicación de período.
-Conectando cos atractores tamén antes vistos, no estado de total coherencia atopamos un ciclo límite (todos os
-osciladores describen órbitas periódicas a unha frecuencia fixa para $t\rightarrow\infty$) mentras que en estados de
-coherencia parcial aparece un estiramento e pregado das órbitas (atractor) de cada oscilador como na
-figura \ref{fig:rossler} até que en $K<K_c$ 
-o sistema pasa a un estado de incoherencia total caótico. Describir o 
-conxunto atractor dun sistema de $N$ dimensións non é algo doado, así comprobar que este é un atractor estraño 
-require adentrarse en terreos descoñecidos. O que se pode probar é comportamento diverxente dos exponentes de Lyapunov.
-\todo{referencia???}
+\ref{sec:bifurcacions}, é precisamente un tipo de bifurcación.
+% , de feito
+% para os valores $K>K_c$ sofre unha especie fervenza de duplicación de período.
+Conectando cos atractores tamén antes vistos en \ref{sec:atractores}, no estado de total coherencia atopamos un ciclo 
+límite (todos os osciladores describen órbitas periódicas a unha frecuencia fixa para $t\rightarrow\infty$) mentras 
+que en estados de coherencia parcial este ciclo claro desaparece pero consérvase unha certa periodicidade.
+Isto pode lembrar ao estiramento e pregado das órbitas (atractor) de cada oscilador como na
+figura \ref{fig:rossler} aumentando até $K_c$ 
+onde o sistema pasa ao estado de incoherencia total. 
+Describir o conxunto atractor dun sistema de $N$ dimensións non é algo doado, así comprobar 
+como é o atractor de Kuramoto, por debaixo do valor crítico require adentrarse en terreos descoñecidos. 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{r_frente_K.png}
@@ -99,10 +103,10 @@ un non intenta seguir o ritmo dun aplauso individual, senón que segue o efecto 
 medio, e iso é tamén interactuar con todos os outros individuos. 
 
 \subsubsection{Transición cara a sincronización}
-Como xa se sinalou, hai un valor $K_c$ para o que aparece unha transición do caos á sincronización. Para atopar este valor
-temos que facer unha serie de manipulacións sobre \ref{eq:kuramoto_r}: o primeiro, debemos asumir que no
-límite $t\rightarrow\infty$ o parámetro $r_t(K)\rightarrow r_\infty(K)$ faise constante ao igual que $\Psi$ que sen perda
-de xeralidade podemos escollelo como $\Psi=0$. Obtemos a unha ecuación de movemento simplificada a
+Como xa se sinalou, hai un valor $K_c$ para o que aparece unha transición da incoherencia á sincronización. Para atopar 
+este valor temos que facer unha serie de manipulacións sobre \ref{eq:kuramoto_r}: o primeiro, debemos asumir 
+que no límite $t\rightarrow\infty$ o parámetro $r_t(K)\rightarrow r_\infty(K)$ faise constante ao igual que $\Psi$ que sen 
+perda de xeralidade podemos escollelo como $\Psi=0$. Obtemos a unha ecuación de movemento simplificada a
 \begin{align}
     \dot \Theta_i = \omega_i - Kr_\infty\sin(\Theta_i)
 \end{align}
@@ -124,10 +128,10 @@ coñecida como \textit{ecuación autoconsistente} modulada pola función de dist
 onde $\omega = Kr\sin\Theta$ porque queremos a frecuencia de corte. \ref{eq:selfcons} admite unha 
 solución non trivial que é 
 \begin{align}
-    K_c = \frac{2}{\pi g(0)}.
+    K_c = \frac{2}{\pi g(0)}. \label{eq:k_critico}
 \end{align}
 O modelo de Kuramoto permite calcular analiticamente o valor da forza de interacción crítica da transición
-do caos cara a sincronización. O parámetro $r$ obedece a usual lei de escalado coa raíz cuadrada para modelos 
+da incoherencia cara a sincronización. O parámetro $r$ obedece a usual lei de escalado coa raíz cuadrada para modelos 
 de campo medio \cite{arenas-2008}, representada na figura \ref{fig:lei_r}.
 
 \subsection{Dependencia da topoloxía da rede}
@@ -163,16 +167,19 @@ pero temos outras posibilidades que considera outras interaccións como nas figu
 \end{figure}
 Adentrarse a falar sobre o comportamento do sistema dependente da topoloxía esixe manexo en teoría de grafos, a 
 única noción que manexaremos será a de \textit{grao dun nodo} que nos di a cantidade de conexións que ten un nodo,
-dénotase como $\kappa_i$. Ademais do estrutura all-to-all hai outras ben estudadas, por unha banda están as redes
-\textit{small-world} (SW), son redes a veciños próximos, e por outra as redes \textit{scale-free} (SF). Estas últimas
-caracterízanse por ter conexións arbitrariamente distantes (como pode ocorrer nun cerebro), dicimos que os nodos
-máis conectados son \textit{hubs}, e obedecen unha lei de distribución $P(\kappa)\sim\kappa^{-\gamma}$.
-\todo{comprobar} % hai un modelo paradigmático das SF que se chama Barabási-Albert (BA)
+dénotase como $\kappa_i$, e a matriz de adxacencia $a_{ij}$ que sinala que nodos están conectados ($1$ se existe
+conexión, $2$ se son desconexos). Ademais do estrutura all-to-all hai outras ben estudadas, por unha banda están as redes
+% podería falar de redes regulares? non parece necesario
+\textit{small-world} (SW), redes con densidade local alta e distancias globais curtas, e por outra as redes 
+\textit{scale-free} (SF), caracterizadas por unha lei de distribución potencial $P(\kappa)\sim\kappa^{-\gamma}$.
+Neste último permítense cnoexións arbitrariamente distantes e dicimos que os nodos máis densos son \textit{hubs}.
+% hai un modelo paradigmático par cada un. SW ten Watss-Strogatz (WS) e SF ten Barabási-Albert (BA)
 Nos últimos anos construíuse un formalismo que permite estudar analiticamente a estabilidade e as súas condicións
 para a sincronización total en topoloxías arbitrarias, 
 este é o formalismo da función mestre de estabilidade (MFS en inglés). En \cite{arenas-2008}
 danse condicións necesarias pero non suficientes para a sincronización mediante este formalismo, nós non entraremos 
-no seu estudo.
+no seu estudo.\todo{revisar notas \%}
+% talvez si que dar directamente cales son estas condicións
 
 \subsubsection{Xeneralización mediante matriz de adxacencia}
 Para incluír o comportamento das redes en \ref{eq:kuramoto} rescribimos o termo $K/N$ que nos 
@@ -207,24 +214,35 @@ os exponentes por inspección xunto coa igualdade $\ln(\dd r/\dd\sigma)|_{\sigma
 $\beta\approx 0.46$ que semella moito á típico comportamento coa raíz cuadrada da versión de campo medio do modelo
 ($\beta=1/2$).
 
-podo amosar talvez que $\sigma_c$ depende da matriz A e de Kc visto antes xa e paar iso faise un proceso semellante ao anterior
-pero r ten unha expresión un pouco máis compllicado e non podemos como determinalo moi ben aplicamos teoria de 
-perturbacións a primeira orde e correximos a ec de Kc que tiñamos á ec (22) de arenas.
-
-
-
+Tamén se pode estudar $\sigma_c$ analiticamente en virtude do termo $r$ mediante unhas manipulacións 
+semellantes ás realizadas en \ref{sec:param_r}. 
+Neste caso é bastante máis complicado \cite{arenas-2008} e débese recorrer a teoría de perturbacións para determinar $r$, 
+a primeira orde o termo induce o valor de $\sigma_c$ como
+\begin{align}
+    r= \frac{r_i}{\kappa_i} \Rightarrow r_i^0 = \frac\sigma{K_c} b_{ij} r^0_j \Rightarrow \sigma_c = 
+    \frac{K_c}{\lambda_{\text{max}}}
+\end{align}
+onde $\lambda_{\text{max}}$ é o autovalor máximo da matriz de conectividade e $K_c$ o xa atopado en 
+\ref{eq:k_critico}. É necesario escoller o autovalor máximo para xerar
+o valor mínimo de $\sigma$ que é o que se corresponde co valor crítico da forza. En aproximación de campo medio obteríase
+\begin{align}
+    \sigma_c = K_c \frac{\braket{\kappa}}{\braket{\kappa^2}}.
+\end{align}
+En todo caso vemos que a transición cara a sincronización depende da matriz de conectividade.
 
 que baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos convertila en 
 \begin{align}
     \dot\Theta_i = \omega_i + \frac {K}L^2 \sin(\Theta_j-\Theta_i+\beta_{ij}),\label{eq:kuramoto_hebb}
 \end{align}
-onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores. A matriz de
+onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores. este é o modelo HK que é pila complicado,
+só dicir que existe.
 
-
+\textbf{A estrutura da matriz de conexións inflúe no limiar de sincronización a través das súas propiedades espectrais,
+isto pode relacionarse coa linealización estudada no teorema de grobman sección 2}
 
 lo que podemos escoller
 arbitrariamente un sigma independente do tipo de rede: é un parámetro libre do sistema.
-
+hai unha cousa que teño que dicir de que algunha cousa se acerca á linearizacióndo que viamos na sec 2
 
 \subsubsection{Redes regulares a primeiros veciños}
 \subsubsection{Small-world e redes complexas (breve)}
@@ -240,18 +258,38 @@ Podo talvez facer algunha clase como de randomwalk para crear as redes?
 uns primeiros veciños non funciona ben nun cerebro porque existen hubs que fan conexións a distancias largas,
 tampouco un alltoall porque hai conexións mortas.
 
-\subsection{Aplicación ás ondas cerebrais}
 
-\subsubsection{Ondas alfa, beta, gamma...}
-\subsubsection{Interpretación como sincronización colectiva}
-\subsubsection{Simulacións en rede local (primeiros veciños)}
-\subsubsection{Comparación con all-to-all}
-\subsubsection{Discusión da relevancia biolóxica}
+\subsection{Simulacións}
+programa theta=theta(t) e cicloride a distintas redes.
 
-\subsection{Limitacións e extensións}
 
-\subsubsection{Que non describe Kuramoto}
-\subsubsection{Retardos, amplitudes, ruído}
-\subsubsection{Modelos neuronais máis realistas (HH, FN, Wilson-Cowan, etc)}
+\subsection{Limitacións do modelo e relación coas ondas cerebrais}
+
 
 \todo{estados quimera??}
+
+
+
+
+o Kuram. model trata que cada oscilador está continuamente influído polas fases dos seus veciños.
+Porén, as neuronas reais comunícanse frecuentemente mediante potenciais de acción (spikes), que son eventos eléctricos breves.
+--> teño que usar modelos de pulso-acoplo
+
+osciladores integrate-and-fire (IFO)
+É un dos modelos máis sinxelos para representar neuronas que disparan periodicament:
+cada neurona acumula excitación ata alcanzar un limiar, momento no que dispara e reinicia o seu estado
+
+digamos que as neuronas acumulan fase linealmente e cando phi=1 dispara e setease a phi=0, ao receber un pulso
+phi --> phi + dekta phi Isto significa que agora está máis preto de disparar
+
+Se este proceso se repite entre moitas neuronas, pode producirse sincronización.
+o efecto dun pulso non ten por que ser sempre o mesmo. Depende do estado da neurona cando o recibe, 
+e determinados pulsos poden atrasar o seguinte disparo en lugar de adiantalo.
+
+A función $\Delta(\phi)$ recibe o nome de función de resposta de fase.
+
+Unha neurona non está conectada con todas as demais. Polo tanto, 
+un pulso emitido por unha neurona só afecta directamente ás súas veciñas (topoloxia)
+
+Creo que vou suprimir atractores e fractais, recortar sección 3d en xeral (eliminar a parte despois da imaxe de
+lyapunov, a parte de liouville vaya), extender ciclos límite

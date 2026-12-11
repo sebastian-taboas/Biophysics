@@ -3,10 +3,10 @@
 Como se adiantaba na sección anterior, hai sistemas biolóxicos que podemos modelar como sistemas dinámicos, ou sexa, como un
 sistema de ecuacións diferenciais ordinarias, en xeral non lineares, cuxa única variable independente é o tempo $t$. Para 
 falar con propiedade e estudar o noso 
-modelo para as ondas cerebrais sustentarémonosnunha previa base matemática dos sistemas dinámicos. Aínda que no noso caso 
+modelo para as ondas cerebrais sustentarémonos nunha previa base matemática dos sistemas dinámicos. Aínda que no noso caso 
 estamos falando dun sistema con N ecuacións (onde este N será un número bastante alto) comezaremos dando un par de nocións 
 xerais de sistemas de baixas dimensións que nos axudará a comprender o comportamento dun sistema en altas dimensións.
-Empezaremos facendo un breve visual sobre a dinámica plana para logo afondar un pouco no enigmático caso 3D,
+Empezaremos facendo un breve visual sobre a dinámica plana para logo visualizar un pouco o enigmático caso 3D,
 trataremos cuestións como os tipos de comportamento posibles e como estudar calquera deste tipo de sistemas.
 
 \subsection{Dinámica de sistemas 1D e 2D}
@@ -58,7 +58,7 @@ iniciais, o teorema que o xustifica reza
     para unha condición inicial $X_0$ nun intervalo pechado $T$, entón hai un veciño $U \subset \mathbb R^N$ de $X_0$ e
     constante $K$\footnote{En \cite{hirsch-2013} sinálase que $K$ é constante Lipschitz, aínda que, con certa modificación, 
     en \cite{strogatz-2024} esta constante é o que se chama constante de Lyapunov, falaremos máis desta constante en sentido
-    Lyapunov en sistemas caóticos.} tal que para un $Y_0\in U$ hai unha solución única $Y(t)$ do sistema no mesmo pechado $T$.
+    Lyapunov en \ref{sec:caos}.} tal que para un $Y_0\in U$ hai unha solución única $Y(t)$ do sistema no mesmo pechado $T$.
     Ademais satisfaise $\forall t\in T$ que
     \begin{align}
         \abs{Y(t) - X(t)} \leq \abs{Y_0 - X_0}\exp{K(t-t_0)}.
@@ -153,7 +153,8 @@ dimensión dous aparece a nova posibilidade das oscilacións periódicas, isto c
 sistemas dinámicos en até dúas dimensións, salvando moitos subcomportamentos, como por exemplo poden ser as órbitas 
 homoclínicas debidas á presencia de varios puntos de silla e algún autovalor complexo.
 
-Un caso típico é o do oscilador de van der pol (igual as neuronas individuais sirven xa como exmeplo)
+Un caso típico é o do oscilador de van der pol (igual as neuronas individuais sirven xa como exmeplo, debo
+falar un pouco máis de ciclos límites talvez)\todo{traballar}
 
 \begin{figure}[H]
     \centering
@@ -188,7 +189,7 @@ de atracción}\footnote{Trad. <<\textit{Basin of atraction}>>.} que definimos
 \end{definicion}
 Aquela persoa versada en topoloxía xeral darase conta que en xeral estamos traballando sobre variedades diferenciais, por tanto,
 elementalmente son espazos metrizables o que se traduce en que se satisfan os axiomas de separabilidade de 
-Hausdorff\cite{masa-2020}: podemos
+Hausdorff \cite{masa-2020}: podemos
 separar a nosa variedade nun conxunto de subespazos, por exemplo, nos vais de atracción e estudar os comportamentos do 
 sistema por separado sen preocuparnos no que pase nos subespazos contiguos.
 
@@ -200,14 +201,17 @@ chamamos a este tipo transicións \textbf{bifurcacións}. Os diagramas de bifurc
 ferramenta visual para analizar como cambia o comportamento asintótico dun sistema dinámico
 ao variar un parámetro.
 Para cada valor do parámetro represéntanse os estados aos que converxe o sistema tras un número suficientemente grande 
-de iteracións. No caso do mapa loxístico \ref{eq:map_logis}, que podemos escribir como 
+de iteracións. No caso do mapa loxístico,
 $x_{n+1}=r x_n(1-x_n)$,
-o parámetro $r$ controla a estabilidade da dinámica. Para certos valores de $r$, as órbitas converxen cara a un único punto 
+o parámetro $r$ controla a estabilidade da dinámica; este é o exemplo típico que se emprega na bibliografía, no entanto
+notemos que non estamos fronte un sistema dinámico diferencial ($t$ continuo como en \ref{eq:map_logis}),
+senón fronte un sistema dinámico discreto. A dinámica discreta moitas veces axuda a comprender que é o que ocorre no caso
+continuo \cite{devaney-2020}. Para certos valores de $r$, as órbitas converxen cara a un único punto 
 fixo estable. Logo, ao levar o parámetro ata un valor crítico, este punto fixo perde a súa estabilidade e aparece unha órbita 
 periódica de período dous (dous ``puntos fixos'' alternantes). Este fenómeno denomínase \textit{bifurcación de duplicación de 
 período} e,
 se continuamos aumentando $r$, o proceso de duplicación itérase até un $r_n$ xerando unha \textbf{fervenza de duplicación de
-período} (temos una $2^n$-órbita). Observemos que ocorre para para o modelo loxístico
+período} (temos una $2^n$-órbita). Observemos que ocorre para para o mapa loxístico.
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{orbitas_fin.png}
@@ -223,7 +227,7 @@ dentro desta rexión continúan aparecendo fiestras de comportamento periódico,
 como se observan na imaxe \ref{fig:fervenza}.
 
 
-\subsection{Dinámica 3D: aparición do caos}
+\subsection{Dinámica 3D: aparición do caos}\label{sec:caos}
 Se a dinámica en sistemas 1D e planos está completa sería natural preguntarse se se poden extender os resultados anteriores a
 dimensións arbitrarias, un primeiro paso sería estudar que ocorre para o caso tridimensional. Afortunadamente a dinámica
 en máis dimensións adquire un montón de comportamentos exóticos que aínda se seguen sen comprender moi ben, entre os novos
@@ -259,13 +263,12 @@ onde ``comportamento aperiódico a longo prazo'' vén a dicir que as traxectoria
 órbitas periódicas ou cuaseperiódicas para $t\rightarrow\infty$, senón que se moven erráticamente nun
 espazo que denominaremos atractor estraño. Ademais, ``determinista''
 vén a dicir que non hai variables aleatorias no sistema, senón que este movemento confuso
-xérase unicamente polas non linearidades do sistema. Outros sistemas caóticos con atractores
-estraños ampliamente estudados son por exemplo os sistemas de Rössler ou de Hénon.
+xérase unicamente polas non linearidades do sistema.
 
 
 Para falar da diverxencia entre taxectorias (ou dependencia significativa fronte a CI)
 debemos lembrar o teorema \ref{theorem:cond ini}
-onde viamos que a separación de dúas traxectorias de condicións iniciais próximas non podía medrara máis rápido que 
+onde viamos que a separación de dúas traxectorias de condicións iniciais próximas non podía medrar máis rápido que 
 a exponencial, de feito ao falar de traxectorias, elas $||\delta||$ denota a
 separación entre elas, nun sistema caótico atopamos precisamente que 
 \begin{align}
@@ -286,74 +289,75 @@ gráfica moi intuitiva deste comportamento é \cite{veritasium}
     \caption{Evolución temporal da separación de traxectorias no sistema de Lorenz.\cite{strogatz-2024}}
 \end{figure}
 
-Por outra banda, unha forma de ver que as traxectorias non se asentan sobre unha órbita pechada ou converxen a un punto fixo
-é estudando o volume no espazo de fases. Hai un resultado en dinámica de sistemas que reza que dado un campo $F(X)$ entón 
-o volume do espazo de solucións satisfai que
-\begin{align}
-    \dot V = \int_{V_0} \nabla\cdot F(X) \dd V.
-\end{align} 
-No caso do sistema de Lorenz atopamos que o sistema é disipativo (o volume non se conserva) e máis concretamente que o
-volume tende a cero cando $t\rightarrow\infty$,
-\begin{align}
-    V(t) = V(0)\e^{-(\sigma +b +1)t}.
-\end{align}
-Por iso, aínda que comezemos cun volume absurdamente grande de CI, eventualmente o conxunto límite 
-(chamémolo atracator) no que se asentan as 
-solucións carecerá de volume polo que estas traxectorias necesariamente deberanse asentar sobre unha variedade non 3D. 
-Poderemos descartar os ciclos límite e os puntos fixos como unha posibilidade para aqueles moventos erráticos
-que aparecen para certos parámetros (a dinámica que xa estudamos non é suficiente para describir ese comportamento), 
-así pois estamos fronte a algún tipo máis exótico de conxunto: un atractor estraño.
+% Por outra banda, unha forma de ver que as traxectorias non se asentan sobre unha órbita pechada ou converxen a un punto fixo
+% é estudando o volume no espazo de fases. Hai un resultado en dinámica de sistemas que reza que dado un campo $F(X)$ entón 
+% o volume do espazo de solucións satisfai que
+% \begin{align}
+%     \dot V = \int_{V_0} \nabla\cdot F(X) \dd V.
+% \end{align} 
+% No caso do sistema de Lorenz atopamos que o sistema é disipativo (o volume non se conserva) e máis concretamente que o
+% volume tende a cero cando $t\rightarrow\infty$,
+% \begin{align}
+%     V(t) = V(0)\e^{-(\sigma +b +1)t}.
+% \end{align}
+% Por iso, aínda que comezemos cun volume absurdamente grande de CI, eventualmente o conxunto límite 
+% (chamémolo atracator) no que se asentan as 
+% solucións carecerá de volume polo que estas traxectorias necesariamente deberanse asentar sobre unha variedade non 3D. 
+% Poderemos descartar os ciclos límite e os puntos fixos como unha posibilidade para aqueles moventos erráticos
+% que aparecen para certos parámetros (a dinámica que xa estudamos non é suficiente para describir ese comportamento), 
+% así pois estamos fronte a algún tipo máis exótico de conxunto: un atractor estraño.
 
-\subsubsection{Xeometría fractal}\label{sec:fractal}
-Antes de falar dos atractores estraños e así por fin poder saltar a falar do noso modelo de Kuramoto faremos un brevísimo
-visual sobre a xeometría fractal. Este tema pode parecer moi alleo ao noso problema, xa o sinala en xeral Devaney
-<<Technically, there is no (formal) connection between the fields of dynamical systems and
-fractal geometry. Dynamics is the study of objects in motion such as iterative
-processes; fractals are geometric objects that are static images.>>\cite{devaney-2020}. No entanto, 
-a sección cruzada dos atractores
-estraños son usualmente equivalentes topoloxicamenteao conxunto de Cantor $K$ que é un fractal, 
-así será relevante polo menos saber que é o que temos entre mans.
-\begin{definicion}
-    Se un conxunto $\Omega$ ten dimensión propia non enteira maior á topoloxica e menor á do espazo
-    onde habita e é autosimilar, i.e, collendo só un anaco de $\Omega$ pódese reconstruír a totalidade do conxunto
-    vía magnificación, entón dise que $\Omega$ é un fractal.
-\end{definicion}
-A propiedade fundamental dun fractal é que a súa dimensión propia é non enteira,
-a propiedade de autosimilitude pode verificarse só parcialmente. A definición de dimensión de fractal é bastante complexa
-e non existe ningún consenso sobre ela, unha discusión pormenorizada aparece en \cite{falconer-1990}, a dimensión
-que en xeral se toma como a dimensión propia dun fractal é a dimensión de Hausdorff-Besicovitch ($D_{HB}$), mais esta
-é moi complicada de calcular e recórrese a calcular computacionalmente a dimensión de boxcounting ($D_{box}$), 
-a que empregaremos, ou
-a de correlación ($D_{corr}$). Existe unha relación entre as dimensións que é 
-$D_T\leq D_{HB}\leq D_{corr}\leq D_{box}\leq D_{espazo}$.
+% \subsubsection{Xeometría fractal}\label{sec:fractal}
+% Antes de falar dos atractores estraños e así por fin poder saltar a falar do noso modelo de Kuramoto faremos un brevísimo
+% visual sobre a xeometría fractal. Este tema pode parecer moi alleo ao noso problema, xa o sinala en xeral Devaney
+% <<Technically, there is no (formal) connection between the fields of dynamical systems and
+% fractal geometry. Dynamics is the study of objects in motion such as iterative
+% processes; fractals are geometric objects that are static images.>>\cite{devaney-2020}. No entanto, 
+% a sección cruzada dos atractores
+% estraños son usualmente equivalentes topoloxicamenteao conxunto de Cantor $K$ que é un fractal, 
+% así será relevante polo menos saber que é o que temos entre mans.
+% \begin{definicion}
+%     Se un conxunto $\Omega$ ten dimensión propia non enteira maior á topoloxica e menor á do espazo
+%     onde habita e é autosimilar, i.e, collendo só un anaco de $\Omega$ pódese reconstruír a totalidade do conxunto
+%     vía magnificación, entón dise que $\Omega$ é un fractal.
+% \end{definicion}
+% A propiedade fundamental dun fractal é que a súa dimensión propia é non enteira,
+% a propiedade de autosimilitude pode verificarse só parcialmente. A definición de dimensión de fractal é bastante complexa
+% e non existe ningún consenso sobre ela, unha discusión pormenorizada aparece en \cite{falconer-1990}, a dimensión
+% que en xeral se toma como a dimensión propia dun fractal é a dimensión de Hausdorff-Besicovitch ($D_{HB}$), mais esta
+% é moi complicada de calcular e recórrese a calcular computacionalmente a dimensión de boxcounting ($D_{box}$), 
+% a que empregaremos, ou
+% a de correlación ($D_{corr}$). Existe unha relación entre as dimensións que é 
+% $D_T\leq D_{HB}\leq D_{corr}\leq D_{box}\leq D_{espazo}$.
 
-\todo{só se o empregamos ao final}
-Nós á hora de realizar algún cálculo empregamos a dimensión de boxcounting que se pode construír intutivamente 
-dada unha lei de potencias que depende da dimensión do espazo $d$ como $N(\varepsilon)\sim V_d/\varepsilon^d$ 
-(o que quere dicir que estamos dividindo o espazo en caixitas):
-\begin{align}
-    D_{box} = \lim_{\varepsilon\rightarrow0} \frac{\ln N(\varepsilon)}{ln{(1/\varepsilon)}}.
-\end{align}
+% \todo{só se o empregamos ao final}
+% Nós á hora de realizar algún cálculo empregamos a dimensión de boxcounting que se pode construír intutivamente 
+% dada unha lei de potencias que depende da dimensión do espazo $d$ como $N(\varepsilon)\sim V_d/\varepsilon^d$ 
+% (o que quere dicir que estamos dividindo o espazo en caixitas):
+% \begin{align}
+%     D_{box} = \lim_{\varepsilon\rightarrow0} \frac{\ln N(\varepsilon)}{ln{(1/\varepsilon)}}.
+% \end{align}
 
-Para pechar a sección vexamos o exemplo do conxunto de Cantor. Collemos o segmento $[0,1]$, se o dividimos en 3 partes
-e desbotamos a do medio temos dous conxuntos exactamente iguais que ao multiplicar por 3 obtemos de novo o conxunto
-inicial (autosimilitude), repetimos a operación de división: temos agora 4 anacos iguais e recuperamos o orixinal 
-multiplicando por 9... Se iteramos esta operación de división infinitas veces acabamos quedando cun conxunto que só 
-alberga puntos illados completamente disconexos uns dos outros, este é o conxunto de Cantor. Este conxunto é autosimilar,
-pola construcción explicitada antes, e ademais a súa dimensión é
-\begin{align}
-    D = \frac{\ln2}{\ln3}\approx 0.63\dots
-\end{align}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{Cantor_set.png}
-    \caption{Representación do conxunto de Cantor.\cite{cantor-wikipedia}}
-\end{figure}
+% Para pechar a sección vexamos o exemplo do conxunto de Cantor. Collemos o segmento $[0,1]$, se o dividimos en 3 partes
+% e desbotamos a do medio temos dous conxuntos exactamente iguais que ao multiplicar por 3 obtemos de novo o conxunto
+% inicial (autosimilitude), repetimos a operación de división: temos agora 4 anacos iguais e recuperamos o orixinal 
+% multiplicando por 9... Se iteramos esta operación de división infinitas veces acabamos quedando cun conxunto que só 
+% alberga puntos illados completamente disconexos uns dos outros, este é o conxunto de Cantor. Este conxunto é autosimilar,
+% pola construcción explicitada antes, e ademais a súa dimensión é
+% \begin{align}
+%     D = \frac{\ln2}{\ln3}\approx 0.63\dots
+% \end{align}
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth]{Cantor_set.png}
+%     \caption{Representación do conxunto de Cantor.\cite{cantor-wikipedia}}
+% \end{figure}
 
 
-\subsubsection{Atractores estraños}
+\subsubsection{Atractores estraños}\label{sec:atractores}
 Os atractores non son nada novidosos para nós, por exemplo os puntos fixos e ciclos límite son tipos de atractores
-que xa estudamos na sección anterio, agora concretemos un pouco mellor que é isto de <<atractor>>.
+que xa estudamos na sección anterior,
+agora concretemos un pouco mellor que é isto de <<atractor>>.
 \begin{definicion}
     Defínese \textbf{atractor} como aquel conxunto $\Lambda$ compacto que satisfai: (a) É un conxunto invariante, o que quere
     dicir que para unha traxector $X(t)$ esta comeza e permanece en $\Lambda\ \forall t$; (b) Hai un aberto $U\supset \Lambda$
@@ -361,19 +365,24 @@ que xa estudamos na sección anterio, agora concretemos un pouco mellor que é i
     posible é o val de atracción de $\Lambda$; (c) $\Lambda$ é minimal: $\nexists \Lambda'\subset \Lambda$ tal que 
     $\Lambda'$ é atractor; (d) Se $Y_1,Y_2\in\Lambda$ existe unha solución $X(t)\subset U$ que pasa por ambos puntos.
 \end{definicion}
-Aquel atractor que satisfaga (d) dise que é un atractor transitivo. O apelido estraño dun atractor, que pode ser substituído
+Aquel atractor que satisfaga (d) dise que é un atractor transitivo. No caos aparece un tipo peculiar de atractor que 
+chamamos <<estraño>>, xa que o comportamento que xorde no sistema non é explicable nin con ciclos límite nin con puntos fixos.
+O apelido estraño dun atractor, que pode ser substituído
 por caótico ou fractal, responde a un $\Lambda$ que sexa moi sensible ás CI. Normalmente estes conxuntos son fractais, aínda
 que esta non é unha propiedade universalmente aceptada, pois non hai unha xustificación matemática formal que
-sosteña a afirmación.
+sosteña a afirmación, Devaney declara que <<Technically, there is no (formal) connection between the fields of dynamical 
+systems and fractal geometry. Dynamics is the study of objects in motion such as iterative
+processes; fractals are geometric objects that are static images.>> \cite{devaney-2020}. Neste traballo non indagaremos
+na xeometría fractal.
 
-Para calcular a dimensión do atractor estraño pódese recorrer a empregar algunha das definicións de dimensións 
-vistas na sección \ref{sec:fractal} mediante técnicas computacionais. 
-Pódese calcular directamente sobre a superficie do atractor ou ben na intersección entre a aplicación de Poincaré e
-de Lorenz do sistema, a cal será xeralmente un fractal tipo Cantor \todo{referencia?}
+% Para calcular a dimensión do atractor estraño pódese recorrer a empregar algunha das definicións de dimensións 
+% vistas na sección \ref{sec:fractal} mediante técnicas computacionais. 
+% Pódese calcular directamente sobre a superficie do atractor ou ben na intersección entre a aplicación de Poincaré e
+% de Lorenz do sistema, a cal será xeralmente un fractal tipo Cantor \todo{referencia?}
 
-a sección pechoa falando coa sección ed poincare e lorenz e mosntrando que a intersección é Cantor
-que necesitarei para estudar o modelo. meter as imaxes vaya\todo{completar} esta parte igual non fai tanta falta se ao 
-final tampouco emprego o boxcounting
+% a sección pechoa falando coa sección ed poincare e lorenz e mosntrando que a intersección é Cantor
+% que necesitarei para estudar o modelo. meter as imaxes vaya\todo{completar} esta parte igual non fai tanta falta se ao 
+% final tampouco emprego o boxcounting
 
 
 
@@ -385,17 +394,17 @@ que diverxan continuamente (como nos dicía o exponente de Lyapunov) permanezan 
 \begin{figure}[H]
   \centering
   \begin{minipage}{0.545\textwidth}
-    A razón é basicamente a mesma que pola que os atractores estraños semellan ser fractais. O mecanismo de aparición 
+    % A razón é basicamente a mesma que pola que os atractores estraños semellan ser fractais. 
+    O mecanismo de aparición 
 dos atractores estraños que xustifica ese comportamento sobre o que nos interrogababamos é a iteración do proceso de
-estiramento e pregado, Strogatz \cite{strogatz-2024}fai un símil moi ocorrente para exemplificalo: imaxina que a 
+estiramento e pregado, Strogatz \cite{strogatz-2024} fai un símil moi ocorrente para exemplificalo: imaxina que a 
 traxectoria é unha masa e queres facer pastel de follado, para facer as follas debes estirar e pregar a masa moitas
 veces. Coas traxectorias é o mesmo, estíranse e préganse un sin fin de veces resultado así un atractor estraño.
-Os casos máis representativos son as do sistema de Henón e da ferradura de Smale 
-Este mecanismo exíselle ao sistema que este debe ser disipativo para a construcción, o que quere dicir que nunca atoparemos
-caos en sistemas hamiltonianos; isto é sólido con que atoparamos que o volume no sistema de Lorenz tenda a anularse.
+% Este mecanismo exíselle ao sistema que este debe ser disipativo para a construcción, o que quere dicir que nunca atoparemos
+% caos en sistemas hamiltonianos; isto é sólido con que atoparamos que o volume no sistema de Lorenz tenda a anularse.
 A razón última da aparición do caos é polo fénomeno da fervenza de duplicación de período, de aí que o caos só apareza
 para certos valores dos parámetros, como xa se podía prever na sección de bifurcación, 
-amosamos o caso do sistema de Rössler.
+amosamos o caso do sistema de Rössler. Os casos máis representativos son as do sistema de Henón e da ferradura de Smale.
   \end{minipage}\hfill
   \begin{minipage}{0.41\textwidth}\vspace*{-2em}
     \begin{align}
