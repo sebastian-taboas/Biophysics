@@ -76,25 +76,26 @@ $X(t) = cte = X^* \forall t\Rightarrow \dot X = 0 = F(X*)$. Se nos limitamos ao 
 puntos que satisfan esta condición: dada unha condición inicial $X_0$ próxima a $X^*$ dicimos que se a solución converxe ao 
 punto de equilibrio para $t\rightarrow\infty$ entón $X^*$ é un pozo e, pola contra, se a solución diverxe afastándose do equilibrio para
 $t\rightarrow\infty$, entón $X^*$ é unha fonte. Analiticamente podemos ver isto simplemente vendo o signo da derivada do campo,
-ou sexa $\operatorname{signo}(F'(X^*))$, se o signo é positivo entón $X^*$ é unha fonte e as traxectorias afástanse do equilibrio,
-se é negativo entón $X^*$ é un pozo e as traxectorias converxen ao equilibrio e do caso límite $\operatorname{signo}(F'(X^*))=0$
+ou sexa $\operatorname{sgn}(F'(X^*))$, se positivo entón $X^*$ é unha fonte e as traxectorias afástanse do equilibrio,
+se negativo entón $X^*$ é un pozo e as traxectorias converxen ao equilibrio e do caso límite $\operatorname{sgn}(F'(X^*))=0$
 dise que o $X^*$ é un punto non hiperbólico o que quere dicir que a estabilidade é moi sensible ás non linearidades do campo
-e debénse estudar termos de maior orde. Un exemplo típico para estudar isto é coa ecuación loxística que nunha versión
-normalizada a un esta é 
-\begin{align}
-    \dot x = rx(1-x).
-    \label{eq:map_logis}
-\end{align} 
-Claramente os seus puntos de equilibrio ($\dot x(x^*)=0$) son $x^*_1 =0, x^*_2=1$, calculando o signo da derivada $F'=r(1-2x)$
-no primeiro caso é positiva (de momento asumimos que $r>0$) e no segundo é negativa, logo $x^*_1$ é unha fonte e $x^*_2$
-un pozo. Este primer sistema non lineal ten solución analítica que é 
-\begin{align}
-    x(t) = \frac{x_0}{x_0 + (1-x_0)\e^{-rt}}.
-\end{align}
-Vemos que esta función converxe ao pozo $x^*=1$ sempre que $x_0\in (0,\infty)$, considerar CI fóra deste intervalo non ten sentido 
-normalmente porque é un modelo de poboación (non pode haber poboacións negativas); se de todos xeitos as considerásemos
-debemos coidar que aparece unha diverxencia nun tempo positivo finito e a priori non hai ningún mecanismo que permita
-á poboación sortear a diverxencia e chegar até o punto estable.
+e debénse estudar termos de maior orde. Un exemplo típico para estudar isto é o modelo loxística
+% que nunha versión normalizada a un esta é 
+% \begin{align}
+%     \dot x = rx(1-x).
+%     \label{eq:map_logis}
+% \end{align} 
+% Claramente os seus puntos de equilibrio ($\dot x(x^*)=0$) son $x^*_1 =0, x^*_2=1$, calculando o signo da derivada $F'=r(1-2x)$
+% no primeiro caso é positiva (de momento asumimos que $r>0$) e no segundo é negativa, logo $x^*_1$ é unha fonte e $x^*_2$
+% un pozo. Este primer sistema non lineal ten solución analítica que é 
+% \begin{align}
+%     x(t) = \frac{x_0}{x_0 + (1-x_0)\e^{-rt}}.
+% \end{align}
+% Vemos que esta función converxe ao pozo $x^*=1$ sempre que $x_0\in (0,\infty)$, considerar CI fóra deste intervalo non ten sentido 
+% normalmente porque é un modelo de poboación (non pode haber poboacións negativas); se de todos xeitos as considerásemos
+% debemos coidar que aparece unha diverxencia nun tempo positivo finito e a priori non hai ningún mecanismo que permita
+% á poboación sortear a diverxencia e chegar até o punto estable.
+que ten por puntos fixos $x^*_1 =0$ e $x^*_2=1$, ilustramos o seu comportamento na seguinte figura.
 \begin{figure}[H]
     \centering
     \begin{subfigure}[b]{0.43\linewidth}
@@ -103,10 +104,11 @@ debemos coidar que aparece unha diverxencia nun tempo positivo finito e a priori
     \end{subfigure}\hspace{1.4em}
     \begin{subfigure}[b]{0.42\linewidth}
         \includegraphics[width=\textwidth]{loxistica_analitica.png}
-        \caption{Solución analítica.}
+        \caption{Solución analítica exacta.}
     \end{subfigure}
-    \caption{Ecuación loxística.}
-\end{figure}\todo{creo que vou quitar o modelo loxistico e deixar só as imaxes}
+    \caption{Órbitas da ecuación loxística $\dot x = rx(1-x)$, $r>0$. }
+    \label{fig:model_logis}
+\end{figure}
 
 Co exposto até agora un xa se fai unha boa idea de como manexar sistemas undimensionais, no entanto temos que seguir avanzando
 e escalando dimensións. Un primeiro resultado fundamental para extender estas nocións a sistemas con máis parámetros é o
@@ -127,15 +129,15 @@ impoñemos ningunha restricción sobre o campo, en xeral $\lambda\in\mathbb C$. 
 (d) son complexos conxugados, (d1) se $\operatorname{Re}(\lambda)>0$ son espirais diverxentes e (d2) se 
 $\operatorname{Re}(\lambda)<0$ son espirais converxentes; (e) se $\operatorname{Re}(\lambda)=0$ estamos fronte a un punto non
 hiperbólico polo que o comportamento será moi sensible ás non linearidades, o caso específico no que os $\lambda$ sexan 
-imaxinarios puros conxugados suele aparecer unha órbita pechada e periódica que é moi sensible a perturbacións.
+imaxinarios puros conxugados suele aparecer unha órbita pechada e periódica que é moi sensible a perturbacións 
+(a linearización non é concluínte).
 
 Porén, aínda non temos unha descrición completa da dinámica bidimensional, limitámonos a estudar o comportamento local
 arredor de puntos de equilibrio, mais no plano poden existir traxectorias que non converxan a ningún deses puntos e aínda
 así sexan estables: falamos de solucións periódicas confinadas nunha rexión do espazo de fases que converxan a un ciclo límite.
-Un dos maiores hitos matemáticos nos sistemas dinámicos é a enunciación do seguinte teorema de Poincaré-Bendixon o cal
-impón unha forte restricción sobre a dinámica plana grazas á que se pode dar unha descrición completa dos posibles 
-comportamentos que poidan ocorrer neste tipo de sistemas, de aí que se poida dicir que a dinámica até 2 dimensión está 
-\textit{completa}. 
+Un dos maiores hitos matemáticos nos sistemas dinámicos é a enunciación do teorema de Poincaré-Bendixon o cal
+impón unha forte restricción sobre a dinámica plana grazas á que se pode dar unha descrición \textit{completa} dos posibles 
+comportamentos que poidan ocorrer en sistemas 2D. 
 
 \begin{teorema}[de Poincaré-Bendixon]
     Supoñamos que: (a) $R\subset\mathbb R^2$ é pechado e acotado (compacto); (b) $\dot X = F(X)$ autónomo é un campo vectorial, 
@@ -147,14 +149,15 @@ comportamentos que poidan ocorrer neste tipo de sistemas, de aí que se poida di
 
 A enunciación aquí empregada do teorema é a que aparece en \cite{strogatz-2024}, unha exposición matemática moito máis rigurosa
 e onde se poden ver moitos máis detalles aparece en \cite{hirsch-2013}. Polas condicións do teorema implícase que
-unha traxectoria que permaneza confinada e non converxa a un punto de equilibrio debe acabar describindo unha órbita periódica.
+unha traxectoria que permaneza confinada e non converxa a un punto de equilibrio debe acabar describindo unha órbita 
+periódica: ciclo límite. Este é estable se as traxectorias próximas converxen e inestable se diverxen, este comportamento
+depende do val de atracción ao que pertenza a condición inicial.
 Así, mentres que en unha dimensión as traxectorias só poden evoluír cara puntos de equilibrio ou afastarse deles, en 
 dimensión dous aparece a nova posibilidade das oscilacións periódicas, isto computa a totalidade dos comportamentos dos
 sistemas dinámicos en até dúas dimensións, salvando moitos subcomportamentos, como por exemplo poden ser as órbitas 
 homoclínicas debidas á presencia de varios puntos de silla e algún autovalor complexo.
 
-Un caso típico é o do oscilador de van der pol (igual as neuronas individuais sirven xa como exmeplo, debo
-falar un pouco máis de ciclos límites talvez)\todo{traballar}
+Un caso típico é o do oscilador de van der pol (igual as neuronas individuais sirven xa como exmeplo)\todo{traballar}
 
 \begin{figure}[H]
     \centering
@@ -195,7 +198,7 @@ sistema por separado sen preocuparnos no que pase nos subespazos contiguos.
 
 \subsubsection{Diagramas de bifurcación}\label{sec:bifurcacions}
 Normalmente o comportamento dos sistemas dinámicos depende moi fortemente dos parámetros de control, e.g., 
-o modelo loxístico \ref{eq:map_logis} depende do parámetro $r$ 
+o modelo loxístico \ref{fig:model_logis} depende do parámetro $r$ 
 cuxa variación de signo invirte a estabilidade dos seus puntos fixos, 
 chamamos a este tipo transicións \textbf{bifurcacións}. Os diagramas de bifurcación constitúen unha 
 ferramenta visual para analizar como cambia o comportamento asintótico dun sistema dinámico
@@ -204,7 +207,8 @@ Para cada valor do parámetro represéntanse os estados aos que converxe o siste
 de iteracións. No caso do mapa loxístico,
 $x_{n+1}=r x_n(1-x_n)$,
 o parámetro $r$ controla a estabilidade da dinámica; este é o exemplo típico que se emprega na bibliografía, no entanto
-notemos que non estamos fronte un sistema dinámico diferencial ($t$ continuo como en \ref{eq:map_logis}),
+notemos que non estamos fronte un sistema dinámico diferencial ($t$ continuo como en 
+\ref{fig:model_logis}),
 senón fronte un sistema dinámico discreto. A dinámica discreta moitas veces axuda a comprender que é o que ocorre no caso
 continuo \cite{devaney-2020}. Para certos valores de $r$, as órbitas converxen cara a un único punto 
 fixo estable. Logo, ao levar o parámetro ata un valor crítico, este punto fixo perde a súa estabilidade e aparece unha órbita 

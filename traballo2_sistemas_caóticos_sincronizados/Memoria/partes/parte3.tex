@@ -18,54 +18,86 @@ das ondas cerebrais.
 
 \subsection{Modelo clásico de Kuramoto}
 \subsubsection{Aproximación ao modelo de Kuramoto por reducción de fase}
-Na sección \todo{completar} do inicio viamos uns modelos realistas de neuronas que modelaban moi ben o comportamento
-individual das neuronas, como o noso obxecctivo é falar de fenómenos a gran escala, considerando moitas neuronas,
+Na sección \ref{sec:pulse-model} 
+viamos uns modelos realistas de neuronas que modelaban moi ben o comportamento individual das neuronas
+(\ref{eq:IFO}, \ref{eq:HH}, \ref{eq:FN}), 
+\textbf{como o noso obxecctivo é falar de fenómenos a gran escala, considerando moitas neuronas,
 empregar un modelo tan individual (que dependen de variables como V, i, w e non aparece a fase)
-sería unha dor de cabeza terrible. Pretendemos reducir agora estos modelos complicados
-a un modelo moito máis simplificado no que só sexa necesario estudar a fase e que nos permita describir as ondas
+sería unha dor de cabeza terrible}. Pretendemos reducir agora estos modelos complicados e precisos
+a outro moito máis simplificado no que só sexa necesario estudar unha variable e nos permita describir as ondas
 cerebrais. Hai unha vía formal para ir dende un modelo de acoplo de pulsos até o modelo de Kuramoto.
-Notemos que o exposto en tal son sistemas dinámicos planos cuxas órbitas aséntanse en ciclos límite estable completamente 
+Notemos que o exposto nas ecuacións \ref{eq:IFO}, \ref{eq:HH}, \ref{eq:FN}
+son sistemas dinámicos $\dot X = F(X)$ planos cuxas órbitas aséntanse en ciclos límite estable completamente 
 periódicos para o réxime biolóxico de interse (parámetros baixo os que ocorre transmisión por pulsos), o que quere dicir
-que se pode describir o sistema cunha fase $\theta$ módulo $2\pi$, logo cada volta suma $2\pi$ sobre a fase.
-En relación cos modelos IFO, podemos dicir que a neurona dispara para $\theta=0$ e recárgase até $2\pi$ onde se reinicia
-o ciclo. Se nós temos un sistema dinámico $\dot X = F(X)$ como (os expostos en tal) con órbitas como as mencionadas 
-o fluxo ten período $T$, logo $\phi_t(X_0) = \phi_{t+T}(X_0)$ podemos definir unha frecuencia natural da neurona 
-(que agora é simplemente un oscilador) como $\omega = 2\pi/T$, que só pode ser constante se o ciclo é estable como nas
-nosas condicións, entón a fase da que falabamos podemos poñela como $\theta = \omega t\Rightarrow \dot\theta = \omega$.
+que se pode describir (parametrizar) o sistema cunha fase $\Theta$ módulo $2\pi$, logo cada volta suma $2\pi$ sobre a fase.
+Nos modelos de pulsos, podemos interpretar que a neurona dispara para $\Theta=0$ e recárgase até $2\pi$ onde se reinicia
+o ciclo. 
+Que a dinámica do sistema sexan ciclos estables podemos traducilo en que
+o fluxo ten un período $T$ tal que $\phi_t(X_0) = \phi_{t+T}(X_0)$.
+Polo tanto, podemos definir unha frecuencia natural da neurona 
+(que agora é simplemente un oscilador!) como $\omega = 2\pi/T$, que só pode ser constante se o ciclo é estable como nas
+nosas condicións, entón a fase da que falabamos podemos poñela como $\Theta \sim \omega t\Rightarrow \dot\Theta = \omega$.
+Ademais, é de esperar que $\Theta = \Upsilon(X)$\footnote{Cóidese que o campo $\Upsilon$ é escalar, pero tanto os campos
+$F$, como $\nabla\Upsilon$, $P$ e $Z$ que aparecerán son en xeral campos vectoriais.} pois é unha parametrización das
+órbitas $X(t)$, así aplicando a regra da cadea temos que 
+\begin{align}
+    \dot\Theta = \diff{\Upsilon(X)} t = \diff{\Upsilon(X)}X\diff{X}t = \nabla\Upsilon\cdot F(X) = \omega.
+    \label{eq:libre}
+\end{align}
 
 Pero fáltanos o máis importante, acoplar o sistema. Para iso metemos unha perturbación sobre o modelo neuronal tratado, 
 que se interpreta como a contribución dos sinais doutras neuronas en acoplo débil ($\varepsilon\ll1$), tal que 
-(vaise romper a estabilidade así que xa theta xa non terá unha frecuencia exacta)
-$$\dot X = F(X)\longrightarrow \dot X = F(X) + \varepsilon P(X,t)$$
-Asumiremos que $\theta = \theta(X)$ porque (pois non sei, parece obvio?) e aplicando a regra da cadea temos que 
-$$\diff{\theta(X)} t = \diff{\theta(X)}X\diff{X}t = \nabla\theta\cdot F(X) = \omega$$
-
-Considerando a perturbación
-$$\diff{\theta(X)} t = \diff{\theta(X)}X\diff{X}t = \nabla\theta\cdot\left( F(X) +\varepsilon P(X,t)\right) = 
-\omega+\nabla\theta\cdot\varepsilon P(X,t)$$
-Como a perturbación é débil podemos supoñer que a órbita da fase segue moi próxima á órbita periódica estable, así
-$X(t)\approx X_0(\theta(t))$, onde $X_0$ é o cicle límite parametrizado pola fase, podemos realizar unha aproximación a
-primeira orde como
+$\dot X = F(X)\longrightarrow \dot X = F(X) + \varepsilon P(X,t)$.
+Considerando a perturbación podemos rescribir e relacionar co caso libre \ref{eq:libre} tal que
 \begin{align}
-    \dot \theta = \omega + \varepsilon Z(\theta)\cdot P(X_0(\theta),t) + \mathcal O (\varepsilon^2)
+    \diff{\Upsilon(X)} t = \diff{\Upsilon(X)}X\diff{X}t = \nabla\Upsilon\cdot\left( F(X) +\varepsilon P(X,t)\right) = 
+\omega+\nabla\Upsilon\cdot\varepsilon P(X,t).
 \end{align}
-$Z(\theta) = \nabla\theta(X_0(\theta))$ é a curva infinitesimal de resposta de fase (iPRC en inglés)
+A perturbación afecta á estabilidade dos ciclos o que supón que a fase de cada neurona xa non se manteña constante
+na súa frecuencia natural, como a perturbación é débil podemos supoñer que a órbita da fase segue moi próxima á órbita 
+periódica estable, así $X(t)\approx X_0(\Theta(t))$, onde $X_0$ é o ciclo límite parametrizado pola fase,
+o que nos permite realizar aproximacións tipo Taylor en $\varepsilon$, a primeira orde queda
+\begin{align}
+    \dot \Theta = \omega + \varepsilon Z(\Theta)\cdot P(X_0(\Theta),t) + \mathcal O (\varepsilon^2)
+\end{align}
+onde $Z(\Theta) = \nabla\Upsilon(X_0(\Theta))$ é a curva infinitesimal de resposta de fase (iPRC en inglés).
+Esta expresión xa é \textbf{completamente independente de todas as outras variables como V e w} e só necesitamos 
+coñecer a dependencia de $\Theta$. Lembremos que $P$ condensa as interaccións entre neuronas, polo que en realidade
+esta depende dos osciladores co que está conectado: $P(X)\rightarrow P(X_i,X_j)\ i\neq j$ onde $X_i$ é a neurona 
+que se está analizando é $X_j$ as que están conectadas a esta. Isto na aproximación no entorno do ciclo límite
+(acoplo débil) pode poñerse como $P(X)\rightarrow P(X_i,X_j) \rightarrow P(\Theta_i,\Theta_j)\ i\neq j$.
+Agora para realizar unhas aproximacións finais faise un promedidado temporal e unha descomposición por 
+Fourier \cite{ermentrout-2010} que nos esixe ter unha frecuencia central máis
+ou menos ben definida, ou sexa, as frecuencias naturais do sistema seguen nunha distribución
+estatística suficientemente estreita. Unha serie de teoremas permítenos escribir a ecuación
+cunha diferenza de fases como
+\begin{align}
+    \dot\Theta_i = \omega_i + \varepsilon\sum_j H(\Theta_j-\Theta_i),
+\end{align}
+onde $H(\varphi)$ é unha función periódica (nótese que $\varphi$ é unha diferenza de fases) da forma
+\begin{align}
+    H(\varphi) = \frac{1}{2\pi} \int_0^{2\pi} Z(\theta)\cdot P\left( X_0(\varphi), X_0(\theta+\varphi) \right)\dd\theta.
+\end{align}
+Por ser periódica admite unha descomposición por Fourier e se nos quedamos só co primer termo sinusoidal 
+reducimos finalmente o noso modelo de pulsos a 
+\begin{align*}
+    \dot\Theta_i = \omega_i + \sum_j C\sin(\Theta_j-\Theta_i)
+\end{align*}
+que é basicamente o modelo de Kuramoto que queriamos construír
 
-agora hai que introducir o delta phi que nos deixa un modelo que se chama tal e é moito máis preciso pero hai moitas
-cousas descoñecidas. seguiremos simplificando
+falta dar o nome xeral do modelo coa Z que o vin nalgun lado e dicir que tamén se debe asumir que a perturbación é só
+sobre o potencial de membrana (creo que relamente non fai falla).
 
-Para realizar a aproximación final faise un promedidado temporal que por fourier debmos ter unha frecuencia central máis
-ou menos ben definida, ou sexa, a función de distribución g(omega) ten que ser suficientemente estreita.
 
 Unha exposición detalladísima que conecta de forma moi linda coa matemática de sistemas dinámicos expostas en 
 \ref{sec:dinamica} faise no capítulo 8 do libro \cite{ermentrout-2010}
 
 \subsubsection{Descripción do modelo}
-Teñamos presente de novo o sistema clásico do modelo de Kuramoto proposto en 1975
+Acabamos de deducir o sistema clásico do modelo de Kuramoto proposto en 1975
 \begin{align}
     \dot\Theta_i = \omega_i + \frac KN\sum_{j=1}^{N} \sin(\Theta_j-\Theta_i).\label{eq:kuramoto}
 \end{align}
-O modelo é unha colección de oscilaores acoplados, as variables $\Theta_i$ representan a fase de cada oscilador,
+Este é unha colección de oscilaores acoplados, as variables $\Theta_i$ representan a fase de cada oscilador,
 mentras que $\omega_i$ é a frecuencia natural dos osciladores. A constante $K$ é a forza de conectividade ou acoplo 
 entre eles e será o parámetro que module o comportamento do sistema entre o caos e a sincronización, o factor $N$ 
 só regula a normalización da suma para evitar que esta diverxa. En xeral,
@@ -110,7 +142,7 @@ límite (todos os osciladores describen órbitas periódicas a unha frecuencia f
 que en estados de coherencia parcial este ciclo claro desaparece pero consérvase unha certa periodicidade.
 Isto pode lembrar ao estiramento e pregado das órbitas (atractor) de cada oscilador como na
 figura \ref{fig:rossler} aumentando até $K_c$ 
-onde o sistema pasa ao estado de incoherencia total. 
+onde o sistema pasa ao estado de incoherencia total (que non é caos necesariamente). 
 Describir o conxunto atractor dun sistema de $N$ dimensións non é algo doado, así comprobar 
 como é o atractor de Kuramoto, por debaixo do valor crítico require adentrarse en terreos descoñecidos. 
 \begin{figure}[H]
@@ -222,9 +254,9 @@ danse condicións necesarias pero non suficientes para a sincronización mediant
 no seu estudo. %\todo{revisar notas \%}
 % talvez si que dar directamente cales son estas condicións
 
-\subsubsection{algúns tipos de redes}
-çpodería falar de redes regulares? non parece necesario
-hai un modelo paradigmático par cada un. SW ten Watss-Strogatz (WS) e SF ten Barabási-Albert (BA)
+% \subsubsection{algúns tipos de redes}
+% çpodería falar de redes regulares? non parece necesario
+% hai un modelo paradigmático par cada un. SW ten Watss-Strogatz (WS) e SF ten Barabási-Albert (BA)
 
 \subsubsection{Xeneralización mediante matriz de adxacencia}
 Para incluír o comportamento das redes en \ref{eq:kuramoto} escribimos o termo $\sigma\sim K/N$,
@@ -248,9 +280,8 @@ Outra posibilidade é considerar unha matriz de pesos $w_{ij}=a_{ij}/\kappa_i$ q
 illados e nodos hub. Neste caso a interacción está normalizada polo grao dos nodos incluídos na matriz de pesos e podemos 
 empregar directamente o parámetro de forza $K$ xa visto, reescribimos
 \begin{align}
-    \dot\Theta_i = \omega_i + K \frac{a_{ij}}{\kappa_i}\sin(\Theta_j-\Theta_i).\label{eq:kuramoto_peso}
+    \dot\Theta_i = \omega_i + K \sum_{j=1}^{N}\frac{a_{ij}}{\kappa_i}\sin(\Theta_j-\Theta_i).\label{eq:kuramoto_peso}
 \end{align}
-Creo que teño que sumar até $\kappa_i$ e nno até $N$
 En \cite{arenas-2008} discútese que en redes SF \ref{eq:kuramoto_peso} só está adecuadamente normalizada
 cando na lei potencial $\gamma>2$. Entre outras cousas discútense moitas outras posibilidades de normalizacións para o
 modelo ao incluír a matriz de adxacencia.
@@ -340,9 +371,10 @@ onde $\lambda_{\text{max}}$ é o autovalor máximo da matriz de adxacencia e $K_
 o valor mínimo de $\sigma$ que é o que se corresponde co valor crítico da forza. En aproximación de campo medio obteríase
 \begin{align}
     \sigma_c = K_c \frac{\braket{\kappa}}{\braket{\kappa^2}}
-\end{align}\todo{non estou seguro que esto sexa a aproximcación de campo medio, debino entender mal} 
+\end{align}
 que nos sorprende recuperando o valor crítico da topoloxía all-to-all por un reescalado dos momentos estatísticos de
-$\kappa$, no caso de redes SF isto vai esixir que $\gamma>3$ para $\braket{\kappa}$ non diverxa. 
+$\kappa$ que en xeral $\braket{\kappa^n}^\sim N^n$, no caso de redes SF isto vai esixir que $\gamma>3$ para 
+$\braket{\kappa^2}$ non diverxa no límite termodinámico. 
 En todo caso vemos que a transición cara a sincronización depende da rede en función dos graos dos nodos ou mediante
 a matriz de adxacencia. En concreto, do resultado \ref{eq:sigma_c} podemos concluír que a estrutura 
 da matriz $a_{ij}$ inflúe no limiar da sincronización en virtude das súas propiedades espectrais, o que se percibe 
