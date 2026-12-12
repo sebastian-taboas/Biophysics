@@ -273,5 +273,5 @@ ax6.grid()
 
 
 fig.tight_layout()
-# fig.savefig(".codigos_atractores/multiplePlots1window.svg", dpi=600)
+fig.savefig("./codigos_atractores/figuras/multiplePlots1window.svg", dpi=600)
 fig.show()

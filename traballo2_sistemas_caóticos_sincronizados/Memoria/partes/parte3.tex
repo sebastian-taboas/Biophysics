@@ -17,10 +17,48 @@ empezaremos por estudar analiticamente o modelo para saber con que traballamos p
 das ondas cerebrais.
 
 \subsection{Modelo clásico de Kuramoto}
-\subsubsection{Redución de fase e aproximación ao modelo de Kuramoto}\todo{falta}
-dedución do modelo de kuramoto mediante a redución de fase. O modelo de kuramoto é en realidade un modelo fenomenolóxico
-do que se observa nos EEG.
+\subsubsection{Aproximación ao modelo de Kuramoto por reducción de fase}
+Na sección \todo{completar} do inicio viamos uns modelos realistas de neuronas que modelaban moi ben o comportamento
+individual das neuronas, como o noso obxecctivo é falar de fenómenos a gran escala, considerando moitas neuronas,
+empregar un modelo tan individual (que dependen de variables como V, i, w e non aparece a fase)
+sería unha dor de cabeza terrible. Pretendemos reducir agora estos modelos complicados
+a un modelo moito máis simplificado no que só sexa necesario estudar a fase e que nos permita describir as ondas
+cerebrais. Hai unha vía formal para ir dende un modelo de acoplo de pulsos até o modelo de Kuramoto.
+Notemos que o exposto en tal son sistemas dinámicos planos cuxas órbitas aséntanse en ciclos límite estable completamente 
+periódicos para o réxime biolóxico de interse (parámetros baixo os que ocorre transmisión por pulsos), o que quere dicir
+que se pode describir o sistema cunha fase $\theta$ módulo $2\pi$, logo cada volta suma $2\pi$ sobre a fase.
+En relación cos modelos IFO, podemos dicir que a neurona dispara para $\theta=0$ e recárgase até $2\pi$ onde se reinicia
+o ciclo. Se nós temos un sistema dinámico $\dot X = F(X)$ como (os expostos en tal) con órbitas como as mencionadas 
+o fluxo ten período $T$, logo $\phi_t(X_0) = \phi_{t+T}(X_0)$ podemos definir unha frecuencia natural da neurona 
+(que agora é simplemente un oscilador) como $\omega = 2\pi/T$, que só pode ser constante se o ciclo é estable como nas
+nosas condicións, entón a fase da que falabamos podemos poñela como $\theta = \omega t\Rightarrow \dot\theta = \omega$.
 
+Pero fáltanos o máis importante, acoplar o sistema. Para iso metemos unha perturbación sobre o modelo neuronal tratado, 
+que se interpreta como a contribución dos sinais doutras neuronas en acoplo débil ($\varepsilon\ll1$), tal que 
+(vaise romper a estabilidade así que xa theta xa non terá unha frecuencia exacta)
+$$\dot X = F(X)\longrightarrow \dot X = F(X) + \varepsilon P(X,t)$$
+Asumiremos que $\theta = \theta(X)$ porque (pois non sei, parece obvio?) e aplicando a regra da cadea temos que 
+$$\diff{\theta(X)} t = \diff{\theta(X)}X\diff{X}t = \nabla\theta\cdot F(X) = \omega$$
+
+Considerando a perturbación
+$$\diff{\theta(X)} t = \diff{\theta(X)}X\diff{X}t = \nabla\theta\cdot\left( F(X) +\varepsilon P(X,t)\right) = 
+\omega+\nabla\theta\cdot\varepsilon P(X,t)$$
+Como a perturbación é débil podemos supoñer que a órbita da fase segue moi próxima á órbita periódica estable, así
+$X(t)\approx X_0(\theta(t))$, onde $X_0$ é o cicle límite parametrizado pola fase, podemos realizar unha aproximación a
+primeira orde como
+\begin{align}
+    \dot \theta = \omega + \varepsilon Z(\theta)\cdot P(X_0(\theta),t) + \mathcal O (\varepsilon^2)
+\end{align}
+$Z(\theta) = \nabla\theta(X_0(\theta))$ é a curva infinitesimal de resposta de fase (iPRC en inglés)
+
+agora hai que introducir o delta phi que nos deixa un modelo que se chama tal e é moito máis preciso pero hai moitas
+cousas descoñecidas. seguiremos simplificando
+
+Para realizar a aproximación final faise un promedidado temporal que por fourier debmos ter unha frecuencia central máis
+ou menos ben definida, ou sexa, a función de distribución g(omega) ten que ser suficientemente estreita.
+
+Unha exposición detalladísima que conecta de forma moi linda coa matemática de sistemas dinámicos expostas en 
+\ref{sec:dinamica} faise no capítulo 8 do libro \cite{ermentrout-2010}
 
 \subsubsection{Descripción do modelo}
 Teñamos presente de novo o sistema clásico do modelo de Kuramoto proposto en 1975
@@ -181,20 +219,20 @@ Nos últimos anos construíuse un formalismo que permite estudar analiticamente 
 para a sincronización total en topoloxías arbitrarias, 
 este é o formalismo da función mestre de estabilidade (MFS en inglés). En \cite{arenas-2008}
 danse condicións necesarias pero non suficientes para a sincronización mediante este formalismo, nós non entraremos 
-no seu estudo.\todo{revisar notas \%}
+no seu estudo. %\todo{revisar notas \%}
 % talvez si que dar directamente cales son estas condicións
 
 \subsubsection{algúns tipos de redes}
-Algunhas das notas de xusto enriba podo trasladalas aquí
+çpodería falar de redes regulares? non parece necesario
+hai un modelo paradigmático par cada un. SW ten Watss-Strogatz (WS) e SF ten Barabási-Albert (BA)
 
 \subsubsection{Xeneralización mediante matriz de adxacencia}
 Para incluír o comportamento das redes en \ref{eq:kuramoto} escribimos o termo $\sigma\sim K/N$,
 que inclúe xa a normalización da topoloxía,
 como xeralización da forza de interacción entre nodos e introducimos a matriz de adxacencia $a_{ij}$
-(empregamos convenio de Einstein para escribir os sumatorios)\todo{é mellor que o desfaga}
- para explicitar como se conecta a rede, i.e,
+para explicitar como se conecta a rede, i.e,
 \begin{align}
-    \dot\Theta_i = \omega_i + \sigma a_{ij}\sin(\Theta_j-\Theta_i).\label{eq:kuramoto_rede}
+    \dot\Theta_i = \omega_i + \sigma \sum_{j=1}^{N}a_{ij}\sin(\Theta_j-\Theta_i).\label{eq:kuramoto_rede}
 \end{align}
 % A matriz $A_{ij}$ pode descompoñerse en dúas matrices como $A_{ij} = \sigma_{ij}b_{ij}$ onde $\sigma$ é a forza
 % de acoplo entre pares de nodos e $b$ é a matriz de conectividade que amosa que nodos están conectados con que outros,
@@ -212,6 +250,7 @@ empregar directamente o parámetro de forza $K$ xa visto, reescribimos
 \begin{align}
     \dot\Theta_i = \omega_i + K \frac{a_{ij}}{\kappa_i}\sin(\Theta_j-\Theta_i).\label{eq:kuramoto_peso}
 \end{align}
+Creo que teño que sumar até $\kappa_i$ e nno até $N$
 En \cite{arenas-2008} discútese que en redes SF \ref{eq:kuramoto_peso} só está adecuadamente normalizada
 cando na lei potencial $\gamma>2$. Entre outras cousas discútense moitas outras posibilidades de normalizacións para o
 modelo ao incluír a matriz de adxacencia.
@@ -224,7 +263,7 @@ adxacencia é simétrica, logo $a_{ij} = a_{ji}$, isto pode resultar esperable p
 nodo $j$ implicaría que $j$ o está con $i$, no entanto nótese que se a interacción, e.g., é unidireccional nalgún nodo
 a matriz xa non sería simétrica. Podemos definir o parámetro complexo de orde local como
 \begin{align}
-    r_j \e^{i\psi_j} = \sum_{n=1}^{N} = a_{jn} \braket{\e^{i\Theta_n}}_t \label{eq:r_local}
+    r_j \e^{i\psi_j} = \sum_{n=1}^{N} a_{jn} \braket{\e^{i\Theta_n}}_t \label{eq:r_local}
 \end{align} 
 que se relaciona co parámetro de orde global tal que
 \begin{align}
@@ -235,9 +274,10 @@ en \ref{sec:param_r} podemos escribir o oscilador nun nodo segundo o
 acoplo co campo medio cunha serie de sustitucións (ademais de asumir que $\kappa_j\gg 1$ para despreciar fluctuacións
 temporais debidas a un termo residual \cite{arenas-2008}) como
 \begin{align}
-    \Theta_j = \omega_j - \sigma r_j \sin(\Theta_j - \psi_j).
+    \Theta_j = \omega_j - \sigma r_j \sin(\Theta_j - \psi_j),
 \end{align}
-Este modelo acoplado ao campo medio local permítenos aplicar técnicas semellantes ás empregadas en
+o nodo (oscilador) está desacoplado! Mais, en realidade, está acoplado ao campo medio local por medio do parámetro
+de orde local. Esta nova forma do sistema permítenos aplicar técnicas semellantes ás empregadas en
 \ref{sec:trans_sync} 
 como separar os osciladores en phase-locked e drifting. Lembrando que $\kappa_j\gg 1$ e a distribución de frecuencias é
 simétrica calcúlanse as contribucións de cada tipo de oscilador e pódese atopar que
@@ -294,14 +334,13 @@ véxase \cite{arenas-2008}. A primeira orde o termo induce o valor de $\sigma_c$
 \begin{align}
     r_j^0 = \frac\sigma{K_c} \sum_{n}a_{jn} r^0_n \Rightarrow \sigma_c \approx 
     \frac{K_c}{\lambda_{\text{max}}}\label{eq:sigma_c}
-\end{align}\todo{correxir segun ri}
-
+\end{align}
 onde $\lambda_{\text{max}}$ é o autovalor máximo da matriz de adxacencia e $K_c$ o xa atopado en 
 \ref{eq:k_critico}. É necesario escoller o autovalor máximo para xerar
 o valor mínimo de $\sigma$ que é o que se corresponde co valor crítico da forza. En aproximación de campo medio obteríase
 \begin{align}
     \sigma_c = K_c \frac{\braket{\kappa}}{\braket{\kappa^2}}
-\end{align}
+\end{align}\todo{non estou seguro que esto sexa a aproximcación de campo medio, debino entender mal} 
 que nos sorprende recuperando o valor crítico da topoloxía all-to-all por un reescalado dos momentos estatísticos de
 $\kappa$, no caso de redes SF isto vai esixir que $\gamma>3$ para $\braket{\kappa}$ non diverxa. 
 En todo caso vemos que a transición cara a sincronización depende da rede en función dos graos dos nodos ou mediante
