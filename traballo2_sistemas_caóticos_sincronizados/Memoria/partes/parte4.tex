@@ -1,49 +1,58 @@
-8. As simulacións: creo que deberían converterse no resultado central
 
-Paréceme moi boa idea rematar o traballo cun par de simulacións.
+% Simulación 2. Influencia da topoloxía
 
-De feito, creo que poden ser a parte máis interesante porque permiten conectar toda a teoría anterior cun resultado propio.
+% Aquí compararía tres redes:
 
-Eu faría dúas.
+% Rede completa.
+% Rede regular de primeiros veciños.
+% Rede small-world.
 
-Simulación 1. Aparición da sincronización
+% Empregaría o mesmo número de osciladores e a mesma distribución de frecuencias naturais.
+% Despois estudaría como cambia r(K) segundo a topoloxía.
+% É importante establecer con coidado a normalización do acoplamento para que a comparación teña sentido.
+% Tamén poderías representar a evolución temporal das fases para visualizar como aparecen os grupos sincronizados.
 
-Estudaría o modelo clásico all-to-all.
+% Unha comparación entre rede regular e small-world xa permite estudar unha cuestión física moi interesante:
+% Como afecta á sincronización colectiva a introdución dun pequeno número de conexións de longo alcance?
 
-Representaría:
 
-r(K)
 
-para distintos valores da intensidade de acoplamento.
+A comentar durante a marcha:
 
-O obxectivo sería comprobar numericamente a aparición da sincronización e comparar o limiar observado co resultado analítico:
+· En 3.2 de Arenas dise conclúen na súa revisión que <<as conexións de longo alcance facilitan a coordinación entre rexións
+afastadas e que a conectividade media pode actuar como parámetro de control na transición de estado (figura)>>. O que quere
+dicir que a aparición das oscilacións colectivas dependa tanto da conectividade como da organización das conexións. Este é 
+o small world effect
+En modelos como no cerebro temos un scale-free network onde aparecen
+hubs (as neuronas máis conectadas) que son moito máis complicadas, por exemplo en [cita] estudase máis comcretamente
+este tipo de rede para o cerebro dun gato onde se lle dá máis peso aos hubs (na imaxe que vin por exemplo
+tiña 3 pesos máis as ausencias de conexións nunha matriz como 60x60)
 
-K_c=\frac{2}{\pi g(0)}.
+· Demasiada heteroxeneidade na intensidade de acople de pares pode romper a sincronía e entrar en estados aperiódicos.
 
-Isto permitiría verificar a teoría da sección 3.1.
+\subsection{simulación 1. Kuramoto clásico}
+Evolución theta = theta(t) para un omega moi baixo, moi alto e proxima á de sincronización para all to all\\
 
-Simulación 2. Influencia da topoloxía
+Estudar r(K) e comprobar experimentalmente \ref{eq:k_critico} para varias g(omega), cadrada e gauss, outras?\\
 
-Aquí compararía tres redes:
+Animación en notebook do modelo\\
 
-Rede completa.
-Rede regular de primeiros veciños.
-Rede small-world.
+\subsection{simulación 2. Topoloxía}
+fixar N e g(omega) como tamen cal das normalizacións collemos, penso que a primeira no?
 
-Empregaría o mesmo número de osciladores e a mesma distribución de frecuencias naturais.
+Facemos a tonteria da cadea (só i-1 e i+1) + completa (nno sei moi ben que quere dicir) + SW
+--> Como afectan (en SW) un par de conexións a longo alcance? Que vemos?
+--> Non vemos SF porque son moi complicadas e ademais temos oitro parametro, kappa\\
 
-Despois estudaría como cambia r(K) segundo a topoloxía.
+Estudar r local fronte global (só para SW?)
 
-É importante establecer con coidado a normalización do acoplamento para que a comparación teña sentido.
 
-Tamén poderías representar a evolución temporal das fases para visualizar como aparecen os grupos sincronizados.
 
-Non introduciría inicialmente redes scale-free.
-
-Non porque sexan pouco interesantes, senón porque engaden outra variable estrutural, a heteroxeneidade dos graos, que complica a interpretación.
-
-Unha comparación entre rede regular e small-world xa permite estudar unha cuestión física moi interesante:
-
-Como afecta á sincronización colectiva a introdución dun pequeno número de conexións de longo alcance?
-
-É unha pregunta concreta, que podes estudar numericamente e relacionar coa organización de redes neuronais.
+\subsection{Limitacións do modelo e relación coas ondas cerebrais}
+Un modelo máis avanzado:
+baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos convertila en 
+\begin{align}
+    \dot\Theta_i = \omega_i + \frac {K}L^2 \sin(\Theta_j-\Theta_i+\beta_{ij}),\label{eq:kuramoto_hebb}
+\end{align}
+onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores. este é o modelo HK que é pila complicado,
+só dicir que existe.

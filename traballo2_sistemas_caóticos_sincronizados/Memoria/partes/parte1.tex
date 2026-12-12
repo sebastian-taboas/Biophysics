@@ -1,13 +1,34 @@
 \subsection{Neurofisioloxía}
 \subsection{A posibilidade da modelización matemática}
+o Kuram. model trata que cada oscilador está continuamente influído polas fases dos seus veciños.
+Porén, as neuronas reais comunícanse frecuentemente mediante potenciais de acción (spikes), que son eventos eléctricos breves.
+--> teño que usar modelos de pulso-acoplo
+
+osciladores integrate-and-fire (IFO)
+É un dos modelos máis sinxelos para representar neuronas que disparan periodicament:
+cada neurona acumula excitación ata alcanzar un limiar, momento no que dispara e reinicia o seu estado
+
+digamos que as neuronas acumulan fase linealmente e cando phi=1 dispara e setease a phi=0, ao receber un pulso
+phi --> phi + dekta phi Isto significa que agora está máis preto de disparar
+
+Se este proceso se repite entre moitas neuronas, pode producirse sincronización.
+o efecto dun pulso non ten por que ser sempre o mesmo. Depende do estado da neurona cando o recibe, 
+e determinados pulsos poden atrasar o seguinte disparo en lugar de adiantalo.
+
+A función $\Delta(\phi)$ recibe o nome de función de resposta de fase.
+
+Unha neurona non está conectada con todas as demais. Polo tanto, 
+un pulso emitido por unha neurona só afecta directamente ás súas veciñas (necesiade da topoloxia)
+\subsubsection{Modelos de acoplamento por pulsos}
 % \subsection{Redución de fase e aproximación ao modelo de Kuramoto} (igual é mellor empezar con este a seccion 3)
 
 (O modelo de Kuramoto opera como un modelo fenomenolóxico das ondas cerebrais)
 
 Introducir a neurofisioloxía (descripción da neurona).
-Presentar brevemente Hodgkin-Huxley (HH) e FitzHugh-Nagumo (FN). (modelos de acoplamento por pulsos)
+Presentar brevemente Hodgkin-Huxley (HH) e FitzHugh-Nagumo (FN) a partir da idea intuitiva do modelo
+integrate-and-fire oscillators (IFOs). (modelos de acoplamento por pulsos)
 Xustificar matematicamente a aparición do modelo de Kuramoto a partir destes sistemas
-coas hipoteses pertinentes
+coas hipoteses pertinentes (isto pasa a ser a introducción da sección 3)
 
 
 Non todas as neuronas se comportan como osciladores autónomos.
@@ -26,5 +47,3 @@ Unha poboación neuronal.
 Unha rexión cerebral.
 
 % Para o teu traballo, eu escollería unha interpretación e mantería esa escala durante as simulacións
-
-creo que suprimir todo 

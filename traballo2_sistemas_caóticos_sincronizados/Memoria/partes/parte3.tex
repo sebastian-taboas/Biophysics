@@ -17,9 +17,11 @@ empezaremos por estudar analiticamente o modelo para saber con que traballamos p
 das ondas cerebrais.
 
 \subsection{Modelo clásico de Kuramoto}
-\subsection{Redución de fase e aproximación ao modelo de Kuramoto}
+\subsubsection{Redución de fase e aproximación ao modelo de Kuramoto}\todo{falta}
 dedución do modelo de kuramoto mediante a redución de fase. O modelo de kuramoto é en realidade un modelo fenomenolóxico
 do que se observa nos EEG.
+
+
 \subsubsection{Descripción do modelo}
 Teñamos presente de novo o sistema clásico do modelo de Kuramoto proposto en 1975
 \begin{align}
@@ -33,7 +35,7 @@ as frecuencias naturais pertencen a unha distribución de probabilidade $g(\omeg
 
 \subsubsection{Parámetro de orde complexo}\label{sec:param_r}
 Visualizar nun espazo de fases o sistema dinámico 
-\ref{eq:kuramoto}, \ref{eq:kuramoto_rede}, \ref{eq:kuramoto_hebb}
+\ref{eq:kuramoto}
 é imposible para $N>3$, o que facemos no seu lugar, como xa se decatara o propio Kuramoto \cite{kuramoto-1984}
 é representalo cun número complexo que se denomina \textbf{parámetro de orde complexo}. Imaxinemos que representamos cada
 fase $\Theta_j$ nun plano $(x,y)$ coa parametrización ($\cos\Theta_j,\sin\Theta_j$), logo, pola fórmula de Euler,
@@ -102,7 +104,7 @@ de acoplo como na mesma situación que se dá nun concerto cando un pretende apl
 un non intenta seguir o ritmo dun aplauso individual, senón que segue o efecto conxunto de todos os demais, i.e. o campo
 medio, e iso é tamén interactuar con todos os outros individuos. 
 
-\subsubsection{Transición cara a sincronización}
+\subsubsection{Transición cara a sincronización}\label{sec:trans_sync}
 Como xa se sinalou, hai un valor $K_c$ para o que aparece unha transición da incoherencia á sincronización. Para atopar 
 este valor temos que facer unha serie de manipulacións sobre \ref{eq:kuramoto_r}: o primeiro, debemos asumir 
 que no límite $t\rightarrow\infty$ o parámetro $r_t(K)\rightarrow r_\infty(K)$ faise constante ao igual que $\Psi$ que sen 
@@ -143,7 +145,7 @@ Unha xeralización do modelo é considerando distintos tipos de interacción ent
 topoloxía de rede). As redes son ben visualizadas con grafos, por exemplo se $N=5$ o \textit{acoplo all-to-all}
 corresponde á figura \ref{fig:alltoall} 
 pero temos outras posibilidades que considera outras interaccións como nas figuras 
-\ref{fig:anel}, \ref{fig:cadea} ou \ref{fig:cuadricula}.
+\ref{fig:anel} ou \ref{fig:cadea}.
 
 \begin{figure}[H]
     \centering
@@ -161,7 +163,7 @@ pero temos outras posibilidades que considera outras interaccións como nas figu
     \end{subfigure}\hspace*{1em}
     \begin{subfigure}[b]{0.23\linewidth}
         \includegraphics[width=0.8\textwidth]{grid.png}
-        \caption{Grafo rede en cuadrícula.}\label{fig:cuadricula}
+        \caption{Grafo rede en cuadrícula ($N=9$).}\label{fig:cuadricula}
     \end{subfigure}
     \caption{Posibles topoloxías de redes para $N=5$.}
 \end{figure}
@@ -173,6 +175,7 @@ conexión, $2$ se son desconexos). Ademais do estrutura all-to-all hai outras be
 \textit{small-world} (SW), redes con densidade local alta e distancias globais curtas, e por outra as redes 
 \textit{scale-free} (SF), caracterizadas por unha lei de distribución potencial $P(\kappa)\sim\kappa^{-\gamma}$.
 Neste último permítense cnoexións arbitrariamente distantes e dicimos que os nodos máis densos son \textit{hubs}.
+Nótese que os modelos SW e SF en xeral non son autoexcluíntes, polo que pode haber redes simultaneamente SW e SF. 
 % hai un modelo paradigmático par cada un. SW ten Watss-Strogatz (WS) e SF ten Barabási-Albert (BA)
 Nos últimos anos construíuse un formalismo que permite estudar analiticamente a estabilidade e as súas condicións
 para a sincronización total en topoloxías arbitrarias, 
@@ -181,115 +184,144 @@ danse condicións necesarias pero non suficientes para a sincronización mediant
 no seu estudo.\todo{revisar notas \%}
 % talvez si que dar directamente cales son estas condicións
 
-\subsubsection{Xeneralización mediante matriz de adxacencia}
-Para incluír o comportamento das redes en \ref{eq:kuramoto} rescribimos o termo $K/N$ que nos 
-describe a interacción entre nodos coa matriz de adxacencia $A_{ij}$ (empregamos convenio de Einstein para 
-escribir os sumatorios),
-\begin{align}
-    \dot\Theta_i = \omega_i + \frac 1N A_{ij}\sin(\Theta_j-\Theta_i).\label{eq:kuramoto_rede}
-\end{align}
-A matriz $A_{ij}$ pode descompoñerse en dúas matrices como $A_{ij} = \sigma_{ij}b_{ij}$ onde $\sigma$ é a forza
-de acoplo entre pares de nodos e $b$ é a matriz de conectividade que amosa que nodos están conectados con que outros,
-isto permite considerar o peso entre nodos illados e nodos hub. No entanto, en modelos SF pode probarse que a única
-posibilidade para $\sigma$ é que $\sigma_{ij} = K/N \forall i,j$.\todo{no está ben} Esta matriz ten unha forma analítica de escribirse
-e próbase que para que \ref{eq:kuramoto_rede} converxa no límite termodinámico esíxese que en SF
-a distribución $\kappa^{-\gamma}$ sexa polo menos $\gamma>2$. Por outra parte, a única posibilidade \cite{arenas-2008}
-de termos que pode conter $\sigma$ son $\sigma_{ij} = K/\kappa_i$ pero isto non sempre é congruente co límite termodinámico,
-un podería pensar que sería oportuno considerar o valor medio de $\kappa$ pero isto segue sen funcionar ben no límite;
-a única posibilidade que sobrevive é escoller $\kappa_{\text{max}}$. 
+\subsubsection{algúns tipos de redes}
+Algunhas das notas de xusto enriba podo trasladalas aquí
 
+\subsubsection{Xeneralización mediante matriz de adxacencia}
+Para incluír o comportamento das redes en \ref{eq:kuramoto} escribimos o termo $\sigma\sim K/N$,
+que inclúe xa a normalización da topoloxía,
+como xeralización da forza de interacción entre nodos e introducimos a matriz de adxacencia $a_{ij}$
+(empregamos convenio de Einstein para escribir os sumatorios)\todo{é mellor que o desfaga}
+ para explicitar como se conecta a rede, i.e,
+\begin{align}
+    \dot\Theta_i = \omega_i + \sigma a_{ij}\sin(\Theta_j-\Theta_i).\label{eq:kuramoto_rede}
+\end{align}
+% A matriz $A_{ij}$ pode descompoñerse en dúas matrices como $A_{ij} = \sigma_{ij}b_{ij}$ onde $\sigma$ é a forza
+% de acoplo entre pares de nodos e $b$ é a matriz de conectividade que amosa que nodos están conectados con que outros,
+% isto permite considerar o peso entre nodos illados e nodos hub. No entanto, en modelos SF pode probarse que a única
+% posibilidade para $\sigma$ é que $\sigma_{ij} = K/N \forall i,j$.\todo{no está ben} Esta matriz ten unha forma 
+% analítica de escribirse
+% e próbase que para que \ref{eq:kuramoto_rede} converxa no límite termodinámico esíxese que en SF
+% a distribución $\kappa^{-\gamma}$ sexa polo menos $\gamma>2$. Por outra parte, a única posibilidade \cite{arenas-2008}
+% de termos que pode conter $\sigma$ son $\sigma_{ij} = K/\kappa_i$ pero isto non sempre é congruente co límite termodinámico,
+% un podería pensar que sería oportuno considerar o valor medio de $\kappa$ pero isto segue sen funcionar ben no límite;
+% a única posibilidade que sobrevive é escoller $\kappa_{\text{max}}$. 
+Outra posibilidade é considerar unha matriz de pesos $w_{ij}=a_{ij}/\kappa_i$ que permite avaliar o impacto entre nodos 
+illados e nodos hub. Neste caso a interacción está normalizada polo grao dos nodos incluídos na matriz de pesos e podemos 
+empregar directamente o parámetro de forza $K$ xa visto, reescribimos
+\begin{align}
+    \dot\Theta_i = \omega_i + K \frac{a_{ij}}{\kappa_i}\sin(\Theta_j-\Theta_i).\label{eq:kuramoto_peso}
+\end{align}
+En \cite{arenas-2008} discútese que en redes SF \ref{eq:kuramoto_peso} só está adecuadamente normalizada
+cando na lei potencial $\gamma>2$. Entre outras cousas discútense moitas outras posibilidades de normalizacións para o
+modelo ao incluír a matriz de adxacencia.
+
+\subsubsection{Parámetro complexo de orde local}
+No modelo de Kuramoto clásico consideramos un parámetro de orde complexo absoluto que indica que a sincronización do
+sistema ocorre de xeito global, no entanto, para redes complexas, pode atoparse sincronización local para un grupo de nodos
+próximos aínda que outros nodos afastados permanezan desincronizados. Antes de continuar debemos asumir que a matriz de
+adxacencia é simétrica, logo $a_{ij} = a_{ji}$, isto pode resultar esperable pois que un nodo $i$ estea conectado cun
+nodo $j$ implicaría que $j$ o está con $i$, no entanto nótese que se a interacción, e.g., é unidireccional nalgún nodo
+a matriz xa non sería simétrica. Podemos definir o parámetro complexo de orde local como
+\begin{align}
+    r_j \e^{i\psi_j} = \sum_{n=1}^{N} = a_{jn} \braket{\e^{i\Theta_n}}_t \label{eq:r_local}
+\end{align} 
+que se relaciona co parámetro de orde global tal que
+\begin{align}
+    r= \frac{\sum_{j=1}^{N}r_j}{\sum_{j=1}^{N}\kappa_j}.
+\end{align}
+Notemos que \ref{eq:r_local} está avaliado sobre un promedio temporal. Así, dun xeito semellante a como se fixo 
+en \ref{sec:param_r} podemos escribir o oscilador nun nodo segundo o 
+acoplo co campo medio cunha serie de sustitucións (ademais de asumir que $\kappa_j\gg 1$ para despreciar fluctuacións
+temporais debidas a un termo residual \cite{arenas-2008}) como
+\begin{align}
+    \Theta_j = \omega_j - \sigma r_j \sin(\Theta_j - \psi_j).
+\end{align}
+Este modelo acoplado ao campo medio local permítenos aplicar técnicas semellantes ás empregadas en
+\ref{sec:trans_sync} 
+como separar os osciladores en phase-locked e drifting. Lembrando que $\kappa_j\gg 1$ e a distribución de frecuencias é
+simétrica calcúlanse as contribucións de cada tipo de oscilador e pódese atopar que
+\begin{align}
+    r_j = \sum_{\abs{\omega_n}\leq\sigma r_n} a_{jn} \sqrt{1-\left( \frac{\omega_n}{\sigma r_n} \right)^2}.
+    \label{eq:r_local_acople}
+\end{align}
+Nótese a complexidade desta expresión, esixe coñecer con precisión tanto a matriz de adxacencia como as frecuencias naturais
+dos osciladores. Podemos adiantar xa que o valor mínimo de $\sigma$ que satisfai esta expresión é o valor crítico da
+transición como se verá no seguinte apartado.
+
+\subsubsection{Correccións no limiar da sincronización}
 En todo caso, o valor que nos interesa é aquel
-$\sigma$ para o que aparece a transición cara a sincronización, $\sigma_c$, que computacionalmente atópase que este non
-depende do tamaño ($N$) da rede \cite{moreno-2004}, o que supón aumentar o valor de $\kappa_\text{max}$ pero este 
-compénsanse con $K$ para manter fixo o valor de $\sigma_c$. Conclúese que $\sigma$ é unha constante que modula a escala
-temporal do sistema \cite{arenas-2008} e non depende per sé da rede, logo é un parámetro libre do sistema. Agora 
-a nosa pregunta é saber como determinar en xeral $\sigma_c$
-para calquera rede SF. \cite{arenas-2008} expón dous métodos computacionais: un primeiro directo ploteando $r$ fronte a $\sigma$
+$\sigma$ para o que aparece a transición cara a sincronización, $\sigma_c$. É de esperar que este valor dependa tanto
+da propia estrutura da rede como da normalización no acople (isto é esperable pois as prescripcións 
+\ref{eq:kuramoto_rede} e \ref{eq:kuramoto_peso} para incluír a dependenza topolóxica do
+modelo non son completamente equivalentes), así como distribución das frecuencias naturais dos osciladores como xa se
+evidencia en \ref{eq:k_critico}. Ademais este debe ser consistente co réxime da poboación, en concreto
+debe ser consistente no límite termodinámico ($N\rightarrow\infty$). 
+Agora a nosa pregunta é saber como determinar en xeral $\sigma_c$
+para calquera rede. \cite{arenas-2008} expón dous métodos computacionais: un primeiro directo ploteando $r$ fronte a $\sigma$
 onde para $\sigma<\sigma_c$ o valor $r$ decae como $N^{-1/2}$ e noutro caso tende a un estacionario para 
 $N\rightarrow\infty$ (hai fluctuacións de ruído $\mathcal O (1/\sqrt{N}))$ o que nos esixe empregar valores de $N$
-moi altos; outra opción é adoptando a regra de escalado
+moi altos (máis custoso computacionalmente); outra opción é adoptando a regra de escalado
 $r = N^{-\alpha}f(N^\nu (\sigma-\sigma_c))$ e ploteando $N^\alpha r$ fronte $\sigma$ para varios $N$. Podemos determinar
 os exponentes por inspección xunto coa igualdade $\ln(\dd r/\dd\sigma)|_{\sigma_c} = (\nu -\alpha)\ln N + cte$.
-\cite{moreno-2004} determinou que $\sigma_c \approx 0.05$ para SF, ademais $r\sim(\sigma-\sigma_c)^\beta$ cun 
-$\beta\approx 0.46$ que semella moito á típico comportamento coa raíz cuadrada da versión de campo medio do modelo
-($\beta=1/2$).
+\cite{moreno-2004} determina que $\sigma_c \approx cte$ nunha rede SF independentemente do valor de $N$, ademais 
+$r\sim(\sigma-\sigma_c)^\beta$ cun $\beta\approx 0.46$ que semella moito á típico comportamento coa raíz cuadrada 
+da versión de campo medio do modelo ($\beta=1/2$) resultando consistente co xa visto para o modelo clásico. Estos resultados
+non os podemos asumir universales e hainos que manexar con cuidado, pero en principio é un indicio de consistencia.
+% , que computacionalmente atópase que este non
+% depende do tamaño ($N$) da rede \cite{moreno-2004}, o que supón aumentar o valor de $\kappa_\text{max}$ pero este 
+% compénsanse con $K$ para manter fixo o valor de $\sigma_c$. Conclúese que $\sigma$ é unha constante que modula a escala
+% temporal do sistema \cite{arenas-2008} e non depende per sé da rede, logo é un parámetro libre do sistema. 
+% Agora a nosa pregunta é saber como determinar en xeral $\sigma_c$
+% para calquera rede SF. \cite{arenas-2008} expón dous métodos computacionais: un primeiro directo ploteando $r$ fronte a $\sigma$
+% onde para $\sigma<\sigma_c$ o valor $r$ decae como $N^{-1/2}$ e noutro caso tende a un estacionario para 
+% $N\rightarrow\infty$ (hai fluctuacións de ruído $\mathcal O (1/\sqrt{N}))$ o que nos esixe empregar valores de $N$
+% moi altos; outra opción é adoptando a regra de escalado
+% $r = N^{-\alpha}f(N^\nu (\sigma-\sigma_c))$ e ploteando $N^\alpha r$ fronte $\sigma$ para varios $N$. Podemos determinar
+% os exponentes por inspección xunto coa igualdade $\ln(\dd r/\dd\sigma)|_{\sigma_c} = (\nu -\alpha)\ln N + cte$.
+% \cite{moreno-2004} determinou que $\sigma_c \approx 0.05$ para SF, ademais $r\sim(\sigma-\sigma_c)^\beta$ cun 
+% $\beta\approx 0.46$ que semella moito á típico comportamento coa raíz cuadrada da versión de campo medio do modelo
+% ($\beta=1/2$) resultando consistente co xa visto para o modelo clásico.
 
-Tamén se pode estudar $\sigma_c$ analiticamente en virtude do termo $r$ mediante unhas manipulacións 
+Tamén se pode estudar $\sigma_c$ analiticamente en virtude do termo $r_j$ mediante unhas manipulacións 
 semellantes ás realizadas en \ref{sec:param_r}. 
-Neste caso é bastante máis complicado \cite{arenas-2008} e débese recorrer a teoría de perturbacións para determinar $r$, 
-a primeira orde o termo induce o valor de $\sigma_c$ como
+Neste caso é bastante máis complicado, pola ecuación \ref{eq:r_local_acople}
+pódese determinar $\sigma_c$ pero require coñecer todos os $\omega_n$ e $r_n$ concretos ademais da matriz $a_jn$ 
+Pódese evitar a dependencia intrínseca de cada $\omega_n$ introducindo a distribución $g(\omega)$ e logo
+considerando que o estacionario dase en $\omega_n = \sigma r_n$ e facendo bastante brazo acabando por
+empregar teoría de perturbacións sobre $r_j$ obtense unha expresión máis manexable,
+véxase \cite{arenas-2008}. A primeira orde o termo induce o valor de $\sigma_c$ como
 \begin{align}
-    r= \frac{r_i}{\kappa_i} \Rightarrow r_i^0 = \frac\sigma{K_c} b_{ij} r^0_j \Rightarrow \sigma_c = 
-    \frac{K_c}{\lambda_{\text{max}}}
-\end{align}
-onde $\lambda_{\text{max}}$ é o autovalor máximo da matriz de conectividade e $K_c$ o xa atopado en 
+    r_j^0 = \frac\sigma{K_c} \sum_{n}a_{jn} r^0_n \Rightarrow \sigma_c \approx 
+    \frac{K_c}{\lambda_{\text{max}}}\label{eq:sigma_c}
+\end{align}\todo{correxir segun ri}
+
+onde $\lambda_{\text{max}}$ é o autovalor máximo da matriz de adxacencia e $K_c$ o xa atopado en 
 \ref{eq:k_critico}. É necesario escoller o autovalor máximo para xerar
 o valor mínimo de $\sigma$ que é o que se corresponde co valor crítico da forza. En aproximación de campo medio obteríase
 \begin{align}
-    \sigma_c = K_c \frac{\braket{\kappa}}{\braket{\kappa^2}}.
+    \sigma_c = K_c \frac{\braket{\kappa}}{\braket{\kappa^2}}
 \end{align}
-En todo caso vemos que a transición cara a sincronización depende da matriz de conectividade.
-
-que baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos convertila en 
-\begin{align}
-    \dot\Theta_i = \omega_i + \frac {K}L^2 \sin(\Theta_j-\Theta_i+\beta_{ij}),\label{eq:kuramoto_hebb}
-\end{align}
-onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores. este é o modelo HK que é pila complicado,
-só dicir que existe.
-
-\textbf{A estrutura da matriz de conexións inflúe no limiar de sincronización a través das súas propiedades espectrais,
-isto pode relacionarse coa linealización estudada no teorema de grobman sección 2}
-
-lo que podemos escoller
-arbitrariamente un sigma independente do tipo de rede: é un parámetro libre do sistema.
-hai unha cousa que teño que dicir de que algunha cousa se acerca á linearizacióndo que viamos na sec 2
-
-\subsubsection{Redes regulares a primeiros veciños}
-\subsubsection{Small-world e redes complexas (breve)}
-\subsubsection{Cambios no limiar de sincronización}
-
-vese que engadindo só unhas conexións largas aleatorias a un modelo de primeiros veciños recortase moito a
-distancia entre nodos (small-world efect). En modelos como no cerebro temos un scale-free network onde aparecen
-hubs (as neuronas máis conectadas) que son moito máis complicadas, por exemplo en [cita] estudase máis comcretamente
-este tipo de rede para o cerebro dun gato onde se lle dá máis peso aos hubs (na imaxe que vin por exemplo
-tiña 3 pesos máis as ausencias de conexións nunha matriz como 60x60)
-
-Podo talvez facer algunha clase como de randomwalk para crear as redes?
-uns primeiros veciños non funciona ben nun cerebro porque existen hubs que fan conexións a distancias largas,
-tampouco un alltoall porque hai conexións mortas.
-
-
-\subsection{Simulacións}
-programa theta=theta(t) e cicloride a distintas redes.
-
-
-\subsection{Limitacións do modelo e relación coas ondas cerebrais}
-
-
-\todo{estados quimera??}
+que nos sorprende recuperando o valor crítico da topoloxía all-to-all por un reescalado dos momentos estatísticos de
+$\kappa$, no caso de redes SF isto vai esixir que $\gamma>3$ para $\braket{\kappa}$ non diverxa. 
+En todo caso vemos que a transición cara a sincronización depende da rede en función dos graos dos nodos ou mediante
+a matriz de adxacencia. En concreto, do resultado \ref{eq:sigma_c} podemos concluír que a estrutura 
+da matriz $a_{ij}$ inflúe no limiar da sincronización en virtude das súas propiedades espectrais, o que se percibe 
+estreitamente ligado coa linealización de sistemas dinámicos estudados na sección 2. As propiedades espectrais 
+dependen unicamente da matriz de adxacencia, o que revela que para unha mesma distribución de frecuencias naturais 
+podemos ter distintos $\sigma_c$ segunda a rede coa que traballemos. A matriz condensa dúas características dunha rede:
+o número de conexións e como estas se distribúen, logo para dúas redes con $N$ nodos e $M$ conexións se as conexións son
+distintas o comportamento espectral pode ser substancialmente distinto e, por tanto, ter valores de $\sigma_c$ 
+dispares. En consecuencia, a distribución das conexións é cómplice na aparición da sincronización global.
 
 
 
 
-o Kuram. model trata que cada oscilador está continuamente influído polas fases dos seus veciños.
-Porén, as neuronas reais comunícanse frecuentemente mediante potenciais de acción (spikes), que son eventos eléctricos breves.
---> teño que usar modelos de pulso-acoplo
 
-osciladores integrate-and-fire (IFO)
-É un dos modelos máis sinxelos para representar neuronas que disparan periodicament:
-cada neurona acumula excitación ata alcanzar un limiar, momento no que dispara e reinicia o seu estado
 
-digamos que as neuronas acumulan fase linealmente e cando phi=1 dispara e setease a phi=0, ao receber un pulso
-phi --> phi + dekta phi Isto significa que agora está máis preto de disparar
+\paragraph{outras cousas:}
 
-Se este proceso se repite entre moitas neuronas, pode producirse sincronización.
-o efecto dun pulso non ten por que ser sempre o mesmo. Depende do estado da neurona cando o recibe, 
-e determinados pulsos poden atrasar o seguinte disparo en lugar de adiantalo.
+· ritmos alfa... das EEG son sinais colectivos que dependen tamén da dinámica sináptica, da organización de poboacións
+neuronais e dos mecanismos concretos xeradores de cada tipo de onda.
 
-A función $\Delta(\phi)$ recibe o nome de función de resposta de fase.
-
-Unha neurona non está conectada con todas as demais. Polo tanto, 
-un pulso emitido por unha neurona só afecta directamente ás súas veciñas (topoloxia)
-
-Creo que vou suprimir atractores e fractais, recortar sección 3d en xeral (eliminar a parte despois da imaxe de
-lyapunov, a parte de liouville vaya), extender ciclos límite
+· estados quimera??
