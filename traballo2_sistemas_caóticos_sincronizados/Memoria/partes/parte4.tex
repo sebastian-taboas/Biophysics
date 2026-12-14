@@ -12,46 +12,170 @@
 % É importante establecer con coidado a normalización do acoplamento para que a comparación teña sentido.
 % Tamén poderías representar a evolución temporal das fases para visualizar como aparecen os grupos sincronizados.
 
-% Unha comparación entre rede regular e small-world xa permite estudar unha cuestión física moi interesante:
-% Como afecta á sincronización colectiva a introdución dun pequeno número de conexións de longo alcance?
+% % Unha comparación entre rede regular e small-world xa permite estudar unha cuestión física moi interesante:
+% % Como afecta á sincronización colectiva a introdución dun pequeno número de conexións de longo alcance?
 
-\textbf{VOU FACER SÓ UN COMENTARIO XERAL SOBRE DE QUE VAI O CÓDIGO POR AQUÍ E COMENTAR ESAS COUSAS E VOU REMITIR AO NOTEBOOK,
-POÑEREINO COMO ANEXO?}teño que citar a \cite{acebron-2005,github-biofisica}
+% \textbf{VOU FACER SÓ UN COMENTARIO XERAL SOBRE DE QUE VAI O CÓDIGO POR AQUÍ E COMENTAR ESAS COUSAS E VOU REMITIR AO NOTEBOOK,
+% POÑEREINO COMO ANEXO?}teño que citar a \cite{acebron-2005,github-biofisica}
 
-O programa está inspirado en \cite{github-kuramoto}
+% O programa está inspirado en \cite{github-kuramoto}
 
-A comentar durante a marcha:
+% A comentar durante a marcha:
 
-· En 3.2 de Arenas dise conclúen na súa revisión que <<as conexións de longo alcance facilitan a coordinación entre rexións
-afastadas e que a conectividade media pode actuar como parámetro de control na transición de estado (figura)>>. O que quere
-dicir que a aparición das oscilacións colectivas dependa tanto da conectividade como da organización das conexións. Este é 
-o small world effect
-En modelos como no cerebro temos un scale-free network onde aparecen
-hubs (as neuronas máis conectadas) que son moito máis complicadas, por exemplo en \cite{moreno-2004} (está mal a refe en realidade, non atopo o paper ese) estudase máis comcretamente
-este tipo de rede para o cerebro dun gato onde se lle dá máis peso aos hubs (na imaxe que vin por exemplo
-tiña 3 pesos máis as ausencias de conexións nunha matriz como 60x60)
+% · En 3.2 de Arenas dise conclúen na súa revisión que <<as conexións de longo alcance facilitan a coordinación entre rexións
+% afastadas e que a conectividade media pode actuar como parámetro de control na transición de estado (figura)>>. O que quere
+% dicir que a aparición das oscilacións colectivas dependa tanto da conectividade como da organización das conexións. Este é 
+% o small world effect
+% En modelos como no cerebro temos un scale-free network onde aparecen
+% hubs (as neuronas máis conectadas) que son moito máis complicadas, por exemplo en \cite{moreno-2004} (está mal a refe en realidade, non atopo o paper ese) estudase máis comcretamente
+% este tipo de rede para o cerebro dun gato onde se lle dá máis peso aos hubs (na imaxe que vin por exemplo
+% tiña 3 pesos máis as ausencias de conexións nunha matriz como 60x60)
 
-· Demasiada heteroxeneidade na intensidade de acople de pares pode romper a sincronía e entrar en estados aperiódicos.
-
-\subsection{simulación 1. Kuramoto clásico}
-Evolución theta = theta(t) para un omega moi baixo, moi alto e proxima á de sincronización para all to all\\
-
-Estudar r(K) e comprobar experimentalmente \ref{eq:k_critico} para varias g(omega), cadrada e gauss, outras?\\
-
-Animación en notebook do modelo\\
-
-\subsection{simulación 2. Topoloxía}
-fixar N e g(omega) como tamen cal das normalizacións collemos, penso que a primeira no?
-
-Facemos a tonteria da cadea (só i-1 e i+1) + completa (nno sei moi ben que quere dicir) + SW
---> Como afectan (en SW) un par de conexións a longo alcance? Que vemos?
---> Non vemos SF porque son moi complicadas e ademais temos oitro parametro, kappa\\
-
-Estudar r local fronte global (só para SW?)
+% · Demasiada heteroxeneidade na intensidade de acople de pares pode romper a sincronía e entrar en estados aperiódicos.
 
 
+
+Esta sección do traballo será un breve visual sobre os programas executados no notebook, para atopar este pódese acceder ao
+repositorio de Github \cite{github-biofisica} onde está todo o contido deste traballo. As simulacións deixan moito que dexear,
+pois para obter resultados relevantes deberiamos considerar un $N$ moi grande para achegarnos ao límite termodinámico e moitas
+veces tamén introducir intervalos temporais moito máis longos o que elevaría a compilación do código a tempos desorbitados
+para un ordenador doméstico. Parte do código está inspirado no paquete \cite{github-kuramoto}
+\subsection{Simulación 1. Kuramoto clásico}
+Nesta primeira parte limitámonos a construír códigos para a visualización das solucións do sistema de Kuramoto clásico 
+(en all-to-all) \ref{eq:kuramoto} seguindo convenios que xa se foron introducindo na teoría como a representación
+no círculo unitario.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\linewidth}
+        \includegraphics[width=0.95\textwidth]{Kuramoto0.png}
+    \end{subfigure}\hspace*{1em}
+    \begin{subfigure}[b]{0.48\linewidth}
+        \includegraphics[width=0.9\textwidth]{r0.png}
+    \end{subfigure}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{circulo0.png}
+\end{figure}
+Para a representación circular non podemos imprimir á vez todos os temos (habería un plot continuo) polo que se escollen uns
+poucos frames da integración do sistema, implementamos no programa unha animación que permite ver como vai evoluíndo o sistema.
+Despois disto analizamos o modelo clásico para distintas distribucións de frecuencias naturais dos osciladores, probamos cunha
+uniforme, gaussiana centrada e descentrada, Cauchy-Lorenz centrada e descentrada (este é o caso orixinal co que Kuramoto realiza
+cálculos analíticos como o de $K_c$ \cite{kuramoto-1984}) e unha exponencial (que non satisfai as hipóteses feitas para a 
+deducción da maioría de resultados). Con elas pretedendemos comprobar o comportamento $r=r(K)$ (se segue unha raíz cuadrada) e
+a fiabilidade do resultado \ref{eq:k_critico}. Para obter unha medida, digamos, ``experimental'' do valor 
+crítico recorremos a unha aproximación válida na contorna da transición que nos dá \cite{acebron-2005,ermentrout-2010}  
+\begin{align}
+    r(K)\sim\sqrt{\frac{-16(K-K_c)}{\pi K_c^4 g''(\omega_0)}}
+\end{align}\newpage
+
+\thispagestyle{empty}
+\vspace*{-4cm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{omegas.png}
+\end{figure}\newpage
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.43\linewidth}
+        \includegraphics[width=0.8\textwidth]{gauss0.png}
+    \end{subfigure}\hspace*{1em}
+    \begin{subfigure}[b]{0.43\linewidth}
+        \includegraphics[width=0.8\textwidth]{gauss1.png}
+    \end{subfigure}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.43\linewidth}
+        \includegraphics[width=0.8\textwidth]{cauchy0.png}
+    \end{subfigure}\hspace*{1em}
+    \begin{subfigure}[b]{0.43\linewidth}
+        \includegraphics[width=0.8\textwidth]{cauchy1.png}
+    \end{subfigure}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.37\textwidth]{expo.png}
+\end{figure}
+
+\subsection{Simulación 2. Topoloxía}
+Por último estudamos diferentes topoloxías fixando a distribución das frecuencias a unha gaussiana descentralizada. 
+Probamos para unha cadea unidimensional, podemos escribir o sistema explícitamente
+como segue, e para unha rede SW (chamada de Watts-Strogatz); pode pensarse na cadea como a rede SW máis simple posible. 
+Na primeira veremos que necesitaremos un $K$ exhorbitante (e aínda presenta un comportamento estraño para $K$ baixos), 
+da orde das centenas, mentras que a SW cando creamos 
+un par de conexións de longo alcance podemos observar que o tempo e forza de sincronización decae drasticamente até
+achegarse a magnitudes cercanas ao caso all-to-all; este é o \textit{small-world effect} \cite{arenas-2008,acebron-2005}.
+\begin{align}
+    \dot\Theta_j = \omega_j + \frac{K}2 (\sin(\Theta_{j-1} - \Theta_j) + \sin(\Theta_{j+1} - \Theta_j))
+\end{align}
+Ademais nesta sección engadimos a representación do parámetro de orde local \ref{eq:r_local}
+
+\subsubsection{Cadea de veciños}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.7\linewidth}
+        \includegraphics[width=\textwidth]{cadea.png}
+    \end{subfigure}\hspace*{1em}
+    \begin{subfigure}[b]{0.28\linewidth}
+        \includegraphics[width=\textwidth]{rk_cadea.png}
+    \end{subfigure}
+\end{figure}
+
+\subsubsection{Topoloxía SW}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.35\linewidth}
+        \includegraphics[width=\textwidth]{rede_SW.png}
+    \end{subfigure}\hspace*{1em}
+    \begin{subfigure}[b]{0.63\linewidth}
+        \includegraphics[width=1.13\textwidth]{sw_effect.png}
+    \end{subfigure}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=0.8\textwidth]{fase_p05.png}
+    \end{subfigure}
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=0.8\textwidth]{r_p05.png}
+    \end{subfigure}
+    \caption{Rede de Watts-Strogatz con $N=100$, $\kappa=8$, $p=0.5$.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=0.8\textwidth]{fase_p01.png}
+    \end{subfigure}
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=0.8\textwidth]{r_p01.png}
+    \end{subfigure}
+    \caption{Rede de Watts-Strogatz con $N=100$, $\kappa=8$, $p=0.1$.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=0.8\textwidth]{fase_p005.png}
+    \end{subfigure}
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=0.8\textwidth]{r_p005.png}
+    \end{subfigure}
+    \caption{Rede de Watts-Strogatz con $N=100$, $\kappa=8$, $p=0.05$.}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=0.8\textwidth]{fase_p0.png}
+    \end{subfigure}
+    \begin{subfigure}[b]{\linewidth}
+        \includegraphics[width=0.8\textwidth]{r_p0.png}
+    \end{subfigure}
+    \caption{Rede de Watts-Strogatz con $N=100$, $\kappa=8$, $p=0$.}
+\end{figure}
 
 \subsection{Limitacións do modelo e relación coas ondas cerebrais}
+onde se ven as ondas cerebrais no modelo?
 Un modelo máis avanzado:
 baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos MK en modelo Hopfiel-Kuramoto 
 \begin{align}

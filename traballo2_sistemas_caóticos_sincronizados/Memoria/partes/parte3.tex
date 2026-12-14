@@ -286,15 +286,7 @@ En \cite{arenas-2008} discútese que en redes SF \ref{eq:kuramoto_peso} só est�
 cando na lei potencial $\gamma>2$. Entre outras cousas discútense moitas outras posibilidades de normalizacións para o
 modelo ao incluír a matriz de adxacencia.
 
-\subsubsection{Parámetro complexo de orde local}\todo{o r como suma aqui calculado é unha medida colectiva pero non global como o que habia antes}
-% Eu cambiaría a frase:
-
-% «que se relaciona co parámetro de orde global tal que»
-
-% por:
-
-% «A partir dos parámetros de orde locais podemos definir unha medida colectiva da coherencia da rede, que recupera o parámetro de orde clásico no caso de acoplamento global.»
-
+\subsubsection{Parámetro complexo de orde local}
 
 No modelo de Kuramoto clásico consideramos un parámetro de orde complexo absoluto que indica que a sincronización do
 sistema ocorre de xeito global, no entanto, para redes complexas, pode atoparse sincronización local para un grupo de nodos
@@ -305,10 +297,11 @@ a matriz xa non sería simétrica. Podemos definir o parámetro complexo de orde
 \begin{align}
     r_j \e^{i\psi_j} = \sum_{n=1}^{N} a_{jn} \braket{\e^{i\Theta_n}}_t \label{eq:r_local}
 \end{align} 
-que se relaciona co parámetro de orde global tal que
+do que se pode definir un parámetro de orde colectivo do sistema (como promedio) tal que
 \begin{align}
-    r= \frac{\sum_{j=1}^{N}r_j}{\sum_{j=1}^{N}\kappa_j}.
+    r= \frac{\sum_{j=1}^{N}r_j}{\sum_{j=1}^{N}\kappa_j},
 \end{align}
+este último coincide co parámetro global \ref{eq:kuramoto_r} cando a matriz de adxacencia é o da all-to-all.
 Notemos que \ref{eq:r_local} está avaliado sobre un promedio temporal. Así, dun xeito semellante a como se fixo 
 en \ref{sec:param_r} podemos escribir o oscilador nun nodo segundo o 
 acoplo co campo medio cunha serie de sustitucións (ademais de asumir que $\kappa_j\gg 1$ para despreciar fluctuacións
@@ -362,7 +355,7 @@ non os podemos asumir universales e hainos que manexar con cuidado, pero en prin
 % \cite{moreno-2004} determinou que $\sigma_c \approx 0.05$ para SF, ademais $r\sim(\sigma-\sigma_c)^\beta$ cun 
 % $\beta\approx 0.46$ que semella moito á típico comportamento coa raíz cuadrada da versión de campo medio do modelo
 % ($\beta=1/2$) resultando consistente co xa visto para o modelo clásico.
-\todo{ver o do promedio temporal, r non é o global realmente}
+% \todo{ver o do promedio temporal, r non é o global realmente}
 Tamén se pode estudar $\sigma_c$ analiticamente en virtude do termo $r_j$ mediante unhas manipulacións 
 semellantes ás realizadas en \ref{sec:param_r}. 
 Neste caso é bastante máis complicado, pola ecuación \ref{eq:r_local_acople}
@@ -382,7 +375,7 @@ o valor mínimo de $\sigma$ que é o que se corresponde co valor crítico da for
     \sigma_c = K_c \frac{\braket{\kappa}}{\braket{\kappa^2}}
 \end{align}
 que nos sorprende recuperando o valor crítico da topoloxía all-to-all por un reescalado dos momentos estatísticos de
-$\kappa$ que en xeral $\braket{\kappa^n}^\sim N^n$, no caso de redes SF isto vai esixir que $\gamma>3$ para 
+$\kappa$ que en xeral $\braket{\kappa^n}\sim N^n$, no caso de redes SF isto vai esixir que $\gamma>3$ para 
 $\braket{\kappa^2}$ non diverxa no límite termodinámico. 
 En todo caso vemos que a transición cara a sincronización depende da rede en función dos graos dos nodos ou mediante
 a matriz de adxacencia. En concreto, do resultado \ref{eq:sigma_c} podemos concluír que a estrutura 
@@ -400,8 +393,8 @@ dispares. En consecuencia, a distribución das conexións é cómplice na aparic
 
 
 \paragraph{outras cousas:}
-
+Pregunta imoprtante: e de onde proven cada tipo de onda? (alfa, beta...)
 · ritmos alfa... das EEG son sinais colectivos que dependen tamén da dinámica sináptica, da organización de poboacións
 neuronais e dos mecanismos concretos xeradores de cada tipo de onda.
 
-· estados quimera??
+% · estados quimera??
