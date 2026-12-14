@@ -10,7 +10,7 @@ Esta diferenza de potencial regúlase polo mecanismo da bomba sodio-potasio:
 ao recibir un estímulo suficientemente intenso, a neurona abre canais de sodio $(\text{Na}^+)$ 
 que provoca unha rápida despolarización da membrana. Posteriormente, a inactivación destes canais e a apertura dos de 
 potasio $(\text{K}^+)$ permiten a repolarización, recuperando o potencial de repouso. Este proceso constitúe un 
-potencial de acción, tamén denominado \textit{spike}\todo{Referencia?}, que se propaga ao longo do axón.
+potencial de acción, tamén denominado \textit{spike}, que se propaga ao longo do axón. \cite{ermentrout-2010}
 
 No presente traballo non se estudan neuronas illadas, senón a fenomenoloxía que xorde ao conectalas, en xeral
 estas interaccionan (comunícanse) mediante as sinapses químicas e/ou eléctricas. Nas químicas, a chegada dun potencial
@@ -71,7 +71,8 @@ mediante dúas variables:
 Nesta formulación adimensional, $V$ representa a variable rápida asociada ao potencial de membrana e $w$ unha variable lenta de 
 recuperación. Os parámetros $a,\ b,\ \varepsilon$ controlan o comportamento do sistema, puidendo aparecer estados estacionarios 
 excitables ou oscilacións periódicas estables (Figura \ref{fig:ciclos}).
-Este último comportamento é especialmente relevante para o noso traballo, pois permitiranos interpretar a actividade 
+Este último comportamento é especialmente relevante para o noso traballo (bifurcacións, 
+\ref{sec:bifurcacions}), pois permitiranos interpretar a actividade 
 neuronal mediante osciladores dinámicos e deducir un modelo moi simple capaz de reproducir a fenomenoloxía da colectividade
 neuronal (sección \ref{sec:kuramoto_deduc}).
 
@@ -129,18 +130,18 @@ perturbacións externas,
     \diff{\phi_i}t = 1,\ \phi_i\in[0,1). \label{eq:IFO}
 \end{align}
 Esta fase ten módulo $1$ na que se considera que cando $\phi_i(t) = 1$, este descárgase e envía un pulso 
-(\cite{ermentrout-2010} sinala que estos pulsos son solitóns) ao resto de osciladores co que estea conectado e logo reláxase,
+(\cite{ermentrout-2010} sinala que estos pulsos poden ser solitóns) ao resto de osciladores co que estea conectado e logo reláxase,
 reseteando a súa fase, $\phi_i(t) = 0$. Pódese considerar que a onda se propaga instantaneamente ou cun certo delay $\tau$ 
 e ao chegar a outro oscilador induce un salto de fase como $\phi_j(t) \rightarrow \phi_j(t) + \Delta(\phi_j)$. Este
 modelo en concreto presenta un gran problema: a dinámica contén discontinuidades nas variables dificultando o seu tratamento.
 En todo caso, un pulso pode adiantar ou atrasar o disparon da seguinte neurona, modificando así a relación de fases entre elas.
 A repetición destas interaccións pode dar lugar á sincronización colectiva como veremos na sección 
-\ref{sec:sync_dynam}, aínda que nós deduciremos un modelo de pulsos
-distinto deste, o modelo de Kuramoto
+\ref{sec:sync_dynam}, aínda que nós deduciremos un modelo de osciladores acoplados,
+o modelo de Kuramoto
 \begin{align}
     \Theta_i = \omega_i + \sum_{j=1}^{N}\sin(\Theta_j - \Theta_i),
 \end{align}
-que corresponde a unha aproximación da dinámica de osciladores con ciclos límites estables baixo unhas certas hipóteses,
+que corresponde a unha aproximación da dinámica dos modelos por pulsos con ciclos límites estables baixo unhas certas hipóteses,
 como se explicita na sección \ref{sec:kuramoto_deduc}. Notemos que estos modelos
 de pulsos acoplados en xeral teñen $N$ osciladores (onde no noso cerebro hai miles de millóns de neuronas) e por tanto 
 $N$ ED non lineares.

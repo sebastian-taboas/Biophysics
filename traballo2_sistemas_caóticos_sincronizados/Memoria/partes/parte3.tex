@@ -307,9 +307,10 @@ a matriz xa non sería simétrica. Podemos definir o parámetro complexo de orde
 \end{align} 
 do que se pode definir un parámetro de orde colectivo do sistema (como promedio) tal que
 \begin{align}
-    r= \frac{\sum_{j=1}^{N}r_j}{\sum_{j=1}^{N}\kappa_j},
+    r= \frac{\sum_{j=1}^{N}r_j}{\sum_{j=1}^{N}\kappa_j},\label{eq:r_medio}
 \end{align}
-este último coincide co parámetro global \ref{eq:kuramoto_r} cando a matriz de adxacencia é o da all-to-all.
+este último só coincide co parámetro global \ref{eq:kuramoto_r} cando a matriz de adxacencia é o da all-to-all,
+en xeral non teñen nada que ver e (\ref{eq:r_medio}) só é un promedio.
 Notemos que \ref{eq:r_local} está avaliado sobre un promedio temporal. Así, dun xeito semellante a como se fixo 
 en \ref{sec:param_r} podemos escribir o oscilador nun nodo segundo o 
 acoplo co campo medio cunha serie de sustitucións (ademais de asumir que $\kappa_j\gg 1$ para despreciar fluctuacións
@@ -394,15 +395,3 @@ podemos ter distintos $\sigma_c$ segunda a rede coa que traballemos. A matriz co
 o número de conexións e como estas se distribúen, logo para dúas redes con $N$ nodos e $M$ conexións se as conexións son
 distintas o comportamento espectral pode ser substancialmente distinto e, por tanto, ter valores de $\sigma_c$ 
 dispares. En consecuencia, a distribución das conexións é cómplice na aparición da sincronización global.
-
-
-
-
-
-
-\paragraph{outras cousas:}
-Pregunta imoprtante: e de onde proven cada tipo de onda? (alfa, beta...)
-· ritmos alfa... das EEG son sinais colectivos que dependen tamén da dinámica sináptica, da organización de poboacións
-neuronais e dos mecanismos concretos xeradores de cada tipo de onda.
-
-% · estados quimera??
