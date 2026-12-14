@@ -20,6 +20,8 @@ def animacion(resultados):
     ax.set_xlim(-1.1, 1.1)
     ax.set_ylim(-1.1, 1.1)
     ax.set_aspect('equal')
+    ax.set_xlabel(r'$\cos(\theta)$')
+    ax.set_ylabel( r'$\cos(\theta)$')
 
     # Elementos que se animarán
     osciladores, = ax.plot([], [], '.', c='black')
@@ -51,7 +53,7 @@ def animacion(resultados):
         liña.set_data([0, x], [0, y])
         param_r.set_data([x], [y])
 
-        titulo.set_text(f'Time = {t[frame]:.3f}')
+        titulo.set_text(f'Tempo = {t[frame]:.3f}')
 
         return osciladores, liña, param_r, titulo
 
@@ -123,7 +125,7 @@ def animacion_xeral(matrix, resultados):
         liña.set_data([0, x], [0, y])
         param_r.set_data([x], [y])
 
-        titulo.set_text(f'Time = {t[frame]:.3f}')
+        titulo.set_text(f'Tempo = {t[frame]:.3f}')
 
         return osciladores, liña, param_r, titulo
 
