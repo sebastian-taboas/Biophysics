@@ -5,7 +5,9 @@ Agora que contamos cunha base dinámica extensísima introducimos o modelo de Ku
 xa viamos ao comezo desta exposición este modelo conta con $N$ dimensións onde $N$ é un número notablemente grande.
 Por extensión, este modelo dinámico pode contar con todos os comportamentos que estudamos na sección anterior, entre
 eles o caos, e agora poden xorder varias preguntas: pode haber fenómenos máis estraños que o caos ou a caso
-este comportamento pode verse atenuado? Un primeiro exemplo da fenomenoloxía que a nós nos importará
+este comportamento pode verse atenuado? 
+
+Un primeiro exemplo da fenomenoloxía que a nós nos importará
 pode dalo a demostración de Cuomo como se expón en \cite{strogatz-2024}, onde ao acoplar dous sistemas caóticos
 un consegue anular a erraticidade do outro: esta é o que chamamos sincronización. En concreto, Cuomo inxeñou un circuíto
 electrónico que era equivalente ao sistema de Lorenz e o utilizaba para transformar unha sinal de entrada, neste caso
@@ -17,18 +19,21 @@ empezaremos por estudar analiticamente o modelo para saber con que traballamos p
 das ondas cerebrais.
 
 \subsection{Modelo clásico de Kuramoto}
-\subsubsection{Aproximación ao modelo de Kuramoto por reducción de fase}
-Na sección \ref{sec:pulse-model} 
+\subsubsection{Aproximación ao modelo de Kuramoto por reducción de fase}\label{sec:kuramoto_deduc}
+Na sección \ref{sec:modelos} 
 viamos uns modelos realistas de neuronas que modelaban moi ben o comportamento individual das neuronas
-(\ref{eq:IFO}, \ref{eq:HH}, \ref{eq:FN}), 
-\textbf{como o noso obxecctivo é falar de fenómenos a gran escala, considerando moitas neuronas,
-empregar un modelo tan individual (que dependen de variables como V, i, w e non aparece a fase)
-sería unha dor de cabeza terrible}.\todo{recisar} Pretendemos reducir agora estos modelos complicados e precisos
+(\ref{eq:HH}, \ref{eq:FN}), 
+como o noso obxectivo é falar de fenómenos a gran escala, considerando moitas neuronas,
+empregar un modelo tan individual (que dependa de variables como $V$, $w$ ou as variables dos canais iónicos)
+sería unha dor de cabeza terrible. Pretendemos reducir agora estos modelos complicados e precisos
 a outro moito máis simplificado no que só sexa necesario estudar unha variable e nos permita describir as ondas
-cerebrais. Hai unha vía formal para ir dende un modelo de acoplo de pulsos até o modelo de Kuramoto.
+cerebrais. 
+
+Hai unha vía formal para ir dende un modelo de acoplo de pulsos até o modelo de Kuramoto.
 Notemos que o exposto nas ecuacións \ref{eq:IFO}, \ref{eq:HH}, \ref{eq:FN}
-son sistemas dinámicos $\dot X = F(X)$ planos cuxas órbitas aséntanse en ciclos límite estable completamente 
-periódicos para o réxime biolóxico de interse (parámetros baixo os que ocorre transmisión por pulsos), o que quere dicir
+son sistemas dinámicos $\dot X = F(X)$ planos cuxas órbitas aséntanse en ciclos límite estables completamente 
+periódicos para o réxime biolóxico de interse (parámetros baixo os que ocorre transmisión por pulsos),
+como o representado na figura \ref{fig:ciclos} para FN, o que quere dicir
 que se pode describir (parametrizar) o sistema cunha fase $\Theta$ módulo $2\pi$, logo cada volta suma $2\pi$ sobre a fase.
 Nos modelos de pulsos, podemos interpretar que a neurona dispara para $\Theta=0$ e recárgase até $2\pi$ onde se reinicia
 o ciclo. 
@@ -61,7 +66,8 @@ o que nos permite realizar aproximacións tipo Taylor en $\varepsilon$, a primei
     \dot \Theta = \omega + \varepsilon Z(\Theta)\cdot P(X_0(\Theta),t) + \mathcal O (\varepsilon^2)
 \end{align}
 onde $Z(\Theta) = \nabla\Upsilon(X_0(\Theta))$ é a curva infinitesimal de resposta de fase (iPRC en inglés).
-Esta expresión xa é \textbf{completamente independente de todas as outras variables como V e w} e só necesitamos 
+Esta expresión xa é completamente independente das variables dos modelos
+HH (\ref{eq:HH}) e FN (\ref{eq:FN}) e só necesitamos 
 coñecer a dependencia de $\Theta$. Lembremos que $P$ condensa as interaccións entre neuronas, polo que en realidade
 esta depende dos osciladores co que está conectado: $P(X)\rightarrow P(X_i,X_j)\ i\neq j$ onde $X_i$ é a neurona 
 que se está analizando é $X_j$ as que están conectadas a esta. Isto na aproximación no entorno do ciclo límite
@@ -69,8 +75,8 @@ que se está analizando é $X_j$ as que están conectadas a esta. Isto na aproxi
 Agora para realizar unhas aproximacións finais faise un promedidado temporal e unha descomposición por 
 Fourier \cite{ermentrout-2010} que nos esixe ter unha frecuencia central máis
 ou menos ben definida, ou sexa, as frecuencias naturais do sistema seguen nunha distribución
-estatística suficientemente estreita. Unha serie de teoremas permítenos escribir a ecuación
-cunha diferenza de fases como
+estatística suficientemente estreita e colas pesadas. Unha serie de teoremas \cite{ermentrout-2010}
+permítenos escribir a ecuación cunha diferenza de fases como
 \begin{align}
     \dot\Theta_i = \omega_i + \varepsilon\sum_j H(\Theta_j-\Theta_i),
 \end{align}
@@ -83,10 +89,12 @@ reducimos finalmente o noso modelo de pulsos a
 \begin{align*}
     \dot\Theta_i = \omega_i + \sum_j C\sin(\Theta_j-\Theta_i)
 \end{align*}
-que é basicamente o modelo de Kuramoto que queriamos construír
+que é basicamente o modelo de Kuramoto que queriamos construír. Cómpre sinalar que a forma sinusoidal non representa 
+universalmente a interacción entre neuronas. Como se discute en\cite{breakspear2010generative}, as propiedades da 
+sincronización pode requirir harmónicos superiores para describir adecuadamente determinados sistemas neuronais.
 
-falta dar o nome xeral do modelo coa Z que o vin nalgun lado e dicir que tamén se debe asumir que a perturbación é só
-sobre o potencial de membrana (creo que relamente non fai falla).
+% falta dar o nome xeral do modelo coa Z que o vin nalgun lado e dicir que tamén se debe asumir que a perturbación é só
+% sobre o potencial de membrana (creo que relamente non fai falla).
 
 
 Unha exposición detalladísima que conecta de forma moi linda coa matemática de sistemas dinámicos expostas en 
@@ -206,7 +214,7 @@ O modelo de Kuramoto permite calcular analiticamente o valor da forza de interac
 da incoherencia cara a sincronización. O parámetro $r$ obedece a usual lei de escalado coa raíz cuadrada para modelos 
 de campo medio \cite{arenas-2008}, representada na figura \ref{fig:lei_r}.
 
-\subsection{Dependencia da topoloxía da rede}
+\subsection{Dependencia da topoloxía da rede}\label{sec:topo}
 En \ref{eq:kuramoto} estamos a considerar que todos os osciladores interactúan con todos coa mesma
 intensidade, o que se coñece como \textit{acople all-to-all} que se presenta para explicar ben o comentado na 
 sección anterior, moitos resultados non son fáciles de extender noutras situacións ou incluso non se sabe nin se 

@@ -177,9 +177,16 @@ Ademais nesta sección engadimos a representación do parámetro de orde local \
 \subsection{Limitacións do modelo e relación coas ondas cerebrais}
 onde se ven as ondas cerebrais no modelo?
 Un modelo máis avanzado:
-baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos MK en modelo Hopfiel-Kuramoto 
+baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos MK en modelo Hopfield-Kuramoto 
 \begin{align}
-    \dot\Theta_i = \omega_i + \frac {K}L^2 \sin(\Theta_j-\Theta_i+\beta_{ij}),\label{eq:kuramoto_hebb}
+    \dot\Theta_i = \omega_i + \frac {K}{L^2}\sum_{j=1}^{N} \sin(\Theta_j-\Theta_i+\beta_{ij}),\label{eq:kuramoto_hebb}
 \end{align}
 onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores. este é o modelo HK que é pila complicado,
 só dicir que existe.
+
+Outro modelo máis xeral que é menos restrictivo nas hipóteses feitas para deducir o modelo de kuramoto na sección esa é o modelo
+de Kuramoto-Winfree que podemos fixarnos que ten que ver con cortar a deducción pola ecuación tal
+o modelo é
+\begin{align}
+    \dot\Theta_i = \omega_i + \frac {K}N \sum_{j=1}^{N} Z(\Theta_i)P(\Theta_j)
+\end{align}

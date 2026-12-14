@@ -1,76 +1,210 @@
 
 
 \subsection{Neurofisioloxía}
-As neuronas son células excitables que transmiten información mediante sinais eléctricos e químicos. A súa actividade
-depende das variacións do potencial de membrana, determinadas principalmente polo fluxo de ións a través de canais iónicos. 
-Cando este potencial supera un determinado limiar, xérase un potencial de acción que se propaga polo axón e permite a 
-comunicación con outras neuronas mediante sinapses.
+As neuronas son células excitables especializadas na transmisión de información mediante sinais electroquímicos. 
+A súa actividade eléctrica está determinada polo potencial de membrana $V(t)$, resultado da diferenza de concentracións 
+iónicas entre o interior e o exterior celular. 
+% En condicións de repouso, este potencial toma valores próximos a 
+% $-70\,\text{mV}$, aínda que depende do tipo neuronal.
+Esta diferenza de potencial regúlase polo mecanismo da bomba sodio-potasio:
+ao recibir un estímulo suficientemente intenso, a neurona abre canais de sodio $(\text{Na}^+)$ 
+que provoca unha rápida despolarización da membrana. Posteriormente, a inactivación destes canais e a apertura dos de 
+potasio $(\text{K}^+)$ permiten a repolarización, recuperando o potencial de repouso. Este proceso constitúe un 
+potencial de acción, tamén denominado \textit{spike}\todo{Referencia?}, que se propaga ao longo do axón.
 
-A interacción entre numerosas neuronas pode dar lugar a comportamentos colectivos, entre eles a sincronización da 
-actividade neuronal.
+No presente traballo non se estudan neuronas illadas, senón a fenomenoloxía que xorde ao conectalas, en xeral
+estas interaccionan (comunícanse) mediante as sinapses químicas e/ou eléctricas. Nas químicas, a chegada dun potencial
+de acción ao terminal presináptico desencadea a liberación de neurotransmisores, que modifican a condutancia da membrana 
+postsináptica. Dependendo do tipo de interacción, estes sinais poden favorecer ou dificultar a aparición dun novo 
+potencial de acción. Nas sinapses eléctricas, pola contra, existe unha transmisión directa de corrente entre células.
+Deste xeito, a actividade dunha neurona depende tanto da súa dinámica intrínseca (bomba sodio-potasio) como dos sinais 
+recibidos doutras neuronas (sinapse). A sinapse, como veremos, funciona por disparos (como se fose un arma que ten que 
+recargar antes de volver a disparar) que permitirán a aparición de fenómenos colectivos como a sincronización destes disparos.
 
-\subsection{A posibilidade da modelización matemática}
-o Kuram. model trata que cada oscilador está continuamente influído polas fases dos seus veciños.
-Porén, as neuronas reais comunícanse frecuentemente mediante potenciais de acción (spikes), que son eventos eléctricos breves.
---> teño que usar modelos de pulso-acoplo
+\subsection{A posibilidade da modelización matemática}\label{sec:modelos}
+% o Kuram. model trata que cada oscilador está continuamente influído polas fases dos seus veciños.
+% Porén, as neuronas reais comunícanse frecuentemente mediante potenciais de acción (spikes), que son eventos eléctricos breves.
+% --> teño que usar modelos de pulso-acoplo
 
-osciladores integrate-and-fire (IFO)
-É un dos modelos máis sinxelos para representar neuronas que disparan periodicament:
-cada neurona acumula excitación ata alcanzar un limiar, momento no que dispara e reinicia o seu estado
+% osciladores integrate-and-fire (IFO)
+% É un dos modelos máis sinxelos para representar neuronas que disparan periodicament:
+% cada neurona acumula excitación ata alcanzar un limiar, momento no que dispara e reinicia o seu estado
 
-digamos que as neuronas acumulan fase linealmente e cando phi=1 dispara e setease a phi=0, ao receber un pulso
-phi --> phi + dekta phi Isto significa que agora está máis preto de disparar
+% digamos que as neuronas acumulan fase linealmente e cando phi=1 dispara e setease a phi=0, ao receber un pulso
+% phi --> phi + dekta phi Isto significa que agora está máis preto de disparar
 
-Se este proceso se repite entre moitas neuronas, pode producirse sincronización.
-o efecto dun pulso non ten por que ser sempre o mesmo. Depende do estado da neurona cando o recibe, 
-e determinados pulsos poden atrasar o seguinte disparo en lugar de adiantalo.
+% Se este proceso se repite entre moitas neuronas, pode producirse sincronización.
+% o efecto dun pulso non ten por que ser sempre o mesmo. Depende do estado da neurona cando o recibe, 
+% e determinados pulsos poden atrasar o seguinte disparo en lugar de adiantalo.
 
-A función $\Delta(\phi)$ recibe o nome de función de resposta de fase.
+% A función $\Delta(\phi)$ recibe o nome de función de resposta de fase.
 
-Unha neurona non está conectada con todas as demais. Polo tanto, 
-un pulso emitido por unha neurona só afecta directamente ás súas veciñas (necesiade da topoloxia)
-\subsubsection{Modelos de acoplamento por pulsos}\label{sec:pulse-model}
+% Unha neurona non está conectada con todas as demais. Polo tanto, 
+% un pulso emitido por unha neurona só afecta directamente ás súas veciñas (necesiade da topoloxia)
+
+
+A complexidade da actividade neuronal motivou o desenvolvemento de distintos modelos matemáticos que describen a evolución 
+do potencial de membrana. Estes modelos presentan diferentes niveis de detalle, desde descricións biofísicas dos mecanismos 
+iónicos ata aproximacións fenomenolóxicas que conservan unicamente as propiedades dinámicas fundamentais.
+Un dos primeiros modelos biofísicos foi o de Hodgkin-Huxley (1952) (HH), que describe a xeración dos potenciais de acción 
+mediante un sistema de catro ecuacións diferenciais,
+\begin{align}
+    \left\{\begin{array}{rl}
+        C_m\dot V &=I_{\text{ext}}-\bar g_{\text{Na}}m^3h(V-E_{\text{Na}}) -\bar g_{\text K}n^4(V-E_{\text K})
+        -g_L(V-E_L),\\
+        \dot m&=\alpha_m(V)(1-m)-\beta_m(V)m,\\
+        \dot h&=\alpha_h(V)(1-h)-\beta_h(V)h,\\
+        \dot n&=\alpha_n(V)(1-n)-\beta_n(V)n
+    \end{array}\right. .\label{eq:HH}
+\end{align}
+Aquí, $C_m$ representa a capacidade da membrana, $I_{\text{ext}}$ a corrente aplicada e $m, h, n$ as variables que describen 
+a apertura e inactivación dos canais iónicos. As condutancias máximas denótanse mediante $\bar g$, mentres que $E$ representa 
+os respectivos potenciais de equilibrio. As funcións $\alpha$ e $\beta$ determinan a cinética dos canais \cite{ermentrout-2010}.
+Este modelo reproduce satisfactoriamente a dinámica dos potenciais de acción, mais a súa complexidade dificulta o estudo de 
+grandes poboacións neuronais.
+Unha simplificación importante é o modelo de FitzHugh-Nagumo (FN), que conserva as propiedades fundamentais da excitabilidade 
+mediante dúas variables:
+\begin{align}
+    \dot V &= V-\frac{V^3}{3}-w+I_{\text{ext}},\\
+    \dot w &= \varepsilon(V+a-bw). \label{eq:FN}
+\end{align}
+Nesta formulación adimensional, $V$ representa a variable rápida asociada ao potencial de membrana e $w$ unha variable lenta de 
+recuperación. Os parámetros $a,\ b,\ \varepsilon$ controlan o comportamento do sistema, puidendo aparecer estados estacionarios 
+excitables ou oscilacións periódicas estables (Figura \ref{fig:ciclos}).
+Este último comportamento é especialmente relevante para o noso traballo, pois permitiranos interpretar a actividade 
+neuronal mediante osciladores dinámicos e deducir un modelo moi simple capaz de reproducir a fenomenoloxía da colectividade
+neuronal (sección \ref{sec:kuramoto_deduc}).
+
 % \subsection{Redución de fase e aproximación ao modelo de Kuramoto} (igual é mellor empezar con este a seccion 3)
 
-(O modelo de Kuramoto opera como un modelo fenomenolóxico das ondas cerebrais)
+% (O modelo de Kuramoto opera como un modelo fenomenolóxico das ondas cerebrais)
 
-Introducir a neurofisioloxía (descripción da neurona).
-Presentar brevemente Hodgkin-Huxley (HH) e FitzHugh-Nagumo (FN) a partir da idea intuitiva do modelo
-integrate-and-fire oscillators (IFOs). (modelos de acoplamento por pulsos)
-Xustificar matematicamente a aparición do modelo de Kuramoto a partir destes sistemas
-coas hipoteses pertinentes (isto pasa a ser a introducción da sección 3)
+% Introducir a neurofisioloxía (descripción da neurona).
+% Presentar brevemente Hodgkin-Huxley (HH) e FitzHugh-Nagumo (FN) a partir da idea intuitiva do modelo
+% integrate-and-fire oscillators (IFOs). (modelos de acoplamento por pulsos)
+% Xustificar matematicamente a aparición do modelo de Kuramoto a partir destes sistemas
+% coas hipoteses pertinentes (isto pasa a ser a introducción da sección 3)
+% \begin{align}
+%     \text{modelo IFO} \label{eq:IFO}
+% \end{align}
+% \begin{align}
+%     \text{modelo HH} \label{eq:HH}
+% \end{align}
+% \begin{align}
+%     \text{modelo FN} \label{eq:FN}
+% \end{align}
+% Non todas as neuronas se comportan como osciladores autónomos.
+
+% Para que a dedución anterior sexa válida, debes considerar neuronas que, baixo determinadas condicións fisiolóxicas 
+% e parámetros, presentan oscilacións periódicas estables.
+
+% Ademais, as ondas cerebrais observadas experimentalmente non son simplemente a suma dos potenciais de acción individuais.
+
+% Existen oscilacións colectivas de poboacións neuronais e distintos mecanismos fisiolóxicos que poden xeralas.
+
+% Por tanto, debo aclarar que representa cada oscilador de Kuramoto:
+
+% Unha neurona individual.
+% Unha poboación neuronal.
+% Unha rexión cerebral.
+
+% % Para o teu traballo, eu escollería unha interpretación e mantería esa escala durante as simulacións
+
+
+% Diremos logo de expoñer estos modelos individuais que se pode facer unha cousa (redución de fase) para obter un
+% modelo moito máis simplificado que nos permita estudar máis doadamente a fenomenoloxía das ondas cerebrais. 
+% Este é o modelo de Kuramoto: (poñer ec). Este modelo non é unha descripción que atenda ás características fisiolóxicas
+% do sistema, é unha reducción fenomenolóxica do acoplo neuronal que nos permite estudar as ondas que se observan en EEG
+% O modelo asume que as neuronas son osciladores perturbados en acoplo debil polas demais neuronas onde se considera
+% $N$ (num neuron) moi alto 
+\subsubsection{Modelos de acoplamento por pulsos}\label{sec:pulse-model}
+Os modelos anteriores describen a dinámica dunha neurona individual. Porén, nunha rede neuronal as células interactúan 
+mediante sinais (sinapses). Isto motiva o estudo 
+dos osciladores acoplados por pulsos, nos que cada disparo dunha neurona modifica a evolución das neuronas conectadas con ela.
+
+\noindent Un caso simple e paradigmático son os modelos Integrate-and-Fire Oscillator (IFOs).
+Seguindo a \cite{arenas-2008}, neles escríbese a dinámica da fase dalgún oscilador $i$ linear no tempo en ausencia de 
+perturbacións externas, 
 \begin{align}
-    \text{modelo IFO} \label{eq:IFO}
+    \diff{\phi_i}t = 1,\ \phi_i\in[0,1). \label{eq:IFO}
 \end{align}
+Esta fase ten módulo $1$ na que se considera que cando $\phi_i(t) = 1$, este descárgase e envía un pulso 
+(\cite{ermentrout-2010} sinala que estos pulsos son solitóns) ao resto de osciladores co que estea conectado e logo reláxase,
+reseteando a súa fase, $\phi_i(t) = 0$. Pódese considerar que a onda se propaga instantaneamente ou cun certo delay $\tau$ 
+e ao chegar a outro oscilador induce un salto de fase como $\phi_j(t) \rightarrow \phi_j(t) + \Delta(\phi_j)$. Este
+modelo en concreto presenta un gran problema: a dinámica contén discontinuidades nas variables dificultando o seu tratamento.
+En todo caso, un pulso pode adiantar ou atrasar o disparon da seguinte neurona, modificando así a relación de fases entre elas.
+A repetición destas interaccións pode dar lugar á sincronización colectiva como veremos na sección 
+\ref{sec:sync_dynam}, aínda que nós deduciremos un modelo de pulsos
+distinto deste, o modelo de Kuramoto
 \begin{align}
-    \text{modelo HH} \label{eq:HH}
+    \Theta_i = \omega_i + \sum_{j=1}^{N}\sin(\Theta_j - \Theta_i),
 \end{align}
-\begin{align}
-    \text{modelo FN} \label{eq:FN}
-\end{align}
-Non todas as neuronas se comportan como osciladores autónomos.
+que corresponde a unha aproximación da dinámica de osciladores con ciclos límites estables baixo unhas certas hipóteses,
+como se explicita na sección \ref{sec:kuramoto_deduc}. Notemos que estos modelos
+de pulsos acoplados en xeral teñen $N$ osciladores (onde no noso cerebro hai miles de millóns de neuronas) e por tanto 
+$N$ ED non lineares.
 
-Para que a dedución anterior sexa válida, debes considerar neuronas que, baixo determinadas condicións fisiolóxicas 
-e parámetros, presentan oscilacións periódicas estables.
+% \noindent Un exemplo especialmente sinxelo é o modelo Integrate-and-Fire oscillator (IFO) 
+% \cite{arenas-2008,ermentrout-2010}, 
+% que prescinde da forma detallada dos potenciais de acción e representa cada disparo como un evento instantáneo.
+% \todo{Este modelo non é o que quero}
+% Na súa versión con fugas, Leaky Integrate-and-Fire (LIF), a dinámica dunha neurona vén dada por
+% \begin{align}
+% C_m\frac{dV_i}{dt}
+% =-g_L(V_i-E_L)+I_i(t).\label{eq:IFO}
+% \end{align}
+% Cando $V_i$ alcanza un limiar $V_{\text{th}}$, a neurona emite un pulso e o seu potencial reiníciase:
 
-Ademais, as ondas cerebrais observadas experimentalmente non son simplemente a suma dos potenciais de acción individuais.
+% \begin{align}
+% V_i(t^-)=V_{\text{th}}
+% \quad\Longrightarrow\quad
+% V_i(t^+)=V_{\text{reset}}.
+% \end{align}
+% A corrente $I_i(t)$ pode incluír os sinais procedentes doutras neuronas. Na aproximación de pulsos instantáneos, a contribución 
+% sináptica pode representarse mediante
+% \begin{align}
+% I_i^{\text{sin}}(t)=
+% \sum_{j=1}^{N}J_{ij}
+% \sum_k\delta(t-t_j^{(k)}),
+% \end{align}
+% onde $J_{ij}$ representa a intensidade da conexión entre as neuronas $j$ e $i$, e $t_j^{(k)}$ o instante do seu k-ésimo disparo. Esta 
+% expresión idealiza os sinais sinápticos como pulsos de Dirac; unha descrición máis realista incluiría a súa duración temporal.
 
-Existen oscilacións colectivas de poboacións neuronais e distintos mecanismos fisiolóxicos que poden xeralas.
+% Cando a corrente aplicada é suficientemente intensa para producir disparos periódicos, cada neurona pode interpretarse como un 
+% oscilador. Neste réxime, a súa evolución pode describirse mediante unha fase $\theta_i$, que aumenta entre disparos e completa 
+% un ciclo de $2\pi$ cada vez que a neurona dispara.
 
-Por tanto, debo aclarar que representa cada oscilador de Kuramoto:
-
-Unha neurona individual.
-Unha poboación neuronal.
-Unha rexión cerebral.
-
-% Para o teu traballo, eu escollería unha interpretación e mantería esa escala durante as simulacións
+% A recepción dun pulso modifica esta fase segundo $\theta_i\longrightarrow\theta_i+\Delta\theta_i$,
+% onde o incremento $\Delta\theta_i$ depende tanto da intensidade do estímulo como da fase na que se recibe. Esta dependencia 
+% caracterízase mediante unha curva de resposta de fase (Phase Response Curve, PRC).
 
 
-Diremos logo de expoñer estos modelos individuais que se pode facer unha cousa (redución de fase) para obter un
-modelo moito máis simplificado que nos permita estudar máis doadamente a fenomenoloxía das ondas cerebrais. 
-Este é o modelo de Kuramoto: (poñer ec). Este modelo non é unha descripción que atenda ás características fisiolóxicas
-do sistema, é unha reducción fenomenolóxica do acoplo neuronal que nos permite estudar as ondas que se observan en EEG
-O modelo asume que as neuronas son osciladores perturbados en acoplo debil polas demais neuronas onde se considera
-$N$ (num neuron) moi alto 
+
+
 
 \subsubsection{Ondas cerebrais}
+A actividade cerebral non se limita aos disparos individuais das neuronas. A interacción entre grandes poboacións neuronais 
+pode producir oscilacións colectivas, observables mediante técnicas como a electroencefalografía (EEG).
+Estas oscilacións clasifícanse habitualmente segundo a súa frecuencia en ritmos delta $(0,5-4\,\text{Hz})$, 
+theta $(4-8\,\text{Hz})$, alfa $(8-13\,\text{Hz})$, beta $(13-30\,\text{Hz})$ e gamma $(>30\,\text{Hz})$. A súa aparición 
+está relacionada con distintos estados funcionais do cerebro e depende de mecanismos como as interaccións excitatorias e 
+inhibitorias, a dinámica sináptica e a conectividade neuronal (topoloxía de rede, sección \ref{sec:topo}).
+
+Estas oscilacións non é o mesmo que estudar os potenciais de acción individuais 
+(sección \ref{sec:kuramoto_deduc}). Os sinais EEG reflicten principalmente 
+a actividade eléctrica colectiva, cunha contribución destacada das correntes postsinápticas sincronizadas de grandes 
+poboacións neuronais, así, a aparición dunha oscilación cerebral non require que todas as neuronas disparen simultaneamente, 
+senón a existencia dunha actividade colectiva suficientemente organizada.
+Neste contexto, o modelo de Kuramoto ofrece unha descrición fenomenolóxica da sincronización cerebral 
+onde cada oscilador pode representar unha neurona individual, unha poboación neuronal ou unha rexión cortical, dependendo 
+da escala considerada, nós interpretamos cada oscilador como unha neurona.
+% penso que realmente é un por áreas e logo hai unha suma total por iso o EEG é unha superposición de ondas
+O noso obxectivo non será reproducir os mecanismos fisiolóxicos específicos que xeran cada ritmo cerebral, 
+senón estudar como a interacción entre osciladores pode producir sincronización colectiva e como esta depende da intensidade 
+do acoplamento e da topoloxía da rede.
+
+En \cite{breakspear2010generative} exponse que a incorporación da estrutura de rede das conexións neuronais permite obter 
+comportamentos máis complexos que a sincronización global, e.g.: ondas viaxeiras, sincronización local ou flutuacións 
+dinámicas da coherencia. Estes fenómenos resultan son relevantes para comprender a actividade oscilatoria cortical, aínda
+que exceden as capacidades deste texto.
