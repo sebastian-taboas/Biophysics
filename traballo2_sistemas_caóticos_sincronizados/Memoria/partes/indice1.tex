@@ -1,24 +1,102 @@
 
 
-\listoftodos
+% \listoftodos
 \section{Introducción}
-contexto, de que vai o traballo (problema central), como se divide (estrutura) e tecnicas empregadas (metodoloxia)
+O cerebro constitúe un sistema complexo formado por miles de millóns
+de neuronas que interactúan entre si mediante sinais electroquímicos.
+A pesar da complexidade da dinámica individual destas células,
+a súa interacción pode dar lugar a comportamentos colectivos
+organizados, como a sincronización da actividade neuronal.
+Unha das manifestacións macroscópicas desta actividade son as
+oscilacións cerebrais, observables mediante técnicas como a
+electroencefalografía (EEG).
+O estudo destes fenómenos presenta un problema fundamental:
+como pode xurdir un comportamento colectivo organizado a partir
+da interacción dun gran número de unidades dinámicas individuais?
+Neste traballo abordaremos esta cuestión mediante o modelo de
+Kuramoto, unha descrición matemática simplificada de osciladores
+acoplados que permite estudar a aparición da sincronización.
+O obxectivo principal será comprender como a intensidade das
+interaccións e a topoloxía da rede condicionan a aparición
+de comportamentos colectivos e como estes poden relacionarse,
+de maneira idealizada, cos ritmos cerebrais.
 
-\section{Fundamentos biolóxicos da dinámica neuronal}
-\input{partes/parte1.tex}\newpage
+En primeiro lugar, introdúcense os fundamentos biolóxicos da
+actividade neuronal e algúns dos modelos matemáticos máis estudados
+para describir a dinámica individual das neuronas e o seu acoplamento.
+A continuación, preséntanse as ferramentas fundamentais da
+teoría de sistemas dinámicos, estudando a estabilidade,
+as bifurcacións, os ciclos límite e a aparición do caos.
+Sobre esta base, introdúcese o modelo de Kuramoto mediante
+a redución de fase e estúdase analiticamente a transición
+cara á sincronización, así como a influencia da topoloxía
+da rede. Finalmente, realízanse simulacións numéricas
+para ilustrar os resultados teóricos e explorar a relación
+entre a sincronización local e a aparición de
+oscilacións macroscópicas.
+
+O propósito do presente escrito non é fiel reprodución da actividade cerebral,
+senón comprender, dende a perspectiva da física dos sistemas dinámicos, os mecanismos polos que 
+a interacción entre osciladores que representan neuronas pode dar lugar á sincronización colectiva.
+
+
+\section{Fundamentos biolóxicos da dinámica neuronal}\label{sec:neurofisioloxia}
+\input{partes/parte1.tex}%\newpage
 
 \section{Introducción aos sistemas dinámicos}\label{sec:dinamica}
-\input{partes/parte2.tex}\newpage
+\input{partes/parte2.tex}%\newpage
 
 \section{Comportamento colectivo e sincronización}\label{sec:sync_dynam}
-\input{partes/parte3.tex}\newpage
+\input{partes/parte3.tex}%\newpage
 
 \section{Simulacións}
-\input{partes/parte4.tex}\newpage
+\input{partes/parte4.tex}%\newpage
 
 \section{Conclusións}
-Nós temos un número limitado de neuronas (osciladores), non todas falan entre elas (topoloxía de redes), aparece 
-unha $\omega$ máxima cunha distribución de frecuencias concreta.
+Ao longo deste traballo estudouse a aparición de comportamentos
+colectivos en sistemas de osciladores acoplados, tomando como
+principal referencia o modelo de Kuramoto e a súa posible
+aplicación á dinámica neuronal. O obxectivo fundamental foi
+comprender como a interacción entre unidades dinámicas
+individuais pode dar lugar a fenómenos de sincronización
+e como estes dependen das características do acoplamento
+e da estrutura da rede.\\
+
+As seccións \ref{sec:neurofisioloxia} e \ref{sec:dinamica} 
+constituiron un maletín de ferramentas dos modelos neuronais e dos sistemas dinámicos que pronto
+nos permitiría xustificar a aparición do modelo de Kuramoto como unha simplificación da dinámica individual das neuronas
+e traballar con el.
+Así, o modelo deducido constitúe unha artimaña especialmente útil, pois permite estudar a sincronización
+colectiva sen necesidade de reproducir todos os mecanismos fisiolóxicos responsables da actividade neuronal.
+O estudo analítico do modelo mostrou a existencia dunha
+transición cara á sincronización ao aumentar a intensidade do acoplamento, determinada pola distribución das frecuencias
+naturais dos osciladores. Logo, grazas ás simulacións numéricas puidemos
+ilustrar este comportamento e analizar a evolución do
+parámetro de orde, así como a influencia das condicións
+do sistema sobre a aparición de estados sincronizados.
+%
+Por outra banda, a introdución de distintas topoloxías
+de rede puxo de manifesto a importancia da estrutura
+das interaccións. Fronte ao acoplamento global (\textit{all-to-all}), as redes
+con conexións locais ou de tipo \textit{small-world} presentan comportamentos de sincronización diferentes,
+evidenciando que a dinámica colectiva non depende
+unicamente da intensidade do acoplamento, senón tamén
+da organización das conexións entre os osciladores.
+%
+Como colofón do traballo construíse un sinal macroscópico que pretende achegar o modelo á fenomenoloxía
+das ondas cerebrais, que pronto se argumentan as limitacións do noso estudo neste respecto.
+Si permite observar unha conexión entre a sincronización microscópica e a aparición de
+oscilacións colectivas, onde o incremento da forza de acoplo amosa sinais de maior amplitude e regularidade. 
+Pola contra, este resultado ilustra un posible mecanismo matemático
+para a aparición de ritmos colectivos, malia non ser suficiente.
+
+En recapitulación, este breve estudo sobre sincronización colectiva permite comprender 
+como esta pode emerxer da interacción entre osciladores e como a topoloxía condiciona o proceso.
+A pesar das simplificacións do modelo de Kuramoto, proporciona unha aproximación ao problema
+da organización colectiva da actividade neuronal,
+amosando como modelos matemáticos relativamente sinxelos
+poden describir propiedades emerxentes de sistemas
+de elevada complexidade.
 
 
 % Poincaré's mapping: Facemos plot de $p(x_0) = \phi(1,x_0)$ for a first order diff equation $x' = f(t,x)$ where $x(0) =x_0$

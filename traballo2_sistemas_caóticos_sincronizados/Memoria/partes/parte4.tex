@@ -45,12 +45,12 @@ Nesta primeira parte limitámonos a construír códigos para a visualización da
 (en all-to-all) \ref{eq:kuramoto} seguindo convenios que xa se foron introducindo na teoría como a representación
 no círculo unitario.
 \begin{figure}[H]
-    \centering
-    \begin{subfigure}[b]{0.48\linewidth}
-        \includegraphics[width=0.95\textwidth]{Kuramoto0.png}
-    \end{subfigure}\hspace*{1em}
-    \begin{subfigure}[b]{0.48\linewidth}
-        \includegraphics[width=0.9\textwidth]{r0.png}
+    \centering\hspace*{-4em}
+    \begin{subfigure}[b]{0.55\linewidth}
+        \includegraphics[width=1.15\textwidth]{Kuramoto0.png}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.55\linewidth}
+        \includegraphics[width=1\textwidth]{r0.png}
     \end{subfigure}
 \end{figure}
 \begin{figure}[H]
@@ -174,33 +174,126 @@ Ademais nesta sección engadimos a representación do parámetro de orde local \
     \caption{Rede de Watts-Strogatz con $N=100$, $\kappa=8$, $p=0$.}
 \end{figure}
 
-\subsection{Limitacións do modelo e relación coas ondas cerebrais}
-\begin{align}
-    S(t) = r(t)\cos\psi(t)
-\end{align}
-representa unha idealización das ondas neuronais, para introducir a topoloxía debemos recorrer a ondas viaxeiras que é 
-un pouco máis complicado y estoy hasta los putos huevos, ver \cite{breakspear2010generative}
-Plot Kc, plot 1.3 Kc, plot >>Kc, só all to all gaussiana
-Diremos algo como que cada onda (frecuencia) nun EEG aparece porque hai varias zonas sendo medidas e cada zona ten unha actividade 
-distinta
+\subsection{Relación coas ondas cerebrais}
+Finalmente, podemos construír un sinal macroscópico a partir da
+actividade colectiva dos osciladores, definido como
 
-LIMITEs e xeralización
-A ausencia dunha descrición explícita dos mecanismos iónicos e sinápticos.
-A aproximación de acoplamento débil.
-A interacción sinusoidal entre fases.
-A ausencia de atrasos de transmisión no teu modelo.
-A imposibilidade de reproducir directamente os sinais EEG e os mecanismos específicos das bandas cerebrais.
-Un modelo máis avanzado:
-baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos MK en modelo Hopfield-Kuramoto 
 \begin{align}
-    \dot\Theta_i = \omega_i + \frac {K}{L^2}\sum_{j=1}^{N} \sin(\Theta_j-\Theta_i+\beta_{ij}),\label{eq:kuramoto_hebb}
+    S(t) &= \frac{1}{N}\sum_{j=1}^{N}\cos\Theta_j(t)
+    = r(t)\cos\psi(t).
 \end{align}
-onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores. este é o modelo HK que é pila complicado,
-só dicir que existe.
 
-Outro modelo máis xeral que é menos restrictivo nas hipóteses feitas para deducir o modelo de kuramoto na sección esa é o modelo
-de Kuramoto-Winfree que podemos fixarnos que ten que ver con cortar a deducción pola ecuación tal
-o modelo é
+Este sinal constitúe unha representación idealizada das oscilacións
+neuronais, na que a amplitude está determinada polo parámetro de
+orde e a fase pola fase colectiva dos osciladores.
+Na figura \ref{fig:onda} representamos a evolución temporal de
+$S(t)$ para diferentes intensidades de acoplamento $K$ nunha rede
+de tipo \textit{small-world}, xunto co seu espectro de potencia.
+Observamos que, ao aumentar o acoplamento, aparecen oscilacións
+macroscópicas de maior amplitude e regularidade, como consecuencia
+do incremento da sincronización colectiva. No dominio das
+frecuencias, isto maniféstase mediante unha maior concentración
+da potencia arredor dunha frecuencia dominante, próxima á
+frecuencia natural media dos osciladores. Aínda que non o explicitamos até agora, as matrices de adxacencia son
+sempre simétricas, logo, por construcción, ao calcular a frecuencia media do sistema atopamos que coincede coa
+frecuencia media das frecuencias naturais de cada oscilador. Por tanto, a frecuencia media do sistema é a media 
+da distribución empregada no programa.
 \begin{align}
-    \dot\Theta_i = \omega_i + \frac {K}N \sum_{j=1}^{N} Z(\Theta_i)P(\Theta_j)
+    \braket{\dot\Theta} = \frac 1n \sum_{i=1}^{N}\left(\omega_i + \sum_{j=1}^{N}\sin(\Theta_j - \Theta_i)\right)
+    = \braket{\omega}
 \end{align}
+\begin{figure}[H]
+    \centering\hspace*{-4em}
+    \begin{subfigure}[b]{0.6\linewidth}
+        \includegraphics[width=1.16\textwidth]{ondas.png}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.39\linewidth}
+        \includegraphics[width=1.2\textwidth]{fourier.png}
+    \end{subfigure}
+    \vspace*{-1em}\caption{}\label{fig:onda}
+\end{figure}\vspace*{-1em}
+No entanto, este sinal non reproduce a complexidade dun
+EEG. Os sinais EEG resultan da actividade
+eléctrica de múltiples poboacións neuronais, cuxas contribucións
+se superpoñen espacial e temporalmente. Así, poden coexistir
+distintas bandas de frecuencia asociadas á actividade de
+diferentes rexións e redes neuronais.
+Ademais, a descrición de fenómenos espaciais, como as ondas
+viaxeiras que se propagan a través do tecido cerebral, require
+considerar explicitamente a organización espacial e as
+interaccións entre as distintas poboacións neuronais. Estes
+fenómenos poden estudarse mediante modelos de máis complexos,
+como os discutidos en \cite{breakspear2010generative} que
+exceden de longo o alcance do traballo.
+Polo tanto, o modelo empregado non reproduce ondas cerebrais observadas experimentalmente,
+senón que ilustra como a sincronización de unidades oscilatorias pode dar lugar á aparición de ritmos colectivos macroscópicos.
+
+% LIMITEs e xeralización
+% A ausencia dunha descrición explícita dos mecanismos iónicos e sinápticos.
+% A aproximación de acoplamento débil.
+% A interacción sinusoidal entre fases.
+% A ausencia de atrasos de transmisión no teu modelo.
+% A imposibilidade de reproducir directamente os sinais EEG e os mecanismos específicos das bandas cerebrais.
+% Un modelo máis avanzado:
+% baixo unhas modificacións coñecidas como proceso de Hebbain \cite{brain-dymanics2025} podemos MK en modelo Hopfield-Kuramoto 
+% \begin{align}
+%     \dot\Theta_i = \omega_i + \frac {K}{L^2}\sum_{j=1}^{N} \sin(\Theta_j-\Theta_i+\beta_{ij}),\label{eq:kuramoto_hebb}
+% \end{align}
+% onde $\beta_{ij}$ é unha matriz que denota o desfase entre os osciladores. este é o modelo HK que é pila complicado,
+% só dicir que existe.
+
+% Outro modelo máis xeral que é menos restrictivo nas hipóteses feitas para deducir o modelo de kuramoto na sección esa é o modelo
+% de Kuramoto-Winfree que podemos fixarnos que ten que ver con cortar a deducción pola ecuación tal
+% o modelo é
+% \begin{align}
+%     \dot\Theta_i = \omega_i + \frac {K}N \sum_{j=1}^{N} Z(\Theta_i)P(\Theta_j)
+% \end{align}
+
+\subsection{Límites e xeralización do modelo}
+A pesar da súa utilidade para describir fenómenos de sincronización
+colectiva, o modelo de Kuramoto presenta importantes limitacións
+na súa aplicación á dinámica neuronal. En primeiro lugar, a
+descrición mediante osciladores de fase prescinde dos mecanismos
+iónicos e sinápticos responsables da actividade neuronal, que en HH (\ref{eq:HH}) son explícitos.
+Ademais, a súa dedución baséase na aproximación de acoplamento
+débil e na consideración dunha interacción sinusoidal entre fases 
+(sección \ref{sec:kuramoto_deduc}).
+O modelo empregado tampouco incorpora atrasos na transmisión
+dos sinais entre neuronas (o tempo entre o disparo e a recepción).
+
+Estas simplificacións impiden reproducir directamente os sinais
+EEG e explicar os mecanismos fisiolóxicos específicos responsables
+das distintas bandas de frecuencia cerebrais. Pola conta,
+existen xeneralizacións que permiten incorporar unha dinámica
+moito máis complexa e rica.
+Un exemplo é o modelo de Hopfield-Kuramoto, relacionado coa
+introdución de mecanismos de plasticidade sináptica de tipo
+hebbiano \cite{brain-dymanics2025}. Unha das súas formulacións
+considera interaccións con desfases adicionais tal que
+\begin{align}
+    \dot{\Theta}_i = \omega_i + \frac{K}{L^2} \sum_{j=1}^{N} \sin(\Theta_j-\Theta_i+\beta_{ij}),
+\end{align}
+onde $\beta_{ij}$ representa o desfase asociado á interacción
+entre os osciladores $i$ e $j$. Estes desfases permiten introducir
+unha estrutura de interacción máis complexa que a considerada
+no modelo clásico.
+
+Por outra banda, podemos recuperar da ecuación \ref{eq:semideducion}
+unha descrición máis xeral da interacción entre osciladores mediante o modelo de
+Kuramoto-Winfree,
+\begin{align}
+    \dot{\Theta}_i = \omega_i + \frac{K}{N}  \sum_{j=1}^{N} Z(\Theta_i)P(\Theta_j),
+\end{align}
+onde $Z(\Theta_i)$ representa a función de resposta de fase
+do oscilador e $P(\Theta_j)$ describe a influencia exercida
+polo oscilador $j$. Esta formulación permite considerar
+interaccións que non se reducen necesariamente a unha función
+sinusoidal da diferenza de fases, conectando directamente coa
+descrición mediante redución de fase introducida anteriormente.
+
+Así o modelo de Kuramoto constitúe unha aproximación fenomenolóxica
+simplificada á dinámica neuronal que permite identificar
+mecanismos fundamentais da aparición de comportamentos
+colectivos. As súas xeneralizacións ofrecen un punto de partida
+para estudar fenómenos máis complexos e abrindo a posibilidade de estudar un modelo fenomenolóxico
+a algún capaz de describir máis exactamente que é o que ocorre nas neuronas.
